@@ -9,7 +9,8 @@ Open the site in Chrome on a phone or computer, then press **Install** in the he
 - The map labels only your previous, current and next stops; the rest are small numbered dots. 📍 shows where you are, live.
 - ☰ Day opens a top-to-bottom timeline from the left, with a red Now line, travel between stops and Done / Add memory on the current stop.
 - 📷 adds a memory in one tap: photo, video, voice note, ticket or file, link, rating, note. Each lands on that place's diary page. You can also share photos from the gallery straight into the installed app.
-- Voice: "add my current location as Friends meet", "skip stop three", "add a filter coffee after lunch", "take a photo for my diary".
+- ▶ Replay (in ☰ Day) or ▶ Play my journey (in the diary) plays your trip back on the map: the traveller moves stop to stop and each stop shows its photos, videos, voice notes, rating and notes. Pause, skip, seek, change speed, or tap Details. Works offline.
+- Voice: "play my journey", "replay my day", "undo", "add my current location as Friends meet", "skip stop three", "add a filter coffee after lunch", "take a photo for my diary".
 
 ## What works where
 - Everywhere, offline included: map, stop cards, routes and fares, timeline, edit mode, Help/FAQ with read-aloud, SOS numbers, phrasebook, journal and diary (kept on the device only).
