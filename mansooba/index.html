@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e5a78">
+<meta name="description" content="Mansooba: a map-first, voice-first trip planner that learns what you like. Beta test build with a Chennai plan inside.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mansooba">
+
+<title>Mansooba (beta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;650&family=Hind+Madurai:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, capable travel companion; warm but exact, every time and rupee shown.
+IDEA: a coastal route card of Madras: the Bay of Bengal on the right, stops strung like marigolds along the shore.
+PICTURE: a hand-drawn vector map of Chennai's coast (sea, sand, Cooum, Adyar, MRTS line) with numbered marigold pins and a dashed route.
+COLOUR and TYPE: sea blue dominant, sand support, marigold accent; Anek Latin titles, Hind Madurai body, Kalam for the diary hand.
+LAYOUT: map first, a sliding row of stop cards under it, tabs for checklist, journal and the diary book.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f7fbfc,#04202c);--ink:light-dark(#0b2a36,#e7f3f6);--mut:light-dark(#4d6a75,#9fbcc6);
+--sea:light-dark(#0e5a78,#0a4560);--sea2:light-dark(#1b7396,#0d5576);--land:light-dark(#eef1e6,#10323d);--sand:light-dark(#f0dca8,#6b5a2c);
+--card:light-dark(#ffffff,#0a2f3d);--line:light-dark(#d6e3e7,#1c4a5a);--mari:#ffb11f;--mari2:light-dark(#c97900,#ffc552);--leaf:light-dark(#2f7d4f,#6fd49a);
+--paper:#fbf6ea;--paperink:#3a2e1d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Madurai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anek Latin",system-ui,sans-serif;font-weight:650;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px}h3{font-size:19px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:44px;padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.pri{background:var(--sea);color:#fff;border-color:transparent}
+.sm{min-height:36px;padding:4px 10px;font-size:14px;border-radius:10px}
+input,select,textarea{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+a{color:var(--mari2)}
+header.top{background:var(--sea);color:#fff;padding:22px max(4vw,16px) 0}
+header.top .row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:auto}
+header.top p{margin:6px 0 0;color:#cfe6ee}
+.wx{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 12px;font-size:14px;white-space:nowrap}
+.chip b{font-family:"Anek Latin";font-size:17px}
+nav.tabs{display:flex;gap:4px;max-width:1240px;margin:18px auto 0;overflow-x:auto}
+nav.tabs button{background:transparent;color:#d8eef5;border:0;border-radius:12px 12px 0 0;padding:10px 18px;flex:none}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+main{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 60px}
+.view[hidden]{display:none}
+.days{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.days button[aria-pressed=true]{background:var(--mari);border-color:var(--mari);color:#2a1a00;font-weight:600}
+.spend{margin-left:auto;font-size:15px;color:var(--mut)}.spend b{color:var(--ink);font-family:"Anek Latin";font-size:20px}
+.mapwrap{position:relative;height:min(62vh,560px);min-height:340px;border-radius:20px;overflow:hidden;background:var(--sea);touch-action:none;border:1px solid var(--line)}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.mapbtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.mapbtns button{width:44px;padding:0;font-size:20px;background:var(--card)}
+.maplegend{position:absolute;left:10px;bottom:10px;background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);max-width:70%}
+.pin text{font:700 15px "Anek Latin",sans-serif;fill:#2a1a00;pointer-events:none}
+.lbl{font:600 13px "Hind Madurai",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;pointer-events:none}
+.area{font:600 12px "Anek Latin",sans-serif;fill:var(--mut);letter-spacing:.06em;pointer-events:none}
+.slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 10px;scroll-padding:2px}
+.stop{flex:0 0 min(86%,380px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.stop.on{border-color:var(--mari);box-shadow:0 0 0 2px var(--mari)}
+.stop.done{opacity:.78}
+.sh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--mari);color:#2a1a00;display:grid;place-items:center;font:700 18px "Anek Latin"}
+.done .num{background:var(--leaf);color:#fff}
+.time{font:650 15px "Anek Latin";color:var(--mari2);white-space:nowrap}
+.kind{font-size:13px;color:var(--mut)}
+.stop p{margin:0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px}
+.facts dt{color:var(--mut)}.facts dd{margin:0}
+.go{display:flex;flex-direction:column;gap:4px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.go div{display:flex;gap:8px;justify-content:space-between}.go span:last-child{white-space:nowrap;font-weight:600}
+.alts{display:flex;gap:6px;flex-wrap:wrap}
+.alts button{font-size:13px;min-height:36px;padding:4px 10px;border-radius:999px}
+.alts button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.warn{font-size:13px;color:var(--mari2)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.navrow{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{margin-bottom:10px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sea)}
+.ck label{flex:1}
+.ck small{display:block;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.evt{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.evt .t{font:650 15px "Anek Latin";white-space:nowrap}
+.free{color:var(--leaf);font-weight:600}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggles label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px}
+.toggles input{width:20px;height:20px;accent-color:var(--sea)}
+.jform{display:grid;gap:10px}
+.jlist{display:grid;gap:12px;margin-top:14px}
+.je{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px}
+.je .meta{font-size:13px;color:var(--mut);display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.je .txt{white-space:pre-wrap}
+.je.shayari .txt{font-family:Kalam,cursive;font-size:19px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.stars{display:flex;gap:4px}.stars button{min-height:44px;min-width:44px;font-size:26px;padding:0;border:0;background:transparent;color:var(--line)}
+.stars button.lit{color:var(--mari)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(2,20,28,.55)}
+.dlg{padding:20px;display:grid;gap:12px}
+.dlg .x{position:absolute;right:10px;top:10px;width:44px;padding:0}
+.book{perspective:1800px;max-width:560px;margin:10px auto 0;position:relative;aspect-ratio:3/4;min-height:420px}
+.page{position:absolute;inset:0;background:var(--paper);color:var(--paperink);border-radius:6px 16px 16px 6px;box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.25);padding:28px 26px 40px 34px;overflow:auto;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden;font-family:Kalam,cursive;font-size:18px;line-height:1.45;
+background-image:repeating-linear-gradient(transparent 0 30px,rgba(60,90,120,.13) 30px 31px)}
+.page.turn{transform:rotateY(-105deg)}
+.page h2,.page h3{font-family:Kalam,cursive;color:#7a3e00}
+.page .ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
+.page .ph img{width:100%;aspect-ratio:1;object-fit:cover;border:6px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.page .ph img:nth-child(even){transform:rotate(2.5deg)}
+.page .pn{position:absolute;bottom:10px;right:18px;font-size:14px;opacity:.6}
+.cover{background:#0e5a78;color:#fff4dc;background-image:radial-gradient(circle at 70% 25%,#ffb11f 0 46px,transparent 47px),repeating-linear-gradient(170deg,rgba(255,255,255,.07) 0 6px,transparent 6px 22px);display:flex;flex-direction:column;justify-content:flex-end}
+.cover h2{color:#fff4dc;font-size:40px}
+.bookbar{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+.sos{background:#c62828;color:#fff;border:0;font:700 17px "Anek Latin";letter-spacing:.04em;min-width:64px}
+.sig{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:88px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:var(--line);border-radius:8px;overflow:hidden;position:relative}.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--sea);border-radius:8px}.bar .tr i.over{background:#c62828}
+.bar span:last-child{text-align:right;white-space:nowrap}
+.big{font:650 clamp(28px,5vw,40px)/1 "Anek Latin";white-space:nowrap}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n{text-align:right;white-space:nowrap}
+.ta{font-size:20px}.out{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;min-height:60px}
+.callrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.callrow b{font-family:"Anek Latin";font-size:20px;white-space:nowrap}
+.lnk{border:0;background:none;padding:0;min-height:0;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--mari);text-underline-offset:4px;border-radius:4px}
+.go .lnk{color:var(--mari2);font-size:13px}
+.edit{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:4px}.edit select{width:auto;max-width:100%}
+.hero{margin:-20px -20px 0;height:190px;border-radius:20px 20px 0 0;overflow:hidden;background:var(--sea)}.hero svg,.hero img{width:100%;height:100%;display:block;object-fit:cover}
+.best{background:light-dark(#eaf5f9,#0d3a4a);border-radius:14px;padding:12px 14px}.best b{font-family:"Anek Latin"}
+.alert{background:light-dark(#fff3d6,#3b2e08);border:2px solid var(--mari);border-radius:14px;padding:12px 14px}.alert b{color:var(--mari2)}
+.rtabs{display:flex;gap:6px;overflow-x:auto}.rtabs button{flex:none}.rtabs button[aria-selected=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.rbig{font:650 28px/1.1 "Anek Latin";white-space:nowrap}
+dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
+.tl{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--card)}
+.tl summary{cursor:pointer;font-size:14px;color:var(--mut);min-height:32px;display:flex;align-items:center;gap:6px}.tl summary b{color:var(--ink);font-weight:600}.tl summary .late{color:var(--mari2);font-weight:600}
+.tlbar{position:relative;height:30px;margin:6px 0 4px;border-radius:8px;background:light-dark(#f1ece2,#1d2a33)}
+.tlbar button{position:absolute;top:3px;height:24px;min-height:0;padding:0 4px;border-radius:7px;font:600 12px/24px "Anek Latin";background:var(--sea);color:#fff;border:0;overflow:hidden;white-space:nowrap}
+.tlbar button.home{background:light-dark(#c9d6dd,#3a4a55);color:var(--ink)}.tlbar button.tight{box-shadow:0 0 0 2px var(--mari2) inset}.tlbar button.on{outline:2px solid var(--mari);outline-offset:1px}.tlbar button.done{background:var(--leaf)}
+.tlnow{position:absolute;top:-3px;bottom:-3px;width:2px;background:#d6336c}
+.tlticks{position:relative;height:14px;font-size:11px;color:var(--mut)}.tlticks span{position:absolute;transform:translateX(-50%)}
+.editing .wg{animation:wig .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wig{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media (prefers-reduced-motion:reduce){.editing .wg{animation:none}}
+.ebar{position:absolute;left:10px;top:10px;right:64px;display:none;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:6px 8px 6px 12px;font-size:14px;box-shadow:0 2px 10px #0003}
+.editing .ebar{display:flex}.ebar span{flex:1}
+.emenu{position:absolute;z-index:5;min-width:200px;max-width:260px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #0004;padding:6px;display:flex;flex-direction:column}
+.emenu b{padding:6px 10px;font:600 14px "Anek Latin"}.emenu button{border:0;background:none;text-align:left;border-radius:9px;min-height:40px;padding:0 10px}.emenu button:hover{background:light-dark(#f1ece2,#22313b)}
+.learn li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0}
+.kit{border:1px solid var(--line);border-radius:14px;padding:8px 12px}.kit summary{cursor:pointer;min-height:36px;display:flex;align-items:center}.kit .phr td{padding:4px 6px;vertical-align:top}
+.empty{color:var(--mut);text-align:center;padding:24px}
+.foot{margin-top:28px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.spend{margin-left:0;width:100%}.evt{grid-template-columns:72px minmax(0,1fr)}.page{padding:22px 18px 40px 24px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.page{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div>
+      <div class="brand" style="font:600 13px/1 'Anek Latin';letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px"><img src="icons/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;margin-right:6px;border-radius:5px">Mansooba <b style="background:var(--mari);color:#2a1a00;border-radius:6px;padding:2px 6px;letter-spacing:.08em;font-size:11px">BETA</b> · <span lang="ur">منصوبہ</span> · <span lang="hi">मंसूबा</span></div>
+      <h1>Chennai in a day and a half</h1>
+      <p>Thu 3 Dec, 6 am to Fri 4 Dec, about 2 pm · staying near Chepauk station</p>
+    </div>
+    <div class="wx" aria-label="Weather">
+      <span class="chip">Thu <b>23–31°</b> showers or a thunderstorm possible</span>
+      <span class="chip">Fri <b>23–31°</b> cloudy, light rain</span>
+      <span class="chip">Sunrise <b>6:15</b> · Sunset <b>5:40</b></span>
+      <button class="chip" id="net" style="border:0;cursor:pointer">Ready offline</button>
+      <button id="helpb" class="chip" style="border:0;cursor:pointer;font-weight:600">Help</button><button id="sosb" class="sos">SOS</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="plan" aria-selected="true">Plan &amp; map</button>
+    <button role="tab" data-v="check" aria-selected="false">Checklist</button>
+    <button role="tab" data-v="journal" aria-selected="false">Journal</button>
+    <button role="tab" data-v="diary" aria-selected="false">Memory diary</button>
+    <button role="tab" data-v="budget" aria-selected="false">Budget</button>
+    <button role="tab" data-v="talk" aria-selected="false">Translate &amp; phrases</button>
+    <button role="tab" data-v="trip" aria-selected="false">Settings</button>
+  </nav>
+</header>
+<main>
+<section class="view" id="v-plan">
+  <div class="days" id="days"></div>
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" role="img" aria-label="Map of central Chennai with numbered stops"></svg>
+    <div class="ebar" id="ebar"><span>Editing: tap a stop or a line to change it.</span><button class="sm pri" id="edone">Done</button></div>
+    <div class="emenu" id="emenu" hidden></div>
+    <div class="mapbtns"><button id="vmic" aria-label="Say a change">🎤</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stops">⤢</button></div>
+    <div class="maplegend">Tap a stop or a line for details. Press and hold to edit.</div>
+  </div>
+  <details class="tl" id="tl" open><summary id="tlsum">Day by the hour</summary><div class="tlbar" id="tlbar"></div><div class="tlticks" id="tlticks"></div></details>
+  <div class="navrow" style="margin-top:12px"><button id="prev" class="sm">‹ Previous stop</button><span class="note" id="pos"></span><button id="next" class="sm">Next stop ›</button></div>
+  <div class="slider" id="slider" aria-label="Stops in order"></div>
+  <div class="edit panel" id="edit"></div>
+  <p class="note">Your changes stay in this browser.</p>
+  <div class="grid2">
+    <div class="panel"><h3>If it rains</h3><p>Chennai's forecast says showers come and go, and the heavy-rain warnings for 3–4 Dec are for the delta districts further south, not Chennai. Carry the umbrella, keep the 2:30 pm rest slot as your buffer, and switch an outdoor stop to its indoor alternative (Express Avenue mall or a museum on Thursday). Skip the sea after heavy rain: Marina's waves are rough and swimming is unsafe.</p></div>
+    <div class="panel"><h3>Getting around</h3>
+      <div class="facts"><dt>MRTS train</dt><dd>Chepauk station is on your doorstep. It runs along the coast to Chennai Fort, Light House and Thirumayilai (Mylapore). About ₹5–10 a ride (check at the counter).</dd>
+      <dt>Metro</dt><dd>₹10–50 by distance, 20% off with QR or card, 5:30 am to 11 pm.</dd>
+      <dt>Auto</dt><dd>New meter rate notified 27 Oct: ₹50 for the first 1.8 km, then ₹25/km; check it's in force. App cabs and autos vary.</dd>
+      <dt>Bus</dt><dd>MTC buses run on Kamarajar Salai and Anna Salai; fares are small but I couldn't confirm them.</dd></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-check" hidden>
+  <div class="grid2" style="margin-top:0">
+    <div class="panel"><h3>Weather for your dates</h3>
+      <p><b>Thu 3 Dec:</b> 23–31°C, partly cloudy, moderate rain or a thunderstorm possible.<br><b>Fri 4 Dec:</b> 23–31°C, mostly cloudy with light rain.</p>
+      <p class="note">From the India Meteorological Department's Chennai (Nungambakkam) forecast issued 1 Dec. A low-pressure area over the South Andaman Sea is moving west-northwest; warnings for heavy rain on 3–4 Dec name the delta districts, not Chennai (news report, 2 Dec). Check again on the morning.</p>
+      <p><b>Sunrise</b> about 6:15 am · <b>Sunset</b> about 5:40 pm</p></div>
+    <div class="panel"><h3>Concerts on your dates</h3><div id="events"></div>
+      <p class="note">December is Chennai's Margazhi music season. Listings from a season schedule updated 27 Nov; line-ups change, so confirm with the sabha. Ticketed shows sell on MDnD.</p></div>
+  </div>
+  <div class="grid2" id="checks"></div>
+  <p class="note">Health items are general suggestions for heat, humidity and rain, not medical advice. Check with a pharmacist or your doctor before taking anything new, and keep any regular medicines with you.</p>
+</section>
+
+<section class="view" id="v-journal" hidden>
+  <div class="grid2" style="margin-top:0">
+    <div class="panel"><h3>Add to your journal</h3>
+      <form class="jform" id="jform">
+        <label>What is it?<select id="jtype"><option value="note">A note</option><option value="shayari">Shayari or a poem</option><option value="photo">Photos</option><option value="people">Someone I met</option><option value="hiccup">A hiccup and how it got sorted</option></select></label>
+        <label>Where?<select id="jstop"></select></label>
+        <label>Words<textarea id="jtext" placeholder="Write freely. For a hiccup: what went wrong, then how it got sorted."></textarea></label>
+        <label>Photos<input type="file" id="jphotos" accept="image/*" multiple></label>
+        <button class="pri" type="submit">Save to journal</button>
+        <span class="note" id="jmsg" aria-live="polite"></span>
+      </form></div>
+    <div class="panel"><h3>Your journal</h3><p class="note">Everything stays in this browser on this device. Nothing is uploaded.</p><div class="jlist" id="jlist"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-diary" hidden>
+  <h2>Your Chennai memory diary</h2>
+  <p class="note">Made from your ratings, photos, notes, shayari and the people you met, in the order of your trip. Flip through it any time; it grows as you go.</p>
+  <div class="book" id="book"></div>
+  <div class="bookbar"><button id="bprev">‹ Turn back</button><span id="bpos" class="note"></span><button id="bnext" class="pri">Turn page ›</button></div>
+</section>
+
+<section class="view" id="v-budget" hidden>
+  <div class="grid2" style="margin-top:0">
+    <div class="panel"><h3>Planned against spent</h3>
+      <div class="row2"><div><div class="kind">Planned (your current stops)</div><div class="big" id="bplan"></div></div><div><div class="kind">Spent so far</div><div class="big" id="bspent"></div></div></div>
+      <div class="bars" id="bbars" style="margin-top:16px"></div>
+      <p class="note">Planned is the rough spend from the plan: travel, tickets and food per person.</p></div>
+    <div class="panel"><h3>Log a spend</h3>
+      <form class="jform" id="bform">
+        <div class="row2"><label>Amount (₹)<input id="bamt" inputmode="decimal" required></label><label>Day<select id="bday"><option value="0">Thu 3 Dec</option><option value="1">Fri 4 Dec</option></select></label></div>
+        <label>For<select id="bcat"><option>Travel</option><option>Food</option><option>Tickets</option><option>Shopping</option><option>Other</option></select></label>
+        <label>Note<input id="bnote" placeholder="Auto to Mylapore"></label>
+        <button class="pri" type="submit">Add</button></form>
+      <table id="btab" style="margin-top:12px"></table></div>
+  </div>
+</section>
+
+<section class="view" id="v-talk" hidden>
+  <div class="grid2" style="margin-top:0">
+    <div class="panel"><h3>Translate</h3>
+      <form class="jform" id="tform">
+        <label>Direction<select id="tdir"><option value="to">My language → Tamil (to say)</option><option value="from">Tamil → my language (to understand)</option></select></label>
+        <label>Words<textarea id="tin" placeholder="Please take me to Kapaleeshwarar temple by meter"></textarea></label>
+        <div class="acts"><button class="pri" type="submit" id="tgo">Translate</button><button type="button" id="tmic" hidden>🎤 Speak</button><button type="button" id="tsay" hidden>🔊 Read aloud</button></div>
+        <div class="out" id="tout" aria-live="polite"></div>
+        <p class="note" id="tnote">Live translation asks Claude, so it needs internet. Offline, use the phrasebook.</p></form></div>
+    <div class="panel"><h3>Read a sign</h3>
+      <p>Take a photo of a Tamil sign, board or menu and get it in your language.</p>
+      <label>Photo of the sign<input type="file" id="scan" accept="image/*" capture="environment"></label>
+      <div class="out" id="sout" style="margin-top:10px" aria-live="polite"></div>
+      <p class="note">This also needs internet. Another free option on your phone: the Google Translate app's camera, or Google Lens, at <a href="https://translate.google.com/?sl=ta&tl=en&op=images" target="_blank" rel="noopener">translate.google.com</a>.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Tamil phrasebook (works offline)</h3><table id="phr"></table></div>
+    <div class="panel"><h3>Local etiquette</h3><div id="etq"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-trip" hidden>
+  <div class="grid2" style="margin-top:0">
+    <div class="panel"><h3>Trip</h3>
+      <div class="facts"><dt>Place</dt><dd>Chennai, Tamil Nadu</dd><dt>When</dt><dd>Thu 3 Dec 2026, early morning to Fri 4 Dec, about 2 pm</dd><dt>Staying</dt><dd>Near Chepauk MRTS station / Chepauk stadium</dd><dt>Style</dt><dd>Leisure: sights and food</dd></div>
+      <p class="note">To plan another city, give Claude the place, dates, how long and where you're staying; it researches weather, events, places and fares and loads a new plan in this same layout.</p></div>
+    <div class="panel"><h3>Your habits shape the plan</h3>
+      <div class="toggles" id="habits"></div>
+      <p class="note">Turn one off and its stops leave the map.</p>
+      <button id="reset" class="sm" style="margin-top:10px">Reset plan to my suggestions</button></div>
+    <div class="panel"><h3>What I've learned about you</h3><ul class="learn" id="learn" style="list-style:none;padding:0;margin:0"></ul>
+      <p class="note">Learned from your ratings, skips, swaps and the stops you add. Kept only in this browser. It sorts my suggestions and never changes your plan by itself.</p></div>
+    <div class="panel"><h3>Settings</h3>
+      <label>My language (for translation and signs)<select id="lang"></select></label>
+      <button id="offb" class="sm" style="margin-top:12px">Get ready for offline</button></div>
+  </div>
+</section>
+<p class="foot">Opening hours, fares and concerts were checked on 2 Dec 2026 from public sources; items marked “check” I couldn't confirm. Map is a schematic drawing, so use the Google Maps link on each stop to navigate.</p>
+<p class="foot" style="margin-top:4px">An initiative of Samanvay Bhaarat Parivaar · © 2026 samanvaybhaarat.co</p>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+
+<script>
+window.__PWA=1;
+if(!window.claude){(function(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let fin=[],st=[],rec=null;
+ const dict=SR?{onFinal(f){fin.push(f)},onState(f){st.push(f)},
+  start(){return new Promise((ok,no)=>{try{rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=1;
+   rec.onresult=e=>{const t=[...e.results].filter(r=>r.isFinal).map(r=>r[0].transcript).join(' ').trim();if(t)fin.forEach(f=>f({text:t}))};
+   rec.onstart=()=>st.forEach(f=>f({state:'listening'}));rec.onend=()=>st.forEach(f=>f({state:'idle'}));
+   rec.onerror=()=>st.forEach(f=>f({state:'idle'}));rec.start();ok()}catch(e){no(e)}})},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}:null;
+ window.claude={use(n){return Promise.resolve(n==='dictation'?dict:null)}};
+})()}
+</script>
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+/* ---------- data ---------- */
+const STAY={id:'stay',name:'Your stay near Chepauk',lat:13.0635,lng:80.2810,kind:'Home base',what:'Freshen up, rest, recharge your phone.',food:0,entry:0};
+const P=(o)=>o;
+const PLACES={
+marina:P({name:'Marina Beach at Chepauk',lat:13.0562,lng:80.2862,kind:'Sunrise · walk or run',what:'Watch the sun come up over the Bay of Bengal, then walk or run the promenade on Kamarajar Salai. The sand opposite Vivekanandar Illam is closest to you.',open:'Open all day',entry:0,food:30,tip:'Fresh tender coconut or tea from beach stalls. Don\'t swim; waves are rough.'}),
+elliots:P({name:"Elliot's Beach, Besant Nagar",lat:12.9992,lng:80.2738,kind:'Sunrise · quieter beach',what:'A calmer, cleaner beach with a long walkway; locals jog here at dawn.',open:'Open all day',entry:0,food:30}),
+nagpark:P({name:'Nageswara Rao Park, Mylapore',lat:13.0367,lng:80.2655,kind:'Walk in green',what:'A shaded park with a walking track, popular with morning walkers.',open:'Early morning hours, check',entry:0,food:0,check:true}),
+ashta:P({name:'Ashtalakshmi Temple, Besant Nagar',lat:13.0010,lng:80.2752,kind:'Seaside temple',what:'A multi-tiered temple to the eight forms of Lakshmi, right by the beach.',open:'Morning darshan, check times',entry:0,food:0,check:true}),
+ratna:P({name:'Ratna Cafe, Triplicane',lat:13.0573,lng:80.2768,kind:'Breakfast',what:'Decades-old cafe famous for soft idli drowned in sambar, and filter coffee.',open:'Check hours',entry:0,food:200,check:true}),
+rayar:P({name:"Rayar's Mess, Mylapore",lat:13.0362,lng:80.2690,kind:'Breakfast',what:'A tiny, old-style tiffin room loved for pongal, vada and coffee.',open:'Early mornings only, check',entry:0,food:180,check:true}),
+murugan:P({name:'Murugan Idli Shop, Besant Nagar',lat:13.0003,lng:80.2668,kind:'Breakfast',what:'Soft idlis with several chutneys and podi.',open:'Check branch hours',entry:0,food:220,check:true}),
+fort:P({sig:1,name:'Fort St George & Fort Museum',lat:13.0800,lng:80.2875,kind:'History',what:'The East India Company\'s 17th-century fort: St Mary\'s Church (1680, the oldest British building in India) and a museum of portraits, coins, uniforms and medals.',open:'9 am–5 pm, closed Fridays',entry:20,food:20,tip:'Only possible on Thursday since it shuts Friday. Fort ₹5 + museum ₹15.'}),
+egmore:P({sig:1,name:'Government Museum, Egmore',lat:13.0697,lng:80.2563,kind:'Museum',what:'India\'s second-oldest museum, best known for its Chola bronzes gallery.',open:'9:30 am–5:30 pm, closed Fridays',entry:15,food:20,tip:'Camera ticket ₹200.'}),
+partha:P({name:'Parthasarathy Temple, Triplicane',lat:13.0538,lng:80.2768,kind:'Temple & old lanes',what:'An ancient Vishnu temple in the heart of Triplicane, walkable from your stay.',open:'Morning and evening darshan, check times',entry:0,food:50,check:true}),
+mylmeals:P({name:'Banana-leaf meals, Mylapore',lat:13.0341,lng:80.2706,kind:'Lunch',what:'Full South Indian meals near the temple tank; Karpagambal Mess is a well-known name.',open:'Check hours',entry:0,food:280,check:true}),
+tripmeals:P({name:'Meals in Triplicane',lat:13.0560,lng:80.2752,kind:'Lunch',what:'Many mess-style places on Triplicane High Road, close to your stay.',open:'Lunch hours',entry:0,food:250}),
+ea:P({sig:1,name:'Express Avenue mall',lat:13.0583,lng:80.2642,kind:'Indoor · rain plan',what:'Big indoor mall with a food court: your dry option if it pours.',open:'Check hours',entry:0,food:300,check:true}),
+santhome:P({sig:1,name:'San Thome Basilica',lat:13.0336,lng:80.2780,kind:'Heritage church',what:'A white neo-Gothic basilica (1896) said to stand over the tomb of St Thomas, with a small museum.',open:'Check visiting hours',entry:0,food:0,check:true}),
+light:P({name:'Marina Lighthouse',lat:13.0400,lng:80.2832,kind:'View from the top',what:'Take the lift up for the whole sweep of Marina Beach and the city.',open:'10 am–1 pm, 3–5 pm, closed Mondays',entry:10,food:0,tip:'Camera ₹20.'}),
+kapali:P({sig:1,name:'Kapaleeshwarar Temple & Mada streets',lat:13.0338,lng:80.2697,kind:'Temple & bazaar',what:'Mylapore\'s great Shiva temple with its tall painted gopuram and tank. The Mada streets around it sell flowers, brass and hot bajji.',open:'5 am–12 pm, 4–9:30 pm',entry:0,food:80,tip:'Dress modestly; you\'ll leave footwear outside.'}),
+c1:P({sig:1,name:'Shashank Subramanyam · flute',lat:13.0332,lng:80.2714,kind:'Free concert · 4:30 pm',what:'Bharatiya Vidya Bhavan Main Auditorium, East Mada Street, Mylapore: a two-minute walk from the temple.',open:'4:30 pm, free',entry:0,food:0,tip:'Free entry; go early for a seat.'}),
+c2:P({sig:1,name:'Dr. K. Gayathri · vocal',lat:13.0332,lng:80.2714,kind:'Free concert · 6:45 pm',what:'Same Bhavan auditorium, later in the evening.',open:'6:45 pm, free',entry:0,food:0}),
+c3:P({sig:1,name:'Gayathri Venkataraghavan · vocal',lat:13.0392,lng:80.2545,kind:'Ticketed concert · 4:30 pm',what:'Kartik Fine Arts festival at Narada Gana Sabha, TTK Road, Alwarpet.',open:'4:30 pm, tickets on MDnD',entry:0,food:0,check:true,tip:'Ticket price not listed.'}),
+sunset:P({name:'Sunset on Marina',lat:13.0480,lng:80.2852,kind:'Sunset',what:'The sun sets inland behind the city, so the sky over the sea turns pink. Stroll and snack at the stalls.',open:'Sunset about 5:40 pm',entry:0,food:60}),
+myldinner:P({name:'Dinner in Mylapore',lat:13.0345,lng:80.2690,kind:'Dinner',what:'Tiffin or a dosa near the temple, then the train or an auto home.',open:'Evening',entry:0,food:250}),
+tripdinner:P({name:'Dinner in Triplicane',lat:13.0560,lng:80.2752,kind:'Dinner',what:'Eat close to your stay and turn in early for tomorrow\'s sunrise.',open:'Evening',entry:0,food:250}),
+c4:P({sig:1,name:'Kanyakumari A. · violin',lat:13.0332,lng:80.2714,kind:'Free concert · 10:30 am',what:'Morning concert at Bharatiya Vidya Bhavan, Mylapore.',open:'10:30 am, free',entry:0,food:0}),
+chepalace:P({name:'Chepauk Palace & Triplicane walk',lat:13.0618,lng:80.2795,kind:'Easy heritage walk',what:'The Nawab of Arcot\'s Indo-Saracenic palace (seen from outside), then Triplicane\'s busy lanes.',open:'Exterior only',entry:0,food:50}),
+chlunch:P({name:'Lunch near Chepauk, then leave',lat:13.0560,lng:80.2752,kind:'Lunch & depart',what:'A last meal close to your stay before you head out.',open:'Lunch hours',entry:0,food:250})
+};
+const META={
+stay:{ic:'home',best:'Back here to shower, rest and charge your phone.'},
+marina:{ic:'sunrise',out:1,beach:1,best:'Leave by 5:30 am and be on the sand by 5:45. First light is about 5:53 and the sun clears the sea at about 6:16 (Thu) or 6:17 (Fri). Walk or run until about 7:15, before the heat builds.'},
+elliots:{ic:'sunrise',out:1,beach:1,best:'Be there by 5:45 am. First light about 5:54, sunrise about 6:17. The walkway is busy with joggers from 6.'},
+nagpark:{ic:'park',out:1,best:'Early morning, when the walking track is cool and shaded.'},
+ashta:{ic:'temple',best:'Right after sunrise, before the beach-side crowd arrives.'},
+ratna:{ic:'food',best:'Around 7:30 am, after your walk, while the idlis are freshest.'},
+rayar:{ic:'food',best:'As early as you can; it is a small room and items run out.'},
+murugan:{ic:'food',best:'7:30 to 8 am, before office-goers fill it.'},
+fort:{ic:'fort',best:'Arrive at 10 am, give it two hours, and be done by noon before the midday heat. Thursday only: it shuts on Fridays.'},
+egmore:{ic:'museum',best:'Opens 9:30 am; allow two hours for the bronze gallery. Thursday only: closed Fridays.'},
+partha:{ic:'temple',best:'Morning, before the noon closing.'},
+mylmeals:{ic:'food',best:'Lunch is served from about noon; 1 pm is a good time.'},
+tripmeals:{ic:'food',best:'1 pm.'},
+ea:{ic:'shop',best:'Any time it pours; it is all indoors.'},
+santhome:{ic:'church',best:'Mid-afternoon, after lunch, when it is quiet inside.'},
+light:{ic:'light',out:1,best:'In the 10 am to 1 pm or 3 to 5 pm windows. Clear mornings give the best view.'},
+kapali:{ic:'temple',best:'Be at the gate at 4 pm when it reopens for a calm darshan; the lamps and crowds build after 6.'},
+c1:{ic:'music',best:'Reach Bhavan by 4:10 pm to get a good seat; it is free and fills fast.'},
+c2:{ic:'music',best:'Reach by 6:30 pm.'},
+c3:{ic:'music',best:'Book on MDnD first, then reach by 4:15 pm.'},
+sunset:{ic:'sunset',out:1,beach:1,best:'Be on the sand by 5:20 pm; sunset is about 5:41 and the sky glows until about 6:04.'},
+myldinner:{ic:'food',best:'7 pm, after the concert.'},
+tripdinner:{ic:'food',best:'Early dinner, then sleep early for the sunrise.'},
+c4:{ic:'music',best:'Reach by 10:15 am.'},
+chepalace:{ic:'fort',out:1,best:'Mid-morning, a short stroll from your stay.'},
+chlunch:{ic:'food',best:'12:45 pm, leaving time to pack and head out.'}};
+STAY.ic='home';Object.keys(META).forEach(k=>Object.assign(k==='stay'?STAY:PLACES[k],META[k]));
+const g=(m,t,c,n)=>({m,t,c,n:n||0});
+const DAYS=[
+{id:'d1',label:'Thu 3 Dec',slots:[
+ {t:'5:55 am',tag:'sunrise',opts:[['marina',[g('Walk','15 min, about 1 km','Free')]],['elliots',[g('Auto or cab','25 min, about 7 km','~₹200',200)]],['nagpark',[g('MRTS Chepauk → Thirumayilai','10 min + 8 min walk','₹5–10',10)]]]},
+ {t:'7:30 am',opts:[['ratna',[g('Walk','10 min','Free')]],['rayar',[g('Auto','12 min, about 3 km','~₹80',80)]],['murugan',[g('Auto','20 min','~₹180',180)]]]},
+ {t:'8:30 am',home:true,opts:[['stay',[g('Walk','10 min','Free')]]]},
+ {t:'10:00 am',opts:[['fort',[g('Auto','12 min, about 3 km','~₹80',80),g('MRTS Chepauk → Chennai Fort','8 min + 15 min walk','₹5–10',10)]],['egmore',[g('Auto','15 min, about 4 km','~₹105',105)]],['partha',[g('Walk','15 min','Free')]]]},
+ {t:'1:00 pm',opts:[['mylmeals',[g('MRTS Chennai Fort → Thirumayilai','20 min + 5 min walk','₹5–10',10),g('Auto','25 min, about 7 km','~₹180',180)]],['tripmeals',[g('Auto','15 min','~₹100',100)]],['ea',[g('Auto','15 min','~₹110',110)]]]},
+ {t:'2:30 pm',home:true,opts:[['stay',[g('MRTS Thirumayilai → Chepauk','10 min','₹5–10',10)]],['ea',[g('Auto','15 min','~₹110',110)]]]},
+ {t:'3:30 pm',opts:[['santhome',[g('MRTS Chepauk → Light House','6 min + 12 min walk','₹5–10',10),g('Auto','12 min','~₹100',100)]],['light',[g('MRTS Chepauk → Light House','6 min + 5 min walk','₹5–10',10)]]]},
+ {t:'4:00 pm',opts:[['kapali',[g('Walk','15 min','Free'),g('Auto','5 min','~₹50',50)]],['nagpark',[g('Walk','20 min','Free')]]]},
+ {t:'4:30 pm',tag:'music',opts:[['c1',[g('Walk','2 min','Free')]],['c2',[g('Walk','2 min','Free')]],['c3',[g('Auto','12 min','~₹90',90)]],['sunset',[g('Auto','12 min','~₹100',100)]]]},
+ {t:'7:00 pm',opts:[['myldinner',[g('Walk','5 min','Free')]],['tripdinner',[g('MRTS Thirumayilai → Chepauk','10 min','₹5–10',10)]]],back:[g('MRTS Thirumayilai → Chepauk','10 min, check late trains','₹5–10',10),g('Auto','15 min, about 4 km','~₹120',120)]}
+]},
+{id:'d2',label:'Fri 4 Dec',slots:[
+ {t:'5:45 am',tag:'sunrise',opts:[['elliots',[g('Auto or cab','25 min, about 7 km','~₹200',200)]],['marina',[g('Walk','15 min','Free')]],['nagpark',[g('MRTS Chepauk → Thirumayilai','10 min + 8 min walk','₹5–10',10)]]]},
+ {t:'6:45 am',opts:[['ashta',[g('Walk','5 min','Free')]],['light',[g('Walk','25 min along the beach','Free')]]]},
+ {t:'7:30 am',opts:[['murugan',[g('Walk','10 min','Free')]],['ratna',[g('Auto','25 min','~₹200',200)]]]},
+ {t:'8:45 am',home:true,opts:[['stay',[g('Auto','25 min','~₹200',200)]]]},
+ {t:'10:30 am',tag:'music',opts:[['c4',[g('MRTS Chepauk → Thirumayilai','10 min + 10 min walk','₹5–10',10),g('Auto','15 min','~₹120',120)]],['light',[g('MRTS Chepauk → Light House','6 min + 5 min walk','₹5–10',10)]],['chepalace',[g('Walk','5 min','Free')]]]},
+ {t:'12:45 pm',opts:[['chlunch',[g('MRTS Thirumayilai → Chepauk','10 min','₹5–10',10)]],['mylmeals',[g('Walk','5 min','Free')]]]}
+]}];
+const EVENTS=[
+['Thu 3','4:30 pm','Shashank Subramanyam, flute','Bharatiya Vidya Bhavan, Mylapore',1],
+['Thu 3','4:30 pm','Gayathri Venkataraghavan, vocal','Narada Gana Sabha, Alwarpet',0],
+['Thu 3','6:45 pm','Dr. K. Gayathri, vocal','Bharatiya Vidya Bhavan, Mylapore',1],
+['Thu 3','6:45 pm','Sridevi Nrithyalaya, dance','Narada Gana Sabha, Alwarpet',0],
+['Fri 4','10:30 am','Kanyakumari A., violin','Bharatiya Vidya Bhavan, Mylapore',1],
+['Fri 4','4:30 pm','Rajhesh Vaidhya, veena','Bharatiya Vidya Bhavan, Mylapore',1],
+['Fri 4','4:45 pm','Ramana Balachandhran, veena','Youth Hostel, Indira Nagar, Adyar',1],
+['Fri 4','6:45 pm','Abhishek Raghuram, vocal','Narada Gana Sabha, Alwarpet',0]];
+const CHECKS=[
+['Rain & heat',[['Compact umbrella','Showers likely both days'],['Light rain jacket or poncho'],['Quick-dry cotton clothes','31°C and humid'],['Floaters or sandals that handle puddles'],['Zip-lock bags for phone and cash'],['Small towel'],['Sunscreen, cap, sunglasses'],['Refillable water bottle']]],
+['Health kit (general)',[['ORS sachets','For heat and sweating'],['Your regular medicines'],['A fever or pain reliever you already use'],['Antacid for rich food'],['Anti-allergy tablet if you get allergies','Damp weather can set it off'],['Mosquito repellent','Rain brings mosquitoes'],['Plasters and antiseptic cream'],['Hand sanitiser and tissues']]],
+['Temples & concerts',[['Modest clothes covering shoulders and knees'],['Slip-on footwear','Shoes come off at temples'],['Light shawl for cold concert halls'],['A small notebook for shayari']]],
+['Money & phone',[['UPI app working, plus ₹500 in small notes','For autos and stalls'],['Power bank and cable'],['Photo ID'],['Your stay address saved, ideally in Tamil too'],['Offline map of Chennai downloaded']]]];
+const HABITS=[['sunrise','Early riser: sunrise walks and runs'],['music','Live music']];
+
+/* ---------- state ---------- */
+const KEY='yatra.chennai.v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const fresh=()=>({day:0,cur:0,habits:{sunrise:true,music:true},checks:{},spent:[],lang:'English',offSeen:0,
+  plan:DAYS.map(d=>d.slots.map((s,i)=>({k:i,sel:0,done:false})))});
+let S=store.get()||window.__MS||fresh();S.taste=S.taste||{sunrise:{s:2,told:1},music:{s:2,told:1},museum:{s:2,told:1}};
+const save=()=>store.set(S);
+const place=k=>k==='stay'?STAY:PLACES[k];
+const tmin=t=>{const m=String(t).match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m[1]%12;if(m[3].toLowerCase()==='pm')h+=12;return h*60+ +m[2]};
+const tfmt=n=>{n=((n%1440)+1440)%1440;let h=Math.floor(n/60),m=n%60;const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+function slotOf(di,p){return p.custom?{t:'',opts:[[p.place,[]]],custom:1}:DAYS[di].slots[p.k]}
+function stops(di){const out=[];let prev=null;
+  for(const p of S.plan[di]){if(p.skip)continue;const base=slotOf(di,p);if(!base||(base.tag&&S.habits[base.tag]===false))continue;
+    let slot=base;const early=prev&&!base.custom&&tmin(base.t)<tmin(prev.slot.t)+30;if(base.custom&&p.t&&!(prev&&tmin(p.t)<tmin(prev.slot.t)+30)){slot={...base,t:p.t}}else if(base.custom||early){const a=prev?place(sel(prev)[0]):STAY,b=place(base.custom?p.place:(base.opts[p.sel]||base.opts[0])[0]);const st=(prev?tmin(prev.slot.t)+(prev.slot.home?45:75):420)+autoMin(a,b);slot={...base,t:tfmt(Math.ceil(st/15)*15)}}
+    const x={p,slot};out.push(x);prev=x}
+  return out}
+const sel=x=>x.slot.opts[x.p.sel]||x.slot.opts[0];
+
+/* ---------- map ---------- */
+const svg=document.getElementById('map');const NS='http://www.w3.org/2000/svg';
+const X=lng=>(lng-80.18)*9740, Y=lat=>(13.12-lat)*10000;
+const pts=a=>a.map(([la,ln])=>X(ln).toFixed(1)+','+Y(la).toFixed(1)).join(' ');
+const COAST=[[13.12,80.302],[13.10,80.299],[13.085,80.2935],[13.078,80.2915],[13.070,80.2895],[13.06,80.2880],[13.05,80.2866],[13.04,80.2851],[13.032,80.2831],[13.025,80.2813],[13.016,80.2796],[13.010,80.2784],[13.0,80.2760],[12.99,80.2732],[12.97,80.2696],[12.95,80.266]];
+const COOUM=[[13.0703,80.2893],[13.0712,80.2840],[13.0725,80.2790],[13.0735,80.2740],[13.0745,80.2690],[13.0760,80.2630],[13.0770,80.2560],[13.0790,80.2480],[13.0800,80.2350],[13.0790,80.2200]];
+const ADYAR=[[13.0130,80.2789],[13.0138,80.2740],[13.0150,80.2690],[13.0158,80.2640],[13.0168,80.2580],[13.0190,80.2500],[13.0200,80.2400],[13.0170,80.2250],[13.0150,80.2100]];
+const ROADS=[[[13.0795,80.2866],[13.070,80.2850],[13.06,80.2838],[13.05,80.2825],[13.04,80.2810],[13.033,80.2793],[13.025,80.2780],[13.016,80.2772]],
+[[13.0800,80.2795],[13.0700,80.2730],[13.0620,80.2650],[13.0530,80.2560],[13.0420,80.2470],[13.0300,80.2400],[13.0150,80.2330]],
+[[13.0472,80.2818],[13.0445,80.2700],[13.0420,80.2580],[13.0400,80.2480]],
+[[13.0420,80.2580],[13.0300,80.2560],[13.0150,80.2530],[13.0050,80.2560],[13.0000,80.2650]]];
+const MRTS=[['Chennai Beach',13.0920,80.2905],['Chennai Fort',13.0840,80.2830],['Park Town',13.0780,80.2760],['Chintadripet',13.0705,80.2755],['Chepauk',13.0632,80.2808],['Triplicane',13.0545,80.2790],['Light House',13.0415,80.2788],['Mundagakanni Amman Koil',13.0357,80.2745],['Thirumayilai',13.0333,80.2678],['Mandaveli',13.0250,80.2640],['Greenways Road',13.0170,80.2590],['Kotturpuram',13.0080,80.2550]];
+const AREAS=[['TRIPLICANE',13.0555,80.2700],['MYLAPORE',13.0300,80.2620],['EGMORE',13.0760,80.2530],['BESANT NAGAR',12.9960,80.2620],['GEORGE TOWN',13.0930,80.2780],['ALWARPET',13.0360,80.2500]];
+let vb={x:0,y:0,w:600,h:800};
+function base(){
+  const land=`${pts(COAST)} ${X(80.15)},${Y(12.95)} ${X(80.15)},${Y(13.12)}`;
+  const mrts=MRTS.map(([n,la,ln])=>[la,ln]);
+  let h=`<rect x="-3000" y="-3000" width="9000" height="9000" fill="var(--sea)"/>
+  <defs><pattern id="wv" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 q15 -8 30 0 t30 0" fill="none" stroke="var(--sea2)" stroke-width="2"/></pattern></defs>
+  <rect x="-3000" y="-3000" width="9000" height="9000" fill="url(#wv)" opacity=".7"/>
+  <polygon points="${land}" fill="var(--land)"/>
+  <polyline points="${pts(COAST)}" fill="none" stroke="var(--sand)" stroke-width="34" stroke-linejoin="round" transform="translate(-14,0)"/>
+  <polyline points="${pts(COOUM)}" fill="none" stroke="var(--sea2)" stroke-width="9" stroke-linecap="round"/>
+  <polyline points="${pts(ADYAR)}" fill="none" stroke="var(--sea2)" stroke-width="16" stroke-linecap="round"/>
+  ${ROADS.map(r=>`<polyline points="${pts(r)}" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>`).join('')}
+  <polyline points="${pts(mrts)}" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="10 6" opacity=".8"/>
+  ${MRTS.map(([n,la,ln])=>`<circle cx="${X(ln)}" cy="${Y(la)}" r="5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>`).join('')}
+  ${AREAS.map(([n,la,ln])=>`<text class="area" x="${X(ln)}" y="${Y(la)}" text-anchor="middle">${n}</text>`).join('')}
+  <text class="area" x="${X(80.297)}" y="${Y(13.03)}" fill="#cfe6ee" style="fill:#cfe6ee" transform="rotate(-80 ${X(80.297)} ${Y(13.03)})">BAY OF BENGAL</text>
+  <text class="area" x="${X(80.258)}" y="${Y(13.0815)}">Cooum</text><text class="area" x="${X(80.247)}" y="${Y(13.024)}">Adyar</text>
+  <g class="mrtsl">${MRTS.map(([n,la,ln])=>`<text class="lbl" data-st x="${X(ln)-8}" y="${Y(la)+4}" text-anchor="end" style="font-size:11px">${n}</text>`).join('')}</g>`;
+  return h;
+}
+const BASE=base();
+const ICON={
+sunrise:'<path d="M2 15h16M5 15a5 5 0 0 1 10 0M10 4v3M4 7l2 2M16 7l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+sunset:'<path d="M2 15h16M5 15a5 5 0 0 1 10 0M10 10V4M7 7l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+food:'<path d="M3 10h14a7 6 0 0 1-14 0zM7 4v4M10 3v5M13 4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+temple:'<path d="M5 18h10l-1-4H6zM6 14l1-4h6l1 4M7 10l1-4h4l1 4M9 6V3h2v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+music:'<path d="M8 15V4l9-2v11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="15" r="2.5" fill="currentColor"/><circle cx="15" cy="13" r="2.5" fill="currentColor"/>',
+museum:'<path d="M2 8l8-5 8 5zM4 9v7M8 9v7M12 9v7M16 9v7M2 17h16" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+fort:'<path d="M3 17V7h2v2h2V7h2v2h2V7h2v2h2V7h2v10zM9 17v-4h2v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+church:'<path d="M10 2v5M8 4h4M5 18V11l5-4 5 4v7zM9 18v-3h2v3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+light:'<path d="M8 18l1-12h2l1 12zM7 6h6M9 3h2v3H9zM3 4l3 1M17 4l-3 1" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+home:'<path d="M3 10l7-6 7 6M5 9v8h10V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+park:'<path d="M10 18v-6M10 3a5 5 0 0 1 4 8H6a5 5 0 0 1 4-8z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+shop:'<path d="M4 7h12l-1 11H5zM7 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
+const icon=(k,sz=16)=>`<svg viewBox="0 0 20 20" width="${sz}" height="${sz}" aria-hidden="true" style="vertical-align:-3px">${ICON[k]||ICON.home}</svg>`;
+const tShort=t=>t.replace(' am','a').replace(' pm','p');
+let NODES=[];
+function nodeList(){const list=stops(S.day);const pts=[{p:STAY,home:true}];list.forEach((x,i)=>pts.push({p:place(sel(x)[0]),x,i}));pts.push({p:STAY,home:true,end:true});return pts}
+function drawMap(){
+  const list=stops(S.day);const curX=list[S.cur];
+  let h=BASE;
+  const nodes=nodeList();NODES=nodes;
+  // edges
+  for(let e=0;e<nodes.length-1;e++){const a=nodes[e].p,b=nodes[e+1].p;if(a===b)continue;
+    const x1=X(a.lng),y1=Y(a.lat),x2=X(b.lng),y2=Y(b.lat);
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mari2)" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" class="evis"/>
+    <line class="edge" data-e="${e}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="30" style="cursor:pointer"/>
+    <g class="sc edgeb" data-e="${e}" data-x="${(x1+x2)/2}" data-y="${(y1+y2)/2}" style="cursor:pointer"><circle r="13" fill="var(--card)" stroke="var(--mari2)" stroke-width="2.5"/><path d="M-5 0h9M1-4l4 4-4 4" fill="none" stroke="var(--mari2)" stroke-width="2.5" stroke-linecap="round"/></g>`}
+  if(curX){curX.slot.opts.forEach((o,i)=>{if(i===curX.p.sel)return;const p=place(o[0]);h+=`<g class="alt sc" data-alt="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer"><circle r="10" fill="var(--card)" stroke="var(--mari2)" stroke-width="3" stroke-dasharray="4 3"/><text class="lbl" x="15" y="5">${esc(p.name.split(',')[0])} (alternative)</text></g>`})}
+  h+=`<g class="sc stay" data-x="${X(STAY.lng)}" data-y="${Y(STAY.lat)}"><circle r="12" fill="var(--sea)" stroke="#fff" stroke-width="3"/><g transform="translate(-8,-8)" style="color:#fff">${ICON.home.replace(/currentColor/g,'#fff').replace('<path','<path transform="scale(.8)"')}</g><text class="lbl" x="16" y="5">Your stay</text></g>`;
+  list.forEach((x,i)=>{const p=place(sel(x)[0]);
+    const on=i===S.cur,lab=`${i+1} · ${tShort(x.slot.t)}`,bd=badgeOf(S.day,sel(x)[0]),bw=bd?Math.round(14+bd.length*6.2):0,lw=Math.round(lab.length*7.4),w=44+lw+(bd?bw+6:0);
+    const fill=x.p.done?'var(--leaf)':on?'var(--ink)':'var(--card)',ink=x.p.done||on?'#fff':'var(--ink)',nw=Math.round(30+String(i+1).length*8);
+    h+=`<g class="pin sc" data-i="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer">
+      <line class="ldr" x1="0" y1="0" x2="0" y2="0" stroke="var(--mari2)" stroke-width="2"/>
+      <g class="pp" data-w="${w}" data-nw="${nw}"><g class="wg">
+       <g class="full"><rect width="${w}" height="32" rx="16" fill="${fill}" stroke="var(--mari)" stroke-width="${on?3:2}"/>
+        <circle cx="16" cy="16" r="11" fill="var(--mari)"/><g transform="translate(8,8)" style="color:#2a1a00">${icon(p.ic,16)}</g>
+        <text x="32" y="21" style="font:650 14px 'Anek Latin',sans-serif;fill:${ink}">${esc(lab)}</text>${bd?`<rect x="${36+lw}" y="7" width="${bw}" height="18" rx="9" fill="var(--mari)" opacity=".9"/><text x="${36+lw+bw/2}" y="20" text-anchor="middle" style="font:600 11px 'Hind Madurai',sans-serif;fill:#2a1a00">${esc(bd)}</text>`:''}</g>
+       <g class="mini" style="display:none"><rect width="${nw}" height="28" rx="14" fill="${fill}" stroke="var(--mari)" stroke-width="${on?3:2}"/><text x="${nw/2}" y="19" text-anchor="middle" style="font:700 14px 'Anek Latin',sans-serif;fill:${ink}">${i+1}</text></g>
+      </g></g>
+      <circle r="5" fill="${fill}" stroke="var(--mari2)" stroke-width="2.5"/></g>`});
+  svg.innerHTML=h;setVB();
+}
+function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const k=vb.w/Math.max(1,svg.clientWidth);
+  svg.querySelectorAll('.sc').forEach(el=>el.setAttribute('transform',`translate(${el.dataset.x},${el.dataset.y}) scale(${k})`));
+  svg.querySelectorAll('.edge').forEach(el=>el.setAttribute('stroke-width',30*k));
+  svg.querySelectorAll('.evis').forEach(el=>el.setAttribute('stroke-width',4*k));
+  svg.querySelectorAll('[data-st]').forEach(t=>t.style.display=vb.w<900?'':'none');layoutPins(k)}
+/* place each pill where it overlaps nothing; stop 1 and the selected stop go first */
+function layoutPins(k){const W=svg.clientWidth||380,H=svg.clientHeight||400;const pins=[...svg.querySelectorAll('.pin')];if(!pins.length)return;
+  const sx=el=>(+el.dataset.x-vb.x)/k,sy=el=>(+el.dataset.y-vb.y)/k;const boxes=[];
+  const hit=(r)=>boxes.some(b=>r.x<b.x+b.w+3&&r.x+r.w+3>b.x&&r.y<b.y+b.h+3&&r.y+r.h+3>b.y);
+  // anchors and the stay marker are obstacles
+  pins.forEach(el=>boxes.push({x:sx(el)-7,y:sy(el)-7,w:14,h:14}));
+  svg.querySelectorAll('.stay').forEach(el=>boxes.push({x:sx(el)-14,y:sy(el)-14,w:90,h:28}));
+  const order=pins.slice().sort((a,b)=>{const pa=(+a.dataset.i===S.cur?0:+a.dataset.i===0?1:2),pb=(+b.dataset.i===S.cur?0:+b.dataset.i===0?1:2);return pa-pb||+a.dataset.i-+b.dataset.i});
+  const cands=(w,h)=>[[-w/2,-h-12],[12,-h/2],[-w-12,-h/2],[-w/2,12],[10,-h-8],[-w-10,-h-8],[10,8],[-w-10,8],[-w/2,-h-48],[-w/2,48],[40,-h/2],[-w-40,-h/2],[30,-h-40],[-w-30,-h-40],[30,40],[-w-30,40],[-w/2,-h-84],[-w/2,84]];
+  const inView=r=>r.x>=4&&r.y>=4&&r.x+r.w<=W-56&&r.y+r.h<=H-4;
+  order.forEach(el=>{const pp=el.querySelector('.pp'),ax=sx(el),ay=sy(el);let pick=null,mini=false;
+    outer:for(const pass of [true,false])for(const m of [false,true]){const w=m?+pp.dataset.nw:+pp.dataset.w,h=m?28:32;
+      for(const [dx,dy] of cands(w,h)){const r={x:ax+dx,y:ay+dy,w,h};if(!hit(r)&&(!pass||inView(r))){pick={dx,dy,w,h,r};mini=m;break outer}}}
+    if(!pick){const w=+pp.dataset.nw;pick={dx:-w/2,dy:-40,w,h:28,r:{x:ax-w/2,y:ay-40,w,h:28}};mini=true}
+    boxes.push(pick.r);pp.setAttribute('transform',`translate(${pick.dx},${pick.dy})`);
+    pp.querySelector('.full').style.display=mini?'none':'';pp.querySelector('.mini').style.display=mini?'':'none';
+    const cx=Math.max(pick.dx,Math.min(0,pick.dx+pick.w)),cy=Math.max(pick.dy,Math.min(0,pick.dy+pick.h));const l=el.querySelector('.ldr');l.setAttribute('x2',cx);l.setAttribute('y2',cy)});
+  // the selected stop and stop 1 draw on top
+  [...order].reverse().forEach(el=>el.parentNode.appendChild(el));
+  // hide route arrows that sit under a pill
+  svg.querySelectorAll('.edgeb').forEach(el=>{const x=sx(el),y=sy(el);el.style.display=boxes.slice(pins.length+1).some(b=>x>b.x-12&&x<b.x+b.w+12&&y>b.y-12&&y<b.y+b.h+12)?'none':''})}
+function fit(list,pad=90){if(!list.length)return;const xs=list.map(p=>X(p.lng)),ys=list.map(p=>Y(p.lat));
+  const SW=Math.max(1,svg.clientWidth),SH=Math.max(1,svg.clientHeight),px=Math.min(90,SW*.22),py=Math.min(70,SH*.16);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const bw=Math.max(x1-x0,200),bh=Math.max(y1-y0,200);
+  const kk=Math.max(bw/(SW-2*px-56),bh/(SH-2*py));x0-=px*kk+28*kk;x1+=px*kk+28*kk;y0-=py*kk;y1+=py*kk;
+  const r=SW/SH;let w=x1-x0,h=y1-y0;
+  if(w/h<r){const nw=h*r;x0-=(nw-w)/2;w=nw}else{const nh=w/r;y0-=(nh-h)/2;h=nh}
+  vb={x:x0,y:y0,w,h};setVB()}
+const fitDay=()=>fit(stops(S.day).map(x=>place(sel(x)[0])),110);
+function focusCur(){const x=stops(S.day)[S.cur];if(!x)return;const ps=x.slot.opts.map(o=>place(o[0]));const prev=stops(S.day)[S.cur-1];if(prev)ps.push(place(sel(prev)[0]));fit(ps,120)}
+function zoom(f,cx,cy){cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;const w=vb.w*f,h=vb.h*f;if(w<150||w>6000)return;vb={x:cx-(cx-vb.x)*f,y:cy-(cy-vb.y)*f,w,h};setVB()}
+document.getElementById('zin').onclick=()=>zoom(.7);document.getElementById('zout').onclick=()=>zoom(1.4);document.getElementById('zfit').onclick=fitDay;
+let drag=null;
+svg.addEventListener('pointerdown',e=>{if(e.button===2)return;hideMenu();drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y,moved:false};svg.setPointerCapture(e.pointerId);
+  const t=e.target,it=t.closest&&(t.closest('.pin')||t.closest('[data-e]'));if(it){const d=drag;d.hold=setTimeout(()=>{if(drag!==d||d.moved)return;d.held=true;enterEdit();menuFor(it,d.x,d.y);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}},520)}});
+svg.addEventListener('contextmenu',e=>{e.preventDefault();const it=e.target.closest('.pin')||e.target.closest('[data-e]');enterEdit();if(it)menuFor(it,e.clientX,e.clientY)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const k=vb.w/svg.clientWidth;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;clearTimeout(drag.hold)}if(!drag.moved)return;vb.x=drag.vx-dx*k;vb.y=drag.vy-dy*k;setVB()});
+svg.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d)clearTimeout(d.hold);if(d&&d.held)return;if(d&&!d.moved){const t=document.elementFromPoint(e.clientX,e.clientY);const pin=t&&t.closest('.pin'),alt=t&&t.closest('.alt');
+  const edge=t&&t.closest('[data-e]');
+  if(editing){if(pin||edge)menuFor(pin||edge,e.clientX,e.clientY);else if(alt)chooseAlt(+alt.dataset.alt);else exitEdit();return}
+  if(pin){S.cur=+pin.dataset.i;save();render(false);openStop(S.cur)}else if(alt){chooseAlt(+alt.dataset.alt)}else if(edge){openRoute(+edge.dataset.e)}}});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const cx=vb.x+(e.clientX-r.left)/r.width*vb.w,cy=vb.y+(e.clientY-r.top)/r.height*vb.h;zoom(e.deltaY>0?1.15:.87,cx,cy)},{passive:false});
+
+/* ---------- plan UI ---------- */
+const slider=document.getElementById('slider');
+const num=s=>{const m=String(s).match(/\d+/g);return m?+m[m.length-1]:0};
+function dayCost(di){let t=0;const L=stops(di);L.forEach((x,i)=>{const p=place(sel(x)[0]);t+=(p.entry||0)+(p.food||0)+(goFor(di,L,i)[0]?.n||0)});if(L.length)t+=homeGo(di,L).n;return t}
+function render(focus){
+  document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===S.day}">${d.label}</button>`).join('')+
+   `<span class="spend">Rough spend for the day: <b>₹${dayCost(S.day).toLocaleString('en-IN')}</b> per person</span>`;
+  const list=stops(S.day);if(S.cur>=list.length)S.cur=Math.max(0,list.length-1);
+  slider.innerHTML=list.map((x,i)=>{const o=sel(x),p=place(o[0]);const first=i===0;
+    const goFrom=first?'From your stay':'From stop '+i;const gl=goFor(S.day,list,i);
+    const hb=i===list.length-1?homeGo(S.day,list):null;const back=hb?`<div><span>Home: ${esc(hb.m)}, ${esc(hb.t)}</span><span>${esc(hb.c)}</span></div>`:'';
+    const late=i>0&&tmin(x.slot.t)<tmin(list[i-1].slot.t)?'<div class="warn">This time is earlier than the stop before it. Move it, or treat the time as flexible.</div>':'';
+    const maps='https://www.google.com/maps/search/?api=1&query='+p.lat+'%2C'+p.lng;
+    return `<article class="stop${i===S.cur?' on':''}${x.p.done?' done':''}" data-i="${i}">
+    <div class="sh"><div class="num">${x.p.done?'✓':i+1}</div><div><div class="time">${icon(p.ic)} ${esc(x.slot.t)}</div><h3><button class="lnk" data-open>${esc(p.name)}</button></h3><div class="kind">${esc(p.kind)}</div></div></div>
+    <p>${esc(p.what)}</p>
+    <dl class="facts"><dt>Open</dt><dd>${esc(p.open||'—')}${p.check?' <span class="warn">(check)</span>':''}</dd>
+    <dt>Spend</dt><dd>${p.entry?'₹'+p.entry+' entry · ':''}${p.food?'about ₹'+p.food+' food/snacks':'free'}</dd>
+    ${p.tip?`<dt>Tip</dt><dd>${esc(p.tip)}</dd>`:''}</dl>
+    ${p.sig?`<div class="sig">Signal can drop inside big temples, halls and museums (general caution, not a measured dead spot). <button class="sm" data-off>Get ready offline</button></div>`:''}
+    ${late}<div class="go"><div class="kind">${goFrom} · <button class="lnk" data-route>all ways to get there</button></div>${gl.map(r=>`<div><span>${esc(r.m)} · ${esc(r.t)}</span><span>${esc(r.c)}</span></div>`).join('')}${back}</div>
+    ${x.slot.opts.length>1?`<div><div class="kind">Swap for</div><div class="alts">${x.slot.opts.map((a,j)=>`<button data-sw="${j}" aria-pressed="${j===x.p.sel}">${esc(place(a[0]).name.split(',')[0].split(' & ')[0])}</button>`).join('')}</div></div>`:''}
+    <div class="acts"><button class="sm ${x.p.done?'':'pri'}" data-done>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-up aria-label="Move earlier">↑</button><button class="sm" data-dn aria-label="Move later">↓</button><button class="sm" data-open>Details</button><button class="sm" data-skip>${x.slot.custom?'Remove':'Skip'}</button><button class="sm" data-jr>Add memory</button><a class="sm" style="align-self:center;font-size:14px" href="${maps}" target="_blank" rel="noopener">Google Maps</a></div>
+    </article>`}).join('')||'<p class="empty">No stops for this day. Turn your habits back on in Your trip.</p>';
+  document.getElementById('pos').textContent=list.length?`Stop ${S.cur+1} of ${list.length}`:'';
+  drawMap();
+  if(focus){focusCur();const el=slider.children[S.cur];if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})}
+  fillStopSelect();renderEdit();renderTL();renderLearn();
+}
+function chooseAlt(j){const x=stops(S.day)[S.cur];if(!x)return;learn(place(sel(x)[0]).ic,-.5,'swap');x.p.sel=j;learn(place(sel(x)[0]).ic,1,'swap');save();render(true)}
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;S.cur=0;save();render(false);fitDay()});
+slider.addEventListener('click',e=>{const card=e.target.closest('.stop');if(!card)return;const i=+card.dataset.i;const list=stops(S.day);const x=list[i];
+  if(e.target.closest('a'))return;
+  if(e.target.closest('[data-off]')){offlineDlg(place(sel(x)[0]).name);return}
+  if(e.target.closest('[data-open]')){S.cur=i;save();render(false);openStop(i);return}
+  if(e.target.closest('[data-route]')){S.cur=i;save();render(false);openRoute(i);return}
+  if(e.target.closest('[data-skip]')){skipStop(x);return}
+  const sw=e.target.closest('[data-sw]');S.cur=i;
+  if(sw){learn(place(sel(x)[0]).ic,-.5,'swap');x.p.sel=+sw.dataset.sw;learn(place(sel(x)[0]).ic,1,'swap')}
+  else if(e.target.closest('[data-done]')){x.p.done=!x.p.done;if(x.p.done)learn(place(sel(x)[0]).ic,.5,'done');save();render(false);if(x.p.done&&!place(sel(x)[0]).id)askVisit(i);return}
+  else if(e.target.closest('[data-up]')||e.target.closest('[data-dn]')){const up=!!e.target.closest('[data-up]');const arr=S.plan[S.day];const a=arr.indexOf(x.p),b=up?arr.indexOf(list[i-1]?.p):arr.indexOf(list[i+1]?.p);if(b>=0){[arr[a],arr[b]]=[arr[b],arr[a]];S.cur=up?i-1:i+1}}
+  else if(e.target.closest('[data-jr]')){gotoTab('journal');document.getElementById('jstop').value=S.day+':'+x.p.k;document.getElementById('jtext').focus();return}
+  save();render(true)});
+const step=d=>{const n=stops(S.day).length;if(!n)return;S.cur=Math.min(n-1,Math.max(0,S.cur+d));save();render(true)};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(document.getElementById('v-plan').hidden||e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* ---------- checklist & events & habits ---------- */
+document.getElementById('events').innerHTML=EVENTS.map(e=>`<div class="evt"><span class="t">${e[0]} · ${e[1]}</span><span><b>${esc(e[2])}</b><br>${esc(e[3])} · ${e[4]?'<span class="free">Free</span>':'Ticketed'}</span></div>`).join('');
+function renderChecks(){document.getElementById('checks').innerHTML=CHECKS.map(([h,items],a)=>`<div class="panel"><h3>${h}</h3>${items.map(([t,s],b)=>{const id=`ck${a}_${b}`;return `<div class="ck"><input type="checkbox" id="${id}" ${S.checks[id]?'checked':''}><label for="${id}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</label></div>`}).join('')}</div>`).join('')}
+renderChecks();
+document.getElementById('checks').addEventListener('change',e=>{if(e.target.id){S.checks[e.target.id]=e.target.checked;save()}});
+function renderHabits(){document.getElementById('habits').innerHTML=HABITS.map(([k,l])=>`<label><input type="checkbox" data-h="${k}" ${S.habits[k]!==false?'checked':''}> ${l}</label>`).join('')}
+renderHabits();
+document.getElementById('habits').addEventListener('change',e=>{const k=e.target.dataset.h;if(!k)return;S.habits[k]=e.target.checked;save();render(false)});
+document.getElementById('reset').onclick=()=>{const keep={checks:S.checks,spent:S.spent,lang:S.lang,offSeen:S.offSeen,taste:S.taste};S=fresh();Object.assign(S,keep);save();renderHabits();render(false);fitDay();gotoTab('plan')};
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function gotoTab(v){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  if(v==='plan'){render(false);fitDay()}if(v==='journal')renderJournal();if(v==='diary')buildBook();if(v==='budget')renderBudget();try{history.replaceState(null,'','#'+v)}catch(e){}}
+tabs.forEach(t=>t.onclick=()=>gotoTab(t.dataset.v));
+
+/* ---------- journal storage (IndexedDB, falls back to memory) ---------- */
+let mem=[];let idb=null;
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('yatra-journal',1);r.onupgradeneeded=()=>r.result.createObjectStore('e',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const tx=(mode,fn)=>new Promise((res,rej)=>{if(!idb)return res(null);try{const t=idb.transaction('e',mode);const r=fn(t.objectStore('e'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}catch(e){res(null)}});
+async function allEntries(){if(idb){const r=await tx('readonly',s=>s.getAll());if(r)return r}return mem}
+async function putEntry(e){if(idb){try{await tx('readwrite',s=>s.put(e));return}catch(err){}}mem=mem.filter(m=>m.id!==e.id).concat(e)}
+async function delEntry(id){if(idb){try{await tx('readwrite',s=>s.delete(id))}catch(e){}}mem=mem.filter(m=>m.id!==id)}
+function shrink(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',.78))}catch(e){res(fr.result)}};im.onerror=()=>res(null);im.src=fr.result};fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
+const photosOf=async input=>(await Promise.all([...(input.files||[])].slice(0,8).map(shrink))).filter(Boolean);
+function stopLabel(ref){if(!ref)return'Anywhere';const [d,k]=ref.split(':');const pp=S.plan[+d]?.find(p=>String(p.k)===k);if(!pp)return'Anywhere';const sl=slotOf(+d,pp);return sl?place((sl.opts[pp.sel]||sl.opts[0])[0]).name:'Anywhere'}
+function fillStopSelect(){const el=document.getElementById('jstop');const v=el.value;el.innerHTML='<option value="">Anywhere on the trip</option>'+DAYS.map((d,di)=>stops(di).filter(x=>!x.slot.home).map(x=>`<option value="${di}:${x.p.k}">${d.label.split(' ')[0]} · ${esc(place(sel(x)[0]).name)}</option>`).join('')).join('');el.value=v}
+const LABEL={note:'Note',shayari:'Shayari',photo:'Photos',people:'Someone I met',hiccup:'Hiccup & fix',visit:'Visit'};
+document.getElementById('jform').addEventListener('submit',async e=>{e.preventDefault();const text=document.getElementById('jtext').value.trim();const inp=document.getElementById('jphotos');const photos=await photosOf(inp);
+  const msg=document.getElementById('jmsg');if(!text&&!photos.length){msg.textContent='Add some words or a photo first.';return}
+  await putEntry({id:Date.now()+''+Math.random().toString(36).slice(2,6),at:Date.now(),type:document.getElementById('jtype').value,stop:document.getElementById('jstop').value,text,photos});
+  document.getElementById('jtext').value='';inp.value='';msg.textContent='Saved to your journal.';renderJournal()});
+async function renderJournal(){const list=(await allEntries()).sort((a,b)=>b.at-a.at);const el=document.getElementById('jlist');
+  if(!list.length){el.innerHTML='<p class="empty">Nothing yet. Notes, shayari and photos you add, and your answers when you finish a stop, show up here.</p>';return}
+  el.innerHTML=list.map(e=>`<div class="je ${e.type}"><div class="meta"><span>${LABEL[e.type]||'Note'} · ${esc(stopLabel(e.stop))}</span><span>${new Date(e.at).toLocaleString('en-IN',{weekday:'short',hour:'numeric',minute:'2-digit'})}</span></div>
+  ${e.rating?`<div aria-label="${e.rating} stars">${'★'.repeat(e.rating)}${'☆'.repeat(5-e.rating)}</div>`:''}
+  ${e.text?`<div class="txt">${esc(e.text)}</div>`:''}${e.people?`<div class="txt"><b>Met:</b> ${esc(e.people)}</div>`:''}
+  ${e.photos?.length?`<div class="thumbs">${e.photos.map(p=>`<img alt="" src="${p.startsWith('data:image/')?p:''}">`).join('')}</div>`:''}
+  <div><button class="sm" data-del="${esc(e.id)}">Delete</button></div></div>`).join('')}
+document.getElementById('jlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.sure){await delEntry(b.dataset.del);renderJournal()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}});
+
+/* ---------- pop-up after a stop ---------- */
+const dlg=document.getElementById('dlg');
+function askVisit(i){const x=stops(S.day)[i];if(!x||x.slot.home)return;const p=place(sel(x)[0]);let rating=0;
+  const body=document.getElementById('dlgbody');
+  body.innerHTML=`<button class="x" id="dx" aria-label="Close">✕</button><h2 style="padding-right:44px">How was ${esc(p.name)}?</h2><p class="note">All optional. Close it to skip; anything you add goes into your memory diary.</p>
+  <div><div class="kind">Your rating</div><div class="stars" id="st">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} stars">★</button>`).join('')}</div></div>
+  <label>Did you take pictures?<input type="file" id="dp" accept="image/*" multiple></label>
+  <label>A note, or a line of shayari<textarea id="dn" placeholder="What stayed with you?"></textarea></label>
+  <label>Did you meet anyone? How were they?<input id="dm" placeholder="The flower seller, a fellow rasika at the concert…"></label>
+  <div class="acts"><button class="pri" id="ds">Save to my diary</button><button id="dk">Skip</button></div>`;
+  const st=body.querySelector('#st');st.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;rating=+b.dataset.n;[...st.children].forEach((c,j)=>c.classList.toggle('lit',j<rating))};
+  const close=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
+  body.querySelector('#dx').onclick=close;body.querySelector('#dk').onclick=close;
+  body.querySelector('#ds').onclick=async()=>{const photos=await photosOf(body.querySelector('#dp'));const text=body.querySelector('#dn').value.trim(),people=body.querySelector('#dm').value.trim();
+    if(rating)learn(p.ic,rating-3,'rate');
+    if(rating||photos.length||text||people)await putEntry({id:Date.now()+'v',at:Date.now(),type:'visit',stop:S.day+':'+x.p.k,rating,text,people,photos});close()};
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+
+/* ---------- memory diary (book) ---------- */
+let pages=[],pi=0;
+async function buildBook(){const ents=(await allEntries()).sort((a,b)=>a.at-b.at);
+  const by={};ents.forEach(e=>{(by[e.stop||'']??=[]).push(e)});
+  const photosAll=ents.flatMap(e=>e.photos||[]);
+  pages=[`<div class="page cover"><h2>Chennai</h2><p style="font-size:22px;margin:6px 0 0">3–4 December 2026</p><p style="margin:4px 0 0;opacity:.85">A day and a half by the Bay of Bengal</p></div>`];
+  DAYS.forEach((d,di)=>{const list=stops(di);
+    pages.push(`<div class="page"><h2>${d.label}</h2><p>${list.filter(x=>!x.slot.home).map((x,i)=>`${esc(x.slot.t)} — ${esc(place(sel(x)[0]).name)}${x.p.done?' ✓':''}`).join('<br>')}</p></div>`);
+    list.forEach(x=>{const es=by[di+':'+x.p.k];if(!es&&!x.p.done)return;if(x.slot.home&&!es)return;
+      const p=place(sel(x)[0]);const r=Math.max(0,...(es||[]).map(e=>e.rating||0));
+      const ph=(es||[]).flatMap(e=>e.photos||[]).filter(s=>s.startsWith('data:image/'));
+      pages.push(`<div class="page"><h3>${esc(x.slot.t)} · ${esc(p.name)}</h3>${r?`<div style="color:#c97900;font-size:22px">${'★'.repeat(r)}${'☆'.repeat(5-r)}</div>`:''}
+      ${ph.length?`<div class="ph">${ph.slice(0,6).map(s=>`<img alt="" src="${s}">`).join('')}</div>`:''}
+      ${(es||[]).map(e=>`${e.text?`<p style="white-space:pre-wrap">${e.type==='hiccup'?'<b>A hiccup:</b> ':''}${esc(e.text)}</p>`:''}${e.people?`<p><b>Met:</b> ${esc(e.people)}</p>`:''}`).join('')}
+      ${!es?`<p style="opacity:.7">Visited ✓ — ${esc(p.kind)}</p>`:''}</div>`)})});
+  const loose=by['']||[];if(loose.length){pages.push(`<div class="page"><h3>Along the way</h3>${loose.map(e=>`${e.photos?.length?`<div class="ph">${e.photos.filter(s=>s.startsWith('data:image/')).slice(0,4).map(s=>`<img alt="" src="${s}">`).join('')}</div>`:''}${e.text?`<p style="white-space:pre-wrap">${e.type==='hiccup'?'<b>A hiccup:</b> ':''}${esc(e.text)}</p>`:''}${e.people?`<p><b>Met:</b> ${esc(e.people)}</p>`:''}`).join('')}</div>`)}
+  const done=DAYS.reduce((n,d,di)=>n+stops(di).filter(x=>x.p.done&&!x.slot.home).length,0);
+  pages.push(`<div class="page"><h2>The end, for now</h2><p>${done} places visited · ${photosAll.length} photos · ${ents.filter(e=>e.type==='shayari').length} shayari · ${ents.filter(e=>e.people).length+ents.filter(e=>e.type==='people').length} people met</p>${ents.some(e=>e.type==='hiccup')?'<p>And the hiccups? Sorted, one by one.</p>':''}<p>Until the next journey.</p></div>`);
+  if(pages.length===4&&!ents.length&&!done)pages.splice(2,0,`<div class="page"><h3>Empty pages, waiting</h3><p>Mark a stop Done and answer the little pop-up, or add notes and photos in the Journal. Each place gets its own page here.</p></div>`);
+  pi=Math.min(pi,pages.length-1);showPage(0)}
+function showPage(dir){const book=document.getElementById('book');
+  const mk=i=>{const w=document.createElement('div');w.innerHTML=pages[i];const el=w.firstElementChild;el.insertAdjacentHTML('beforeend',i?`<span class="pn">${i}</span>`:'');return el};
+  if(!dir){book.replaceChildren(mk(pi))}
+  else if(dir>0){const old=book.lastElementChild;pi++;book.insertBefore(mk(pi),old);requestAnimationFrame(()=>old.classList.add('turn'));setTimeout(()=>old.remove(),820)}
+  else{pi--;const nw=mk(pi);nw.classList.add('turn');book.appendChild(nw);requestAnimationFrame(()=>requestAnimationFrame(()=>nw.classList.remove('turn')));setTimeout(()=>{while(book.children.length>1)book.firstElementChild.remove()},820)}
+  document.getElementById('bpos').textContent=`Page ${pi+1} of ${pages.length}`;
+  document.getElementById('bprev').disabled=pi===0;document.getElementById('bnext').disabled=pi>=pages.length-1}
+document.getElementById('bnext').onclick=()=>{if(pi<pages.length-1)showPage(1)};document.getElementById('bprev').onclick=()=>{if(pi>0)showPage(-1)};
+
+
+/* ---------- shared dialog helper ---------- */
+function openDlg(html){const body=document.getElementById('dlgbody');body.innerHTML='<button class="x" data-x aria-label="Close">✕</button>'+html;body.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeDlg);try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}return body}
+let closeDlg=function(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
+
+/* ---------- offline ---------- */
+function offlineDlg(where){const weak=[...new Set(DAYS.flatMap((d,di)=>stops(di).map(x=>place(sel(x)[0])).filter(p=>p.sig).map(p=>p.name.split(',')[0].split(' & ')[0])))];
+openDlg(`<h2 style="padding-right:44px">${where?'Ready for '+esc(where):'Mansooba works offline'}</h2>
+<p><b>Saved on this phone${S.offAt?' at '+hm(S.offAt):''}, both days:</b> the map, every stop card, written directions and fares for each leg, the checklist, weather (IMD forecast issued 1 Dec), SOS numbers with the nearest hospital and police for each stop, the Tamil phrasebook, and your journal and diary. It updates itself whenever you have signal; there's nothing to press.</p>
+${weak.length?`<p><b>Signal can be patchy at:</b> ${esc(weak.join(', '))}. Each of these cards has an offline kit ready: directions, a card to show the driver in Tamil, your stay's address in Tamil, and phrases for that place.</p>`:''}
+<p><b>Still needs internet:</b> live translation, reading signs with the camera, understanding free-form voice (simple commands like "skip stop 3" still work offline), Google Maps links and the photos link.</p>
+<p><b>Installed app:</b> once Mansooba is installed and opened once with signal, it reopens with no signal too, from its icon. If it isn't installed yet, use Install in the header. For turn-by-turn navigation, Google Maps' own offline map of Chennai helps too.</p>
+<div class="acts"><button class="pri" data-x>Got it</button></div>`)}
+const net=document.getElementById('net');
+const hm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).replace(' ',' ');
+function upd(){const on=navigator.onLine!==false;if(on){S.offAt=Date.now();try{store.set(S)}catch(e){}}
+  net.textContent=on?`Ready offline · saved ${hm(S.offAt)}`:`Offline · plan, map, cards and SOS still work`;net.style.background=on?'':'var(--mari)';net.style.color=on?'':'#2a1a00'}
+addEventListener('online',upd);addEventListener('offline',upd);upd();setInterval(()=>{if(navigator.onLine!==false&&!document.hidden)upd()},300000);
+net.onclick=()=>offlineDlg('');
+
+/* ---------- SOS ---------- */
+const NUMS=[['112','All emergencies (police, fire, ambulance), anywhere in India'],['108','Ambulance'],['100','Police'],['101','Fire'],['1091','Women\'s helpline'],['1066','Apollo Hospitals ambulance']];
+const HOSP=[['Government Royapettah Hospital','Westcott Road, Royapettah · emergency department (also listed as 044-28483052)','044-28483051',13.0553,80.2647],['Rajiv Gandhi Government General Hospital','Park Town, next to Chennai Central','044-25305000',13.0808,80.2775]];
+const POL=[['Triplicane (D1)','Near your stay','044-23452655'],['Marina (D5)','Marina Beach','044-23452558'],['Fort (B3)','Fort St George area','044-23452460'],['Mylapore (E1)','Kapaleeshwarar, Bhavan, San Thome','044-23452562'],['Shastri Nagar (J5)','Besant Nagar, Elliot\'s Beach','044-23452598']];
+const tel=n=>`<a href="tel:${n.replace(/[^0-9+]/g,'')}">${n}</a>`;
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+document.getElementById('sosb').onclick=()=>{const x=stops(S.day)[S.cur];const here=x?place(sel(x)[0]):STAY;
+  const hs=HOSP.map(h=>({h,d:km(here,{lat:h[3],lng:h[4]})})).sort((a,b)=>a.d-b.d);
+  openDlg(`<h2 style="padding-right:44px">Emergency help</h2><p class="note">Nothing is called or sent for you. Tap a number to call, or read it out.</p>
+  ${NUMS.map(([n,t])=>`<div class="callrow"><span>${esc(t)}</span><b>${tel(n)}</b></div>`).join('')}
+  <h3 style="margin-top:12px">Hospitals (from ${esc(here.name)})</h3>
+  ${hs.map(({h,d})=>`<div class="callrow"><span><b style="font-size:16px">${esc(h[0])}</b><br><span class="note">${esc(h[1])} · about ${d.toFixed(1)} km · <a href="https://www.google.com/maps/search/?api=1&query=${h[3]}%2C${h[4]}" target="_blank" rel="noopener">Map</a></span></span><span>${tel(h[2])}</span></div>`).join('')}
+  <h3 style="margin-top:12px">Police stations</h3>
+  ${POL.map(p=>`<div class="callrow"><span>${esc(p[0])}<br><span class="note">${esc(p[1])}</span></span><span>${tel(p[2])}</span></div>`).join('')}
+  <p class="note">Say: “Udhavi!” (help) · “Maruthuvamanai” (hospital). Hospital and station numbers come from public listings; 112 always works.</p>`)};
+
+/* ---------- budget ---------- */
+S.spent??=[];
+function renderBudget(){const pl=[0,1].map(dayCost),sp=[0,1].map(d=>S.spent.filter(e=>+e.day===d).reduce((a,e)=>a+e.amt,0));
+  const P=pl[0]+pl[1],T=sp[0]+sp[1];document.getElementById('bplan').textContent='₹'+P.toLocaleString('en-IN');document.getElementById('bspent').textContent='₹'+T.toLocaleString('en-IN');
+  document.getElementById('bbars').innerHTML=DAYS.map((d,i)=>{const pc=pl[i]?Math.min(100,sp[i]/pl[i]*100):0;return `<div class="bar"><span>${d.label}</span><span class="tr"><i class="${sp[i]>pl[i]?'over':''}" style="width:${pc}%"></i></span><span>₹${sp[i]} of ₹${pl[i]}</span></div>`}).join('')+
+  (T>P?`<p class="warn">You're ₹${T-P} over the plan.</p>`:T?`<p class="note">₹${P-T} left in the plan.</p>`:'');
+  document.getElementById('btab').innerHTML=S.spent.length?'<tr><th>Day</th><th>For</th><th class="n">₹</th><th></th></tr>'+S.spent.map((e,i)=>`<tr><td>${DAYS[e.day].label.split(' ')[0]}</td><td>${esc(e.cat)}${e.note?' · '+esc(e.note):''}</td><td class="n">${e.amt}</td><td class="n"><button class="sm" data-bd="${i}" aria-label="Remove">✕</button></td></tr>`).join(''):'<tr><td class="note">No spends logged yet.</td></tr>'}
+document.getElementById('bform').addEventListener('submit',e=>{e.preventDefault();const a=parseFloat(document.getElementById('bamt').value);if(!(a>0))return;S.spent.push({amt:Math.round(a),day:+document.getElementById('bday').value,cat:document.getElementById('bcat').value,note:document.getElementById('bnote').value.trim()});save();document.getElementById('bamt').value='';document.getElementById('bnote').value='';renderBudget()});
+document.getElementById('btab').addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(!b)return;S.spent.splice(+b.dataset.bd,1);save();renderBudget()});
+
+/* ---------- settings ---------- */
+const LANGS=['English','Hindi','Odia','Bengali','Telugu','Kannada','Malayalam','Marathi','Gujarati','Urdu','Punjabi'];
+S.lang??='English';const langEl=document.getElementById('lang');langEl.innerHTML=LANGS.map(l=>`<option ${l===S.lang?'selected':''}>${l}</option>`).join('');langEl.onchange=()=>{S.lang=langEl.value;save()};
+
+/* ---------- phrasebook & etiquette ---------- */
+const PHR=[['வணக்கம்','Vanakkam','Hello / greetings','नमस्ते'],['நன்றி','Nandri','Thank you','धन्यवाद'],['மன்னிக்கவும்','Mannikkavum','Sorry / excuse me','माफ़ कीजिए'],['ஆமாம் / இல்லை','Aamaam / Illai','Yes / No','हाँ / नहीं'],['எனக்கு தமிழ் தெரியாது','Enakku Tamizh theriyaadhu','I don\'t know Tamil','मुझे तमिल नहीं आती'],['ஆங்கிலம் பேசுவீர்களா?','Aangilam pesuveengalaa?','Do you speak English?','क्या आप अंग्रेज़ी बोलते हैं?'],['இது எவ்வளவு?','Idhu evvalavu?','How much is this?','यह कितने का है?'],['ரொம்ப விலை அதிகம்','Romba vilai adhigam','Too expensive','बहुत महँगा है'],['மீட்டர் போடுங்க','Meter podunga','Please use the meter','मीटर लगाइए'],['இங்கே நிறுத்துங்க','Inge niruthunga','Stop here','यहाँ रोकिए'],['நேரா / வலது / இடது','Neraa / valadhu / idadhu','Straight / right / left','सीधा / दाएँ / बाएँ'],['___ எங்கே?','___ enge?','Where is ___?','___ कहाँ है?'],['கழிப்பறை எங்கே?','Kazhipparai enge?','Where is the toilet?','शौचालय कहाँ है?'],['தண்ணீர்','Thanneer','Water','पानी'],['காரம் வேண்டாம்','Kaaram vendaam','Not spicy, please','तीखा नहीं'],['ஒரு காபி குடுங்க','Oru kaapi kudunga','One coffee, please','एक कॉफ़ी दीजिए'],['ரொம்ப நல்லா இருக்கு','Romba nallaa irukku','It\'s really good','बहुत अच्छा है'],['உதவி!','Udhavi!','Help!','मदद!'],['மருத்துவமனை','Maruthuvamanai','Hospital','अस्पताल'],['காவல் நிலையம்','Kaaval nilaiyam','Police station','पुलिस थाना']];
+document.getElementById('phr').innerHTML='<tr><th>Tamil</th><th>Say it</th><th>Means</th></tr>'+PHR.map(r=>`<tr><td class="ta">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}<br><span class="note">${r[3]}</span></td></tr>`).join('');
+const ETQ=[['Temples','Leave footwear at the stand outside (a small fee or tip), dress covering shoulders and knees, and don\'t photograph inside the sanctum.'],['Concerts','Silence your phone, and enter or leave between pieces, not during one. Applause is welcome at the end of a piece.'],['Eating','Meals come on a banana leaf; eat with your right hand if you like. Folding the leaf toward you after eating says you enjoyed it.'],['Autos','Agree the fare or ask for the meter before you sit. App autos give a fixed price.'],['Beach','Swimming at Marina is unsafe; enjoy it from the sand. Keep valuables zipped in crowds.'],['Manners','A smile and “Vanakkam” go a long way. Pass money and food with the right hand.']];
+document.getElementById('etq').innerHTML=ETQ.map(([h,t])=>`<div class="ck"><span><b>${h}:</b> ${t}</span></div>`).join('');
+
+/* ---------- translate & scan (asks Claude, needs internet) ---------- */
+let SAMPLE=null,DICT=null;const tout=document.getElementById('tout'),sout=document.getElementById('sout');
+const cu=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+cu('sample').then(x=>{SAMPLE=x;if(!x)document.getElementById('tnote').textContent='Live translation isn\'t available in this view. The phrasebook below works anywhere.'}).catch(()=>{});
+cu('dictation').then(d=>{DICT=d;if(!d)return;const b=document.getElementById('tmic');b.hidden=false;
+  d.onFinal(({text})=>{if(micFor==='help'){const v=document.getElementById('hq');if(v){v.value=text;helpAsk(text)}return}if(micFor==='plan'){const v=document.getElementById('vtx');if(v){v.value=text;doVoice(text)}return}const t=document.getElementById('tin');t.value=(t.value?t.value+' ':'')+text});
+  d.onState(({state})=>{if(micFor==='help'){const v=document.getElementById('hmic');if(v)v.textContent=state==='listening'?'■ Stop':'🎤 Ask';return}if(micFor==='plan'){const v=document.getElementById('vst');if(v)v.textContent=state==='listening'?'■ Stop listening':'Listening stopped';return}b.textContent=state==='listening'?'■ Stop':'🎤 Speak'})}).catch(()=>{});
+document.getElementById('tmic').onclick=()=>{if(!DICT)return;const b=document.getElementById('tmic');if(b.textContent.includes('Stop')){DICT.stop().catch(()=>{});return}DICT.start().catch(()=>{b.hidden=true})};
+let lastTa='';const sayBtn=document.getElementById('tsay');
+const canSay=()=>{try{return 'speechSynthesis' in window}catch(e){return false}};
+sayBtn.onclick=()=>{try{const u=new SpeechSynthesisUtterance(lastTa);u.lang='ta-IN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+function pickTa(t){const m=t.match(/Tamil:\s*(.+)/);lastTa=m?m[1].trim():'';sayBtn.hidden=!(lastTa&&canSay())}
+document.getElementById('tform').addEventListener('submit',async e=>{e.preventDefault();const txt=document.getElementById('tin').value.trim();if(!txt)return;
+  if(!SAMPLE||navigator.onLine===false){tout.textContent='Live translation needs internet. Try the phrasebook below.';return}
+  const to=document.getElementById('tdir').value==='to',L=S.lang||'English';
+  const prompt=to?`You help a traveller in Chennai speak to locals. Translate the traveller's words (in ${L} or English) into simple spoken Tamil. Reply in exactly three lines and nothing else:\nTamil: <Tamil script>\nSay it: <pronunciation in plain Latin letters>\nMeaning: <the meaning in ${L}>\n\nTraveller's words:\n${txt}`
+  :`You help a traveller in Chennai understand Tamil. The text below is Tamil (in Tamil script or Latin letters). Reply in exactly three lines and nothing else:\nMeaning: <natural translation in ${L}>\nTamil: <the text in Tamil script>\nSay it: <pronunciation in plain Latin letters>\n\nText:\n${txt}`;
+  tout.textContent='Translating…';const go=document.getElementById('tgo');go.disabled=true;
+  try{const r=await SAMPLE(prompt,{modelTier:'quick',onText:({text})=>{tout.textContent=text}});tout.textContent=r.text;pickTa(r.text)}
+  catch(err){tout.textContent=err&&err.code==='not_granted'?'Translation was not allowed in this view. The phrasebook still works.':'Couldn\'t translate just now. Check your connection and try again.'}
+  go.disabled=false});
+document.getElementById('scan').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!SAMPLE||navigator.onLine===false){sout.textContent='Reading signs needs internet. The Google Translate camera link below is another option.';return}
+  sout.textContent='Reading the sign…';
+  try{const lim=SAMPLE.limits?await SAMPLE.limits():{images:false};if(!lim||!lim.images){sout.textContent='Reading photos isn\'t available in this view. Try the Google Translate camera link below.';return}
+    const url=await shrink(f);if(!url)throw 0;const bin=atob(url.split(',')[1]);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const blob=new Blob([u8],{type:'image/jpeg'});const L=S.lang||'English';
+    const r=await SAMPLE(`This photo was taken by a traveller in Chennai. Read any Tamil (or other) text on the sign, board or menu. Reply in plain text:\nWhat it says: <translation in ${L}>\nTamil text: <the text as written>\nSay it: <pronunciation in Latin letters>\nTip: <one short practical note for the traveller, if useful>\nIf there is no readable text, say so in one line.`,{images:[blob],modelTier:'quick',onText:({text})=>{sout.textContent=text}});
+    sout.textContent=r.text}
+  catch(err){sout.textContent=err&&err.code==='not_granted'?'Reading photos was not allowed in this view.':'Couldn\'t read that photo just now. Try again, or use the Google Translate camera.'}
+  e.target.value=''});
+
+
+/* ---------- routes between nodes ---------- */
+const km2=(a,b)=>km(a,b);
+function nearestSt(p){let best=null;MRTS.forEach(([n,la,ln],i)=>{const d=km(p,{lat:la,lng:ln});if(!best||d<best.d)best={n,i,d}});return best}
+function routeOpts(a,b){const d=Math.max(.2,km(a,b)*1.3);const walk=Math.round(d/4.8*60);
+  const sa=nearestSt(a),sb=nearestSt(b);let train=null;
+  if(sa.d<=1.3&&sb.d<=1.3&&sa.i!==sb.i){const n=Math.abs(sa.i-sb.i),w1=Math.round(sa.d*1.3/4.8*60),w2=Math.round(sb.d*1.3/4.8*60),ride=n*3+2;train={t:w1+ride+w2+5,how:`Walk ${w1} min to ${sa.n} station, take the MRTS ${n} stop${n>1?'s':''} to ${sb.n} (about ${ride} min), then walk ${w2} min.`,c:'₹5–10 (check at the counter)'}}
+  const auto=Math.round((50+25*Math.max(0,d-1.8))/10)*10,cabT=Math.round(d/18*60+4);
+  return {d,walk:{t:walk,ok:d<=4},train,bus:{t:Math.round(d/12*60+12),ok:d>1.5},cab:{t:cabT,auto}}}
+const autoMin=(a,b)=>{const r=routeOpts(a,b);return r.walk.t<=20?r.walk.t:r.train?Math.min(r.train.t,r.cab.t+5):r.cab.t+5};
+function autoGo(a,b){const r=routeOpts(a,b);const out=[];
+  if(r.walk.t<=20)out.push(g('Walk',`${r.walk.t} min, about ${r.d.toFixed(1)} km`,'Free'));
+  if(r.train)out.push(g('MRTS train',`about ${r.train.t} min door to door`,'₹5–10',10));
+  out.push(g('Auto (meter estimate)',`${r.cab.t} min, about ${r.d.toFixed(1)} km`,`~₹${r.cab.auto}`,r.walk.t<=20?0:r.cab.auto));
+  if(r.walk.t>20&&r.train){out.unshift(out.splice(1,1)[0])}else if(r.walk.t>20&&!r.train){/* auto first */}
+  return out}
+function curatedOk(L,i){const x=L[i];if(x.slot.custom)return false;if(i===0)return x.p.k===0;const pv=L[i-1];return !pv.slot.custom&&pv.p.k===x.p.k-1}
+function goFor(di,L,i){const x=L[i];if(curatedOk(L,i))return sel(x)[1];const a=i?place(sel(L[i-1])[0]):STAY;return autoGo(a,place(sel(x)[0]))}
+function homeGo(di,L){const x=L[L.length-1];if(!x.slot.custom&&x.slot.back)return x.slot.back[0];const a=place(sel(x)[0]);if(a===STAY)return g('—','You\'re home','Free');return autoGo(a,STAY)[0]}
+
+/* ---------- history: back returns to the map as it was ---------- */
+const inView=()=>['#stop','#route'].includes(location.hash);
+function pushView(n){try{if(location.hash!=='#'+n)location.hash=n}catch(e){}}
+addEventListener('hashchange',()=>{if(!inView()&&dlg.open){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}});
+dlg.addEventListener('close',()=>{if(inView()){try{history.back()}catch(e){}}});
+closeDlg=function(){if(inView()){try{history.back()}catch(e){}setTimeout(()=>{if(dlg.open){try{dlg.close()}catch(e){dlg.removeAttribute('open')}try{history.replaceState(null,'','#plan')}catch(e){}}},350)}else{try{dlg.close()}catch(e){dlg.removeAttribute('open')}}};
+
+/* ---------- drawn place scenes (outside photos can't load here) ---------- */
+function scene(ic){const W=520,H=190;const sky={sunrise:['#4a6fa5','#ffc27a'],sunset:['#5b3f86','#ff8c61'],music:['#1d2b53','#7e5a9b'],food:['#ffe7b3','#ffd27a'],home:['#9fd3e6','#e6f6fb']}[ic]||['#7cc3e0','#dff3fa'];
+  let h=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`;
+  const ground=c=>`<rect y="150" width="${W}" height="40" fill="${c}"/>`;
+  if(ic==='sunrise'||ic==='sunset'){h+=`<circle cx="${ic==='sunrise'?330:180}" cy="128" r="34" fill="#ffd166"/><rect y="128" width="${W}" height="36" fill="#1b6f8f"/>${[0,1,2,3].map(i=>`<rect x="${(ic==='sunrise'?300:150)+i*6}" y="${134+i*7}" width="${60-i*12}" height="3" rx="1.5" fill="#ffd166" opacity=".7"/>`).join('')}<path d="M0 160 Q130 150 260 158 T520 156 V190 H0z" fill="#f0dca8"/><path d="M60 168 l4 -14 l4 14 M58 158 h12" stroke="#5b4a2a" stroke-width="2" fill="none"/>`}
+  else if(ic==='temple'){h+=ground('#c9a66b');const tiers=[[180,160,150],[192,148,128],[204,136,108],[214,126,90],[222,118,74],[230,112,60]];h+=tiers.map(([x,w,y],i)=>`<rect x="${x}" y="${y}" width="${W-2*x}" height="${i?14:30}" fill="${i%2?'#e9b44c':'#d9783a'}"/>`).join('')+`<rect x="236" y="40" width="48" height="20" rx="10" fill="#d9783a"/><path d="M260 22v18" stroke="#e9b44c" stroke-width="4"/><circle cx="260" cy="20" r="5" fill="#e9b44c"/><rect x="248" y="158" width="24" height="22" rx="10" fill="#5b2a12"/>`}
+  else if(ic==='fort'){h+=ground('#a7c27a')+`<rect x="60" y="100" width="400" height="55" fill="#d8c3a0"/>${Array.from({length:20},(_,i)=>`<rect x="${60+i*20}" y="90" width="12" height="12" fill="#d8c3a0"/>`).join('')}<rect x="300" y="45" width="40" height="60" fill="#f3efe6"/><path d="M296 48 L320 20 L344 48z" fill="#b5473a"/><path d="M150 40v60" stroke="#444" stroke-width="3"/><path d="M152 42h34l-6 8 6 8h-34z" fill="#ff9933"/><rect x="236" y="120" width="40" height="35" rx="20" fill="#6b5130"/>`}
+  else if(ic==='church'){h+=ground('#cfd8c8')+`<rect x="190" y="80" width="140" height="75" fill="#fbfbf7"/><path d="M240 80 L260 20 L280 80z" fill="#fbfbf7"/><path d="M260 8v16M254 14h12" stroke="#fbfbf7" stroke-width="3"/><rect x="250" y="110" width="20" height="45" rx="10" fill="#7a8ca0"/><circle cx="260" cy="95" r="9" fill="#9ec5e6"/>${[205,305].map(x=>`<rect x="${x}" y="100" width="10" height="24" rx="5" fill="#9ec5e6"/>`).join('')}`}
+  else if(ic==='light'){h+=`<rect y="150" width="${W}" height="40" fill="#1b6f8f"/><path d="M0 160 Q260 150 520 162 V190H0z" fill="#f0dca8"/><path d="M240 160 L250 40 L270 40 L280 160z" fill="#fff"/>${[60,90,120].map(y=>`<path d="M${248-(y-40)*.08} ${y} h${24+(y-40)*.16} v12 h-${24+(y-40)*.16}z" fill="#c0392b"/>`).join('')}<rect x="244" y="28" width="32" height="14" fill="#333"/><path d="M276 34 L360 18 L360 50z" fill="#ffd166" opacity=".55"/>`}
+  else if(ic==='music'){h+=`<rect y="140" width="${W}" height="50" fill="#5b2a12"/><path d="M90 140 V60 Q260 0 430 60 V140" fill="none" stroke="#e9b44c" stroke-width="8"/><rect x="250" y="95" width="20" height="45" fill="#e9b44c"/><path d="M240 95 h40 l-6 -8 h-28z" fill="#e9b44c"/>${[250,260,270].map(x=>`<path d="M${x} 86 q-4 -10 0 -16 q4 6 0 16" fill="#ffb11f"/>`).join('')}<path d="M150 90v-30l20-5v30" stroke="#fff4dc" stroke-width="3" fill="none"/><circle cx="146" cy="92" r="6" fill="#fff4dc"/><circle cx="166" cy="87" r="6" fill="#fff4dc"/><path d="M360 100v-28" stroke="#fff4dc" stroke-width="3"/><circle cx="356" cy="102" r="6" fill="#fff4dc"/>`}
+  else if(ic==='food'){h+=`<ellipse cx="260" cy="120" rx="220" ry="62" fill="#3d8b3d"/><path d="M60 120 H460" stroke="#2f6e2f" stroke-width="3"/>${[[200,110],[240,100],[230,135]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="24" ry="14" fill="#fffaf0"/>`).join('')}<circle cx="320" cy="115" r="26" fill="#e07a2f"/><circle cx="320" cy="115" r="19" fill="#c9601c"/><circle cx="380" cy="125" r="14" fill="#f4f1de"/><rect x="420" y="50" width="34" height="58" rx="5" fill="#c0c7cc"/>`}
+  else if(ic==='museum'){h+=ground('#b9c99a')+`<rect x="110" y="80" width="300" height="75" fill="#c9604a"/>${[150,210,270,330].map(x=>`<rect x="${x}" y="95" width="18" height="60" fill="#f1d9c0"/>`).join('')}<path d="M110 80 L260 40 L410 80z" fill="#b14d39"/>${[140,380].map(x=>`<circle cx="${x}" cy="66" r="16" fill="#e7c9a0"/>`).join('')}`}
+  else if(ic==='park'){h+=ground('#7fb069')+[80,170,330,430].map((x,i)=>`<rect x="${x-4}" y="110" width="8" height="45" fill="#6b4f2a"/><circle cx="${x}" cy="${100-i%2*10}" r="${30+i%2*8}" fill="#2f7d4f"/>`).join('')+`<path d="M200 190 Q260 150 300 150 Q340 150 360 190" fill="#e6d3a3"/>`}
+  else if(ic==='shop'){h+=ground('#b0b8c0')+`<rect x="120" y="50" width="280" height="105" fill="#5d7c8c"/>${Array.from({length:12},(_,i)=>`<rect x="${135+(i%6)*44}" y="${65+Math.floor(i/6)*40}" width="34" height="28" fill="#cde7f0"/>`).join('')}`}
+  else{h+=ground('#b9c99a')+`<rect x="180" y="60" width="160" height="95" fill="#f3efe6"/>${Array.from({length:8},(_,i)=>`<rect x="${195+(i%4)*36}" y="${75+Math.floor(i/4)*32}" width="22" height="20" fill="#9ec5e6"/>`).join('')}<path d="M170 62 L260 30 L350 62z" fill="#0e5a78"/>`}
+  return h+'</svg>'}
+
+/* ---------- weather alert for a stop ---------- */
+function wxFor(di,p,when){const day=di?'Fri 4 Dec: mostly cloudy with light rain, 23–31°C (IMD forecast issued 1 Dec).':'Thu 3 Dec: partly cloudy, moderate rain or a thunderstorm possible, 23–31°C (IMD forecast issued 1 Dec).';
+  let t=`<b>Weather:</b> ${day}`;
+  if(p.out)t+=' This stop is outdoors: <b>take an umbrella</b> and a cap, and head indoors if you hear thunder.';else if(p===STAY)t+=' Good time to dry off and recharge.';else t+=' Mostly indoors, so it\'s a good place to wait out a shower. Keep the umbrella for the way there.';
+  if(p.beach)t+=' After rain the sea runs rough: stay on the sand, no swimming.';
+  if(p.out){const k=backupFor(di,p,when);if(k){const b=PLACES[k];t+=`<div style="margin-top:8px">If it pours: <b>${esc(b.name.split(',')[0])}</b> is indoors, about ${km(p,b).toFixed(1)} km away. <button class="sm" data-rain="${k}">Swap it in</button></div>`}}
+  return t}
+
+/* ---------- stop detail page ---------- */
+async function openStop(i){const L=stops(S.day);const x=L[i];if(!x)return;const p=place(sel(x)[0]);
+  const maps='https://www.google.com/maps/search/?api=1&query='+p.lat+'%2C'+p.lng;
+  const pics='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.name+' Chennai');
+  const pos=L.map((y,j)=>`<option value="${j}" ${j===i?'selected':''}>Position ${j+1}</option>`).join('');
+  pushView('stop');
+  const body=openDlg(`<div class="hero" id="hero">${scene(p.ic)}</div>
+  <div class="time">${icon(p.ic)} Stop ${i+1} · ${esc(x.slot.t)} · ${esc(DAYS[S.day].label)}${badgeOf(S.day,sel(x)[0])?` · <span class="warn" style="font-weight:600">${esc(badgeOf(S.day,sel(x)[0]))}</span>`:''}</div>
+  <h2>${esc(p.name)}</h2><div class="kind">${esc(p.kind)}</div>
+  ${p.best?`<div class="best"><b>Best time to go</b><br>${esc(p.best)}</div>`:''}
+  <p style="margin:0">${esc(p.what)}</p>
+  <dl class="facts"><dt>Open</dt><dd>${esc(p.open||'—')}${p.check?' <span class="warn">(check)</span>':''}</dd><dt>Spend</dt><dd>${p.entry?'₹'+p.entry+' entry · ':''}${p.food?'about ₹'+p.food+' food/snacks':'free'}</dd>${p.tip?`<dt>Tip</dt><dd>${esc(p.tip)}</dd>`:''}</dl>
+  <div class="alert">${wxFor(S.day,p,x.slot.t)}</div>
+  ${p===STAY?'':kitFor(i,x,p)}
+  ${x.slot.opts.length>1?`<div><div class="kind">Swap for</div><div class="alts">${x.slot.opts.map((a,j)=>`<button data-dsw="${j}" aria-pressed="${j===x.p.sel}">${esc(place(a[0]).name.split(',')[0])}</button>`).join('')}</div></div>`:''}
+  <div class="acts"><button class="pri" data-ddone>${x.p.done?'Undo done':'Done ✓'}</button><button data-droute>${i?'Route from stop '+i:'Route from your stay'}</button><button data-dskip>${x.slot.custom?'Remove':'Skip this stop'}</button><select data-dpos aria-label="Move to position">${pos}</select></div>
+  <div class="acts"><a href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a><a href="${pics}" target="_blank" rel="noopener">See real photos</a></div>
+  <p class="note">The picture is a drawing: this page can't load outside photos. Add your own photo in the pop-up after you visit and it replaces the drawing.</p>
+  <div class="acts"><button data-x>‹ Back to map</button></div>`);
+  body.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeDlg);
+  body.onclick=e=>{const sw=e.target.closest('[data-dsw]');
+    if(sw){learn(place(sel(x)[0]).ic,-.5,'swap');x.p.sel=+sw.dataset.dsw;learn(place(sel(x)[0]).ic,1,'swap');save();render(false);openStopReplace(i);return}
+    if(e.target.closest('[data-ddone]')){x.p.done=!x.p.done;if(x.p.done)learn(p.ic,.5,'done');save();render(false);if(x.p.done){askVisit(i)}else openStopReplace(i);return}
+    if(e.target.closest('[data-droute]')){openRouteReplace(i);return}
+    const rn=e.target.closest('[data-rain]');if(rn){replaceWith(x,rn.dataset.rain);openStopReplace(S.cur);return}
+    if(e.target.closest('[data-dskip]')){closeDlg();skipStop(x)}};
+  body.querySelector('[data-dpos]').onchange=e=>{moveTo(x,+e.target.value);openStopReplace(S.cur)};
+  try{const ents=(await allEntries()).filter(e=>e.stop===S.day+':'+x.p.k&&e.photos&&e.photos.length).sort((a,b)=>b.at-a.at);const ph=ents[0]&&ents[0].photos.find(s=>s.startsWith('data:image/'));if(ph){const im=new Image();im.alt='Your photo of '+p.name;im.src=ph;const hero=body.querySelector('#hero');if(hero)hero.replaceChildren(im)}}catch(e){}}
+function openStopReplace(i){try{history.replaceState(null,'','#stop')}catch(e){}openStop(i)}
+
+/* ---------- route window for an edge ---------- */
+function openRoute(e){const L=stops(S.day);const nodes=nodeList();const A=nodes[e],B=nodes[e+1];if(!A||!B)return;
+  const a=A.p,b=B.p,toStop=B.x?B.i:null;const r=routeOpts(a,b);
+  const fromN=A.home?'your stay':`stop ${A.i+1}, ${a.name}`,toN=B.home?'your stay':`stop ${B.i+1}, ${b.name}`;
+  const gm=m=>`https://www.google.com/maps/dir/?api=1&origin=${a.lat}%2C${a.lng}&destination=${b.lat}%2C${b.lng}&travelmode=${m}`;
+  const cur=toStop!=null&&curatedOk(L,toStop)?sel(L[toStop])[1]:null;
+  const tabs=[['walk','Walk',r.walk.ok?`<div class="rbig">${r.walk.t} min</div><p>About ${r.d.toFixed(1)} km on foot. Free.${r.walk.t>30?' A long walk in the heat; consider the train or an auto.':''}</p>`:`<div class="rbig">${r.walk.t} min</div><p>About ${r.d.toFixed(1)} km: too far to walk comfortably.</p>`,gm('walking')],
+   ['bus','Bus',r.bus.ok?`<div class="rbig">~${r.bus.t} min</div><p>MTC city buses run along Kamarajar Salai (the beach road), Santhome High Road and Anna Salai. Route numbers change, so check live buses in Google Maps. Fares are small; pay the conductor.</p>`:`<p>Too short a hop for a bus; walk it.</p>`,gm('transit')],
+   ['train','Train / metro',r.train?`<div class="rbig">~${r.train.t} min</div><p>${esc(r.train.how)}</p><p>Fare ${esc(r.train.c)}. Trains on this coastal MRTS line come every 10 to 20 minutes; check late-evening timings.</p>`:`<p>No MRTS or metro station sits close to both ends of this hop.</p>`,gm('transit')],
+   ['cab','Auto / cab',`<div class="rbig">${r.cab.t} min · ~₹${r.cab.auto}</div><p>Auto at the new meter rate (₹50 for the first 1.8 km, then ₹25/km, notified 27 Oct; check it's in force). App autos and cabs quote fixed fares, often a little higher. Ask for the meter or agree the price before you sit.</p>`,gm('driving')]];
+  const best=r.walk.t<=15?'walk':r.train&&r.train.t<=r.cab.t+12?'train':'cab';
+  const later=toStop!=null?L.slice(toStop+1).map((y,j)=>`<option value="${toStop+1+j}">Stop ${toStop+2+j}: ${esc(place(sel(y)[0]).name)}</option>`).join(''):'';
+  pushView('route');
+  const body=openDlg(`<h2 style="padding-right:44px">From ${esc(fromN)} to ${esc(toN)}</h2>
+  ${cur?`<div class="best"><b>My pick:</b> ${cur.map(c=>`${esc(c.m)}, ${esc(c.t)}, ${esc(c.c)}`).join(' · or ')}</div>`:''}
+  <div class="rtabs" role="tablist">${tabs.map(t=>`<button role="tab" data-rt="${t[0]}" aria-selected="${t[0]===best}">${t[1]}</button>`).join('')}</div>
+  ${tabs.map(t=>`<div data-rp="${t[0]}" ${t[0]===best?'':'hidden'}>${t[2]}<a href="${t[3]}" target="_blank" rel="noopener">Directions in Google Maps</a></div>`).join('')}
+  <p class="note">Times and fares here are estimates from distance; Google Maps has live traffic and buses.</p>
+  ${later?`<label>Change where this leads (skips the stops in between)<select data-relink><option value="">Keep going to ${esc(toN)}</option>${later}</select></label>`:''}
+  <div class="acts"><button data-x>‹ Back to map</button></div>`);
+  body.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeDlg);
+  body.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{body.querySelectorAll('[data-rt]').forEach(c=>c.setAttribute('aria-selected',c===b));body.querySelectorAll('[data-rp]').forEach(p=>p.hidden=p.dataset.rp!==b.dataset.rt)});
+  const rl=body.querySelector('[data-relink]');if(rl)rl.onchange=()=>{const j=+rl.value;if(!rl.value)return;for(let k=toStop;k<j;k++)L[k].p.skip=true;save();S.cur=Math.max(0,toStop);render(false);try{history.replaceState(null,'','#route')}catch(e){}openRoute(e)}}
+function openRouteReplace(i){try{history.replaceState(null,'','#route')}catch(e){}openRoute(i)}
+
+/* ---------- editing the graph ---------- */
+function skipStop(x){learn(place(sel(x)[0]).ic,-1,'skip');if(x.slot.custom){const arr=S.plan[S.day];arr.splice(arr.indexOf(x.p),1)}else x.p.skip=true;save();render(false)}
+function moveTo(x,j){const L=stops(S.day);const arr=S.plan[S.day];const target=L[j];if(!target||target===x)return;const from=arr.indexOf(x.p);arr.splice(from,1);const to=arr.indexOf(target.p);arr.splice(j>L.indexOf(x)?to+1:to,0,x.p);S.cur=j;save();render(false)}
+function renderEdit(){const el=document.getElementById('edit');const arr=S.plan[S.day];const sk=arr.filter(p=>p.skip);
+  const used=new Set(stops(S.day).map(x=>sel(x)[0]));const pool=Object.keys(PLACES).filter(k=>!used.has(k)&&!closedOn(S.day,k)).sort((a,b)=>tasteOf(PLACES[b].ic)-tasteOf(PLACES[a].ic));
+  el.innerHTML=`<b>Edit the route</b>
+  ${sk.length?`<span>Skipped: ${sk.map(p=>{const sl=slotOf(S.day,p);return `<button class="sm" data-back="${esc(String(p.k))}">+ ${esc(place((sl.opts[p.sel]||sl.opts[0])[0]).name.split(',')[0])}</button>`}).join(' ')}</span>`:'<span class="note">Skip a stop and it waits here to add back.</span>'}
+  <label style="display:flex;gap:8px;align-items:center">Add a place after stop ${S.cur+1}<select id="addp"><option value="">Choose…</option>${pool.map(k=>`<option value="${k}">${tasteOf(PLACES[k].ic)>=1.5?'★ ':''}${esc(PLACES[k].name)}</option>`).join('')}</select></label>`;
+  el.onclick=e=>{const b=e.target.closest('[data-back]');if(!b)return;const p=arr.find(q=>String(q.k)===b.dataset.back);if(p){p.skip=false;save();render(false)}};
+  el.querySelector('#addp').onchange=e=>{const k=e.target.value;if(!k)return;const L=stops(S.day);const after=L[S.cur];const pos=after?arr.indexOf(after.p)+1:arr.length;learn(PLACES[k].ic,1,'add');arr.splice(pos,0,{k:'c'+Date.now(),custom:1,place:k,sel:0,done:false});S.cur=L.length?S.cur+1:0;save();render(true)}}
+
+
+/* ---------- badges: one short fact per stop ---------- */
+const BADGE={fort:'Closes 5p',egmore:'Closes 5:30p',light:'₹10 ticket',c3:'Ticket',kapali:'Shut 12–4',c1:'Free',c2:'Free',c4:'Free',marina:'Free',elliots:'Free',sunset:'Free',nagpark:'Free',santhome:'Free',ashta:'Free',partha:'Free',chepalace:'Free'};
+const closedOn=(di,k)=>di===1&&(k==='fort'||k==='egmore');
+const badgeOf=(di,k)=>closedOn(di,k)?'Shut Fri':BADGE[k]||'';
+
+/* ---------- taste learning (local only) ---------- */
+const TL={sunrise:'sunrise walks and runs',sunset:'sunsets',food:'local food spots',temple:'temples',music:'live music',museum:'art and museums',fort:'heritage sites',church:'churches',light:'viewpoints',park:'parks and green walks',shop:'malls'};
+const tasteOf=ic=>S.taste[ic]?.s||0;
+function learn(ic,d,why){if(!ic||ic==='home')return;const t=S.taste[ic]||(S.taste[ic]={s:0});t.s=Math.max(-5,Math.min(5,Math.round((t.s+d)*10)/10));t.why=why;save();renderLearn()}
+function renderLearn(){const el=document.getElementById('learn');if(!el)return;const rows=Object.entries(S.taste).filter(([k,t])=>t.told||Math.abs(t.s)>=1.5).sort((a,b)=>b[1].s-a[1].s);
+  el.innerHTML=rows.length?rows.map(([k,t])=>`<li><span>${t.told&&t.s>=1.5?'You told me you love':t.s>=1.5?'You enjoy':'You tend to skip'} ${esc(TL[k]||k)}</span><button class="sm" data-forget="${k}">Forget</button></li>`).join(''):'<li class="note">Nothing yet. Rate, skip or swap a few stops and I\'ll start to learn.</li>';
+  el.onclick=e=>{const b=e.target.closest('[data-forget]');if(!b)return;delete S.taste[b.dataset.forget];save();renderLearn();render(false)}}
+
+/* ---------- rain backups ---------- */
+function backupFor(di,p,when){const used=new Set(stops(di).map(x=>sel(x)[0]));
+  const OW={egmore:[[570,1050]],fort:[[540,1020]],kapali:[[300,720],[960,1290]],ea:[[600,1320]],santhome:[[360,1200]],partha:[[360,720],[960,1260]]};const at=t=>t?tmin(t):600;
+  const c=Object.keys(OW).filter(k=>!used.has(k)&&!closedOn(di,k)&&OW[k].some(([a,b])=>(at(when)>=a-15&&at(when)<=b-45)));
+  c.sort((a,b)=>(km(p,PLACES[a])-tasteOf(PLACES[a].ic)*.6)-(km(p,PLACES[b])-tasteOf(PLACES[b].ic)*.6));return c[0]}
+function replaceWith(x,k){const arr=S.plan[S.day];const j=x.slot.opts.findIndex(o=>o[0]===k);learn(place(sel(x)[0]).ic,-.5,'swap');learn(PLACES[k].ic,1,'swap');
+  if(j>=0){x.p.sel=j}else{const pos=arr.indexOf(x.p);arr.splice(pos,0,{k:'c'+Date.now()+Math.random().toString(36).slice(2,5),custom:1,place:k,t:x.slot.t,sel:0,done:false});if(x.slot.custom)arr.splice(arr.indexOf(x.p),1);else x.p.skip=true}
+  save();render(false)}
+
+/* ---------- timeline strip ---------- */
+const TRIPDATE=['2026-12-03','2026-12-04'];
+function istNow(){const d=new Date(Date.now()+5.5*3600e3);return {date:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
+function renderTL(){const L=stops(S.day);const bar=document.getElementById('tlbar'),sum=document.getElementById('tlsum');if(!L.length){bar.innerHTML='';sum.textContent='Day by the hour';return}
+  const t0=Math.min(300,Math.floor(tmin(L[0].slot.t)/60)*60),t1=Math.max(1260,tmin(L[L.length-1].slot.t)+90),span=t1-t0,pc=m=>((m-t0)/span*100).toFixed(2)+'%';
+  let tight=0;const blocks=L.map((x,i)=>{const s=tmin(x.slot.t),e=i<L.length-1?Math.max(s+20,tmin(L[i+1].slot.t)):s+75;
+    let tg=false;if(i>0){const a=place(sel(L[i-1])[0]),b=place(sel(x)[0]);if(s-tmin(L[i-1].slot.t)<autoMin(a,b)+20)tg=true}if(tg)tight++;
+    return `<button data-tl="${i}" class="${x.slot.home?'home ':''}${tg?'tight ':''}${x.p.done?'done ':''}${i===S.cur?'on':''}" style="left:${pc(s)};width:calc(${pc(e)} - ${pc(s)} - 2px)" aria-label="Stop ${i+1}, ${esc(place(sel(x)[0]).name)}, ${esc(x.slot.t)}${tg?', tight':''}">${i+1}</button>`}).join('');
+  const now=istNow();let late=0,nowL='';
+  if(now.date===TRIPDATE[S.day]){if(now.min>=t0&&now.min<=t1)nowL=`<div class="tlnow" style="left:${pc(now.min)}"></div>`;const nx=L.find(x=>!x.p.done&&!x.slot.home);if(nx&&now.min>tmin(nx.slot.t)+20)late=now.min-tmin(nx.slot.t)}
+  bar.innerHTML=blocks+nowL;
+  document.getElementById('tlticks').innerHTML=Array.from({length:Math.floor(span/180)+1},(_,j)=>t0+j*180).map(m=>`<span style="left:${pc(m)}">${tShort(tfmt(m)).replace(':00','')}</span>`).join('');
+  sum.innerHTML=`<b>Day by the hour</b> · ${esc(L[0].slot.t)} to ${esc(L[L.length-1].slot.t)}${late?` · <span class="late">running about ${late} min late</span>`:tight?` · <span class="late">${tight} tight gap${tight>1?'s':''}</span>`:''}`;
+  bar.onclick=e=>{const b=e.target.closest('[data-tl]');if(!b)return;S.cur=+b.dataset.tl;save();render(false);openStop(S.cur)}}
+setInterval(()=>{if(!document.hidden)renderTL()},60000);
+
+/* ---------- edit mode: press and hold ---------- */
+let editing=false;const mapwrap=document.getElementById('mapwrap'),emenu=document.getElementById('emenu');
+function enterEdit(){editing=true;mapwrap.classList.add('editing')}
+function exitEdit(){editing=false;mapwrap.classList.remove('editing');hideMenu()}
+function hideMenu(){emenu.hidden=true}
+document.getElementById('edone').onclick=exitEdit;
+function menuFor(el,cx,cy){const L=stops(S.day);let h='';
+  if(el.classList.contains('pin')){const i=+el.dataset.i,x=L[i];if(!x)return;const p=place(sel(x)[0]);S.cur=i;save();
+    h=`<b>${i+1}. ${esc(p.name.split(',')[0])}</b>`+(i>0?`<button data-m="up">↑ Move earlier</button>`:'')+(i<L.length-1?`<button data-m="dn">↓ Move later</button>`:'')+
+      x.slot.opts.map((o,j)=>j===x.p.sel?'':`<button data-m="sw" data-j="${j}">⇄ Swap for ${esc(place(o[0]).name.split(',')[0])}</button>`).join('')+
+      (p.out&&backupFor(S.day,p,x.slot.t)?`<button data-m="rain">☂ Rain backup: ${esc(PLACES[backupFor(S.day,p,x.slot.t)].name.split(',')[0])}</button>`:'')+
+      `<button data-m="skip">✕ ${x.slot.custom?'Remove':'Skip'} this stop</button><button data-m="open">Open the card</button>`;
+    emenu.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;hideMenu();
+      if(m==='up'||m==='dn')moveTo(x,m==='up'?i-1:i+1);else if(m==='sw'){learn(p.ic,-.5,'swap');x.p.sel=+b.dataset.j;learn(place(sel(x)[0]).ic,1,'swap');save();render(false)}
+      else if(m==='rain')replaceWith(x,backupFor(S.day,p,x.slot.t));else if(m==='skip')skipStop(x);else{exitEdit();openStop(i)}}}
+  else{const e=+el.dataset.e,N=nodeList(),A=N[e],B=N[e+1];if(!A||!B)return;
+    const later=B.x?L.slice(B.i+1,B.i+4):[];
+    h=`<b>${A.home?'Stay':A.i+1} → ${B.home?'Stay':B.i+1}</b>`+later.map((y,j)=>`<button data-m="to" data-j="${B.i+1+j}">Go straight to ${B.i+2+j}. ${esc(place(sel(y)[0]).name.split(',')[0])}</button>`).join('')+
+      (B.x?`<button data-m="skipb">✕ Skip stop ${B.i+1}</button>`:'')+`<button data-m="route">See ways to travel</button>`;
+    emenu.onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;hideMenu();
+      if(m==='to'){for(let k=B.i;k<+b.dataset.j;k++){learn(place(sel(L[k])[0]).ic,-1,'skip');L[k].p.skip=true}save();render(false)}
+      else if(m==='skipb')skipStop(B.x);else{exitEdit();openRoute(e)}}}
+  emenu.innerHTML=h;emenu.hidden=false;const r=mapwrap.getBoundingClientRect();
+  const mw=Math.min(260,r.width-20),left=Math.max(10,Math.min(cx-r.left+8,r.width-mw-10));emenu.style.left=left+'px';
+  const mh=emenu.offsetHeight,top=Math.max(54,Math.min(cy-r.top+8,r.height-mh-10));emenu.style.top=top+'px'}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&editing&&!dlg.open)exitEdit()});
+
+/* ---------- voice: say a change ---------- */
+let micFor='tr';
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.getElementById('vmic').onclick=()=>{micFor='plan';let on=false;if(DICT){try{DICT.start().catch(()=>{});on=true}catch(e){}}
+  const body=openDlg(`<h2 style="padding-right:44px">Say a change</h2><p class="note">Like “skip the fort”, “add a concert after stop 4”, “move 3 after 5”, “swap the beach for the museum” or “show Friday”.</p>
+  <label>What I heard<textarea id="vtx" rows="2" placeholder="${on?'Listening…':'Type it here'}"></textarea></label>
+  <div class="acts"><button class="pri" id="vgo">Do it</button>${on?'<button id="vst">■ Stop listening</button>':''}<button data-x>Close</button></div><p id="vout" class="note">${on?'Listening… speak now.':'Voice input isn\'t available in this view, so type it instead.'}</p>`);
+  body.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{try{DICT&&DICT.stop()}catch(e){}micFor='tr';closeDlg()});
+  const vs=body.querySelector('#vst');if(vs)vs.onclick=()=>{try{DICT.stop()}catch(e){}};
+  body.querySelector('#vgo').onclick=()=>doVoice(body.querySelector('#vtx').value)};
+dlg.addEventListener('close',()=>{if(micFor==='plan'||micFor==='help'){try{DICT&&DICT.stop()}catch(e){}micFor='tr'}});
+function findKey(q){q=q.toLowerCase();const syn={concert:'music',music:'music',kutcheri:'music',beach:'sunrise',sunrise:'sunrise',sunset:'sunset',museum:'museum',art:'museum',temple:'temple',church:'church',mall:'shop',park:'park',food:'food',lunch:'food',dinner:'food',breakfast:'food',lighthouse:'light'};
+  const keys=Object.keys(PLACES);const w=q.split(/[^a-z']+/).filter(x=>x.length>2&&!['the','and','after','stop','add','skip','swap','for','with','move','tonight','today','please'].includes(x));
+  for(const word of w){const k=keys.find(k=>PLACES[k].name.toLowerCase().split(/[^a-z']+/).includes(word));if(k)return k}
+  for(const word of w){if(syn[word]){const c=keys.filter(k=>PLACES[k].ic===syn[word]&&!closedOn(S.day,k));if(c.length)return c.sort((a,b)=>tasteOf(PLACES[b].ic)-tasteOf(PLACES[a].ic))[0]}}
+  return null}
+function stopRef(L,q){const m=String(q).match(/\d+/);if(m)return L[+m[0]-1];const k=findKey(String(q));if(!k)return null;return L.find(x=>sel(x)[0]===k)||L.find(x=>PLACES[sel(x)[0]]&&PLACES[sel(x)[0]].ic===PLACES[k].ic)}
+function ruleParse(t){const L=stops(S.day);t=t.toLowerCase();const A=[];let m;
+  if(/friday/.test(t))A.push({op:'day',day:1});else if(/thursday/.test(t))A.push({op:'day',day:0});
+  if(m=t.match(/move (?:stop )?(\d+) (?:to )?after (?:stop )?(\d+)/))A.push({op:'move',stop:+m[1],after:+m[2]});
+  else if(m=t.match(/(?:skip|remove|drop) (.+)/)){const x=stopRef(L,m[1]);if(x)A.push({op:'skip',stop:L.indexOf(x)+1})}
+  else if(m=t.match(/swap (.+?) (?:for|with) (.+)/)){const x=stopRef(L,m[1]),k=findKey(m[2]);if(x&&k)A.push({op:'swap',stop:L.indexOf(x)+1,place:k})}
+  else if(m=t.match(/add (.+?)(?: after (?:stop )?(\d+))?$/)){const k=findKey(m[1]);if(k)A.push({op:'add',place:k,after:m[2]?+m[2]:S.cur+1})}
+  else if(m=t.match(/(?:open|show) (?:stop )?(\d+)/))A.push({op:'open',stop:+m[1]});
+  return {actions:A,say:A.length?'Done.':'Sorry, I didn\'t catch a change I can make. Try “skip stop 3” or “add a temple after stop 2”.'}}
+async function doVoice(text){const out=document.getElementById('vout');text=(text||'').trim();if(!text)return;let r=null;
+  if(isQuestion(text)||(navigator.onLine===false&&!ruleParse(text).actions.length)){const a=faqAnswer(text);out.innerHTML=a.html;speak(a.say);return}
+  if(SAMPLE&&navigator.onLine!==false){out.textContent='Working on it…';const L=stops(S.day);
+    const prompt=`You edit a one-and-a-half day Chennai trip plan. Today shown: ${DAYS[S.day].label}. Current stops:\n${L.map((x,i)=>`${i+1}. ${place(sel(x)[0]).name} (${x.slot.t})`).join('\n')}\nPlaces you may use (key: name, kind):\n${Object.keys(PLACES).filter(k=>!closedOn(S.day,k)).map(k=>`${k}: ${PLACES[k].name}, ${PLACES[k].kind}`).join('\n')}\nThe traveller likes: ${Object.entries(S.taste).filter(([k,t])=>t.s>=1.5).map(([k])=>TL[k]).join(', ')||'unknown'}.\nThe traveller said: "${text.replace(/"/g,"'")}"\nReply with JSON only: {"say":"one short spoken sentence saying what you changed","actions":[...]}. Actions: {"op":"skip","stop":N} | {"op":"add","place":"key","after":N} (after 0 = first) | {"op":"move","stop":N,"after":M} | {"op":"swap","stop":N,"place":"key"} | {"op":"day","day":0 or 1} | {"op":"open","stop":N} | {"op":"route","to":N}. Stop numbers are the current ones. Use only keys listed. If they ask for something not listed, pick the closest listed place and say so in "say". If they ask to plan another city or other dates, return no actions and say that a new city needs fresh research, which they can ask Claude for in the chat.`;
+    try{const res=await SAMPLE(prompt,{modelTier:'quick'});const j=res.text.slice(res.text.indexOf('{'),res.text.lastIndexOf('}')+1);r=JSON.parse(j)}catch(e){r=null}}
+  if(!r||!Array.isArray(r.actions))r=ruleParse(text);
+  const L=stops(S.day);const ref=n=>L[(+n||0)-1];const arr=()=>S.plan[S.day];let openAfter=null;
+  const acts=r.actions.map(a=>({...a,x:ref(a.stop),af:ref(a.after)}));
+  for(const a of acts){try{
+    if(a.op==='day'){S.day=a.day?1:0;S.cur=0;save();render(false);fitDay()}
+    else if(a.op==='skip'&&a.x)skipStop(a.x);
+    else if(a.op==='swap'&&a.x&&PLACES[a.place])replaceWith(a.x,a.place);
+    else if(a.op==='add'&&PLACES[a.place]){const pos=a.af?arr().indexOf(a.af.p)+1:a.after===0?0:arr().length;learn(PLACES[a.place].ic,1,'add');arr().splice(pos,0,{k:'c'+Date.now()+Math.random().toString(36).slice(2,5),custom:1,place:a.place,sel:0,done:false});save();render(false)}
+    else if(a.op==='move'&&a.x&&a.af&&a.x!==a.af){arr().splice(arr().indexOf(a.x.p),1);arr().splice(arr().indexOf(a.af.p)+1,0,a.x.p);save();render(false)}
+    else if(a.op==='open'&&a.x)openAfter=()=>openStop(stops(S.day).indexOf(a.x));
+    else if(a.op==='route'&&a.x)openAfter=()=>openRoute(stops(S.day).indexOf(a.x));
+  }catch(e){}}
+  const say=r.say||'Done.';out.textContent=say;speak(say);
+  if(openAfter){micFor='tr';closeDlg();setTimeout(openAfter,400)}}
+
+
+/* ---------- offline kit per stop ---------- */
+const TA={marina:'மெரினா கடற்கரை',elliots:'எலியட்ஸ் கடற்கரை, பெசன்ட் நகர்',kapali:'கபாலீஸ்வரர் கோவில், மயிலாப்பூர்',partha:'பார்த்தசாரதி கோவில், திருவல்லிக்கேணி',fort:'புனித ஜார்ஜ் கோட்டை',egmore:'அரசு அருங்காட்சியகம், எழும்பூர்',santhome:'சாந்தோம் தேவாலயம்',light:'கலங்கரை விளக்கம், மெரினா',ashta:'அஷ்டலட்சுமி கோவில், பெசன்ட் நகர்',nagpark:'நாகேஸ்வர ராவ் பூங்கா, மயிலாப்பூர்',c1:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c2:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c4:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c3:'நாரத கான சபா, டி.டி.கே சாலை',sunset:'மெரினா கடற்கரை'};
+const STAY_TA='சேப்பாக்கம் ரயில் நிலையம் அருகில், திருவல்லிக்கேணி, சென்னை';
+const POLXY=[[13.058,80.277],[13.050,80.281],[13.080,80.287],[13.034,80.270],[13.000,80.268]];
+const PHRFOR={temple:[0,11,12],food:[14,15,16],sunrise:[13,6,12],sunset:[13,6,12],park:[13,12,11],music:[0,1,12],museum:[6,5,12],fort:[6,5,12],church:[0,11,12],light:[6,13,12],shop:[6,7,12],home:[0,1,5]};
+function kitFor(i,x,p){const L=stops(S.day);const gl=goFor(S.day,L,i)[0];const from=i?place(sel(L[i-1])[0]).name.split(',')[0]:'your stay';
+  const h=HOSP.map(r=>({r,d:km(p,{lat:r[3],lng:r[4]})})).sort((a,b)=>a.d-b.d)[0];const pi=POLXY.map((c,j)=>({j,d:km(p,{lat:c[0],lng:c[1]})})).sort((a,b)=>a.d-b.d)[0].j;
+  const ph=[...(PHRFOR[p.ic]||[0,1,12]),8,9].map(n=>PHR[n]).filter(Boolean);
+  return `<details class="kit" ${p.sig||navigator.onLine===false?'open':''}><summary><b>Offline kit</b>${p.sig?' · signal can be patchy here':''}</summary>
+  <p><b>Getting here from ${esc(from)}:</b> ${gl?`${esc(gl.m)}, ${esc(gl.t)}, ${esc(gl.c)}.`:'see the route tabs.'}</p>
+  <div class="best"><b>Show the driver</b><br><span class="ta" style="font-size:20px">${esc(TA[sel(x)[0]]||p.name)}</span><br><span class="note">${esc(p.name)}</span>
+  <hr style="border:0;border-top:1px solid var(--line)"><b>Back to your stay</b><br><span class="ta" style="font-size:18px">${STAY_TA}</span><br><span class="note">Near Chepauk railway station, Triplicane, Chennai</span></div>
+  <table class="phr" style="margin-top:8px">${ph.map(r=>`<tr><td class="ta">${r[0]}</td><td><b>${r[1]}</b><br><span class="note">${esc(r[2])}</span></td></tr>`).join('')}</table>
+  <p><b>Nearest hospital:</b> ${esc(h.r[0])}, ${esc(h.r[1])}, ${tel(h.r[2])} (${h.d.toFixed(1)} km). <b>Police:</b> ${esc(POL[pi][0])}, ${tel(POL[pi][2])}. <b>Any emergency:</b> ${tel('112')}.</p>
+  <p class="note">Tamil names are my spelling; if someone looks unsure, show the English line too.</p></details>`}
+let DL=null;cu('downloads').then(d=>{DL=d}).catch(()=>{});
+async function saveCopy(){const st=JSON.stringify(S).replace(/</g,'\\u003c');const html=SRC.replace('<script>\n{','<script>window.__MS='+st+'<\/script>\n<script>\n{');
+  if(!DL){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Mansooba-Chennai.html';document.body.appendChild(a);a.click();a.remove();return 'ok'}catch(e){return 'no'}}try{await DL.save({filename:'Mansooba-Chennai.html',data:html,mimeType:'text/html'});return 'ok'}catch(e){return 'no'}}
+document.getElementById('offb').textContent='Save a spare copy as a file';
+document.getElementById('offb').insertAdjacentHTML('afterend','<p class="note" id="offn">Saves one file with your plan and changes. A spare copy as one file. The installed app already works with no signal. Your journal stays in the app.</p>');
+document.getElementById('offb').onclick=async()=>{const r=await saveCopy();document.getElementById('offn').textContent=r==='ok'?'Saved. Look for Mansooba-Chennai.html in your Downloads and open it when there\'s no signal.':r==='none'?'Saving a file isn\'t available here.':'It wasn\'t saved. Try again.'};
+
+
+/* ---------- Help: offline FAQ, answered from this phone ---------- */
+const CHK='checked 2 Dec 2026';
+const SRCS={dt:'DT Next, 22 Jun 2026 (Tamil Nadu Police: 1091 linked to the 112 system)',kt:'KareTrip guide to emergency services in Chennai',cm:'Citizen Matters guide to Chennai helplines',lc:'LiveChennai listings',imd:'IMD Chennai forecast issued 1 Dec 2026',tn:'Tamil Nadu auto fare notification, 27 Oct 2026 (whether it is in force yet is unclear)',pl:'opening hours and fees from public sources',me:'my own calculation for Chennai'};
+const TOPIC={hospital:'hospital doctor ambulance injured injury hurt sick ill accident bleeding medical clinic medicine pharmacy chemist fever',police:'police cop cops theft stolen robbed lost harass harassment complaint',emergency:'emergency sos help urgent danger 112',fire:'fire burning smoke',women:'woman women unsafe harassment',child:'child kid lost',open:'open opening close closing closed timing timings hours time when today',entry:'ticket fee fees entry price cost charge pay free',food:'food eat hungry lunch dinner breakfast snack restaurant coffee tea meal',back:'back home hotel stay return room chepauk address',toilet:'toilet restroom washroom bathroom loo',weather:'rain umbrella weather wet storm thunder hot heat temperature',auto:'auto rickshaw taxi cab fare meter uber ola rapido',dress:'dress wear clothes shoes footwear shorts cover',safety:'safe safety swim swimming sea waves beach water',sun:'sunrise sunset dawn dusk',lang:'tamil language speak say hello thanks phrase',signal:'signal network internet offline data',num:'number numbers call phone dial helpline',near:'nearest near nearby closest around'};
+const TOPW={};Object.entries(TOPIC).forEach(([t,w])=>w.split(' ').forEach(x=>(TOPW[x]=TOPW[x]||[]).push(t)));
+function buildFAQ(){const F=[];const add=(q,a,topics,src,k)=>F.push({q,a,topics:new Set(topics),src,k:k||null});
+  add('What number do I call in an emergency?','Call 112 for any emergency: police, fire or ambulance. It works from any phone in India.',['emergency','police','hospital','fire','num'],SRCS.dt);
+  add('What is the ambulance number?','Call 108 for an ambulance (102 is also listed). Or call 112.',['hospital','emergency','num'],SRCS.kt);
+  add('What is the police number?','Call 100 for police, or 112.',['police','emergency','num'],SRCS.cm);
+  add('What is the fire number?','Call 101 for fire, or 112.',['fire','emergency','num'],SRCS.kt);
+  add('Is there a helpline for women?','Call 1091, the Tamil Nadu Police women and children helpline. It is linked to 112.',['women','police','emergency','num'],SRCS.dt);
+  add('Is there a helpline for a lost child?','Call 1098, the child helpline.',['child','emergency','num'],SRCS.kt);
+  add('Who do I call for trouble at the sea?','Call 1093, the coastal security helpline, or 112.',['safety','emergency','police','num'],SRCS.kt);
+  add('Which big hospitals are near me?','Government Royapettah Hospital, Westcott Road, 044-28483051, is about 2 km from your stay. Rajiv Gandhi Government General Hospital, next to Chennai Central, 044-25305000.',['hospital'],SRCS.kt+'; '+SRCS.lc);
+  add('What is the weather?','Thursday 3 Dec: 23 to 31°C, partly cloudy, moderate rain or a thunderstorm possible. Friday 4 Dec: mostly cloudy with light rain. Carry an umbrella and a cap, and go indoors if you hear thunder.',['weather'],SRCS.imd);
+  add('When are sunrise and sunset?','Sunrise is about 6:16 am on Thursday and 6:17 am on Friday; first light about 23 minutes earlier. Sunset is about 5:41 pm.',['sun'],SRCS.me);
+  add('How much should an auto cost?','By the meter: ₹50 for the first 1.8 km, then ₹25 a km. Ask for the meter, or agree the price before you sit. App autos quote a fixed fare.',['auto'],SRCS.tn);
+  add('How do I get back to my stay?','Show the driver: '+STAY_TA+' (near Chepauk railway station, Triplicane). The MRTS train to Chepauk station also works from Mylapore, Light House and Chennai Fort stations.',['back','auto'],SRCS.pl);
+  add('Where is a toilet?','I could not check toilets. Malls, museums and big temples usually have them. Ask: கழிப்பறை எங்கே? (Kazhipparai enge?)',['toilet'],'not checked');
+  add('How do I say hello and thank you?','Hello: வணக்கம் (Vanakkam). Thank you: நன்றி (Nandri). Please use the meter: மீட்டர் போடுங்க (Meter podunga).',['lang'],'Mansooba phrasebook');
+  add('What should I wear at a temple?','Cover shoulders and knees, leave footwear at the stand outside (a small fee or tip), and don\'t photograph inside the sanctum.',['dress'],'Mansooba etiquette notes');
+  add('Does Mansooba work without signal?','Yes: the map, cards, directions, this Help and SOS all work offline. Voice questions need signal; type instead and I will read the answer aloud.',['signal'],'');
+  const seen=new Set();
+  Object.keys(PLACES).forEach(k=>{const p=PLACES[k];if(seen.has(p.name))return;seen.add(p.name);const nm=p.name.split(',')[0];const src=SRCS.pl+(p.check?' (not confirmed: check on arrival)':'');
+    add(`When is ${nm} open?`,`${nm}: ${p.open}.${p.best?' Best time: '+p.best:''}`,['open'],src,k);
+    add(`Is there a ticket at ${nm}?`,p.entry?`Entry is about ₹${p.entry}.${p.tip?' '+p.tip:''}`:`No entry fee that I found.${p.tip?' '+p.tip:''}`,['entry'],src,k);
+    const fd=Object.keys(PLACES).filter(j=>PLACES[j].ic==='food').map(j=>({j,d:km(p,PLACES[j])})).sort((a,b)=>a.d-b.d)[0];
+    if(fd)add(`Where can I eat near ${nm}?`,`${PLACES[fd.j].name}, about ${fd.d.toFixed(1)} km away: ${PLACES[fd.j].what}`,['food','near'],SRCS.pl,k);
+    const r=routeOpts(p,STAY);add(`How do I get back from ${nm}?`,`It's about ${r.d.toFixed(1)} km. ${r.walk.t<=20?'Walk it in about '+r.walk.t+' minutes. ':''}${r.train?r.train.how+' ':''}An auto takes about ${r.cab.t} minutes, around ₹${r.cab.auto} by the meter. Show the driver: ${STAY_TA}.`,['back','auto'],SRCS.tn+'; distances '+SRCS.me,k);
+    const h=HOSP.map(x=>({x,d:km(p,{lat:x[3],lng:x[4]})})).sort((a,b)=>a.d-b.d)[0];const pi=POLXY.map((c,j)=>({j,d:km(p,{lat:c[0],lng:c[1]})})).sort((a,b)=>a.d-b.d)[0].j;
+    add(`Nearest hospital and police to ${nm}?`,`Hospital: ${h.x[0]}, ${h.x[2]}, about ${h.d.toFixed(1)} km. Police: ${POL[pi][0]} station, ${POL[pi][2]}. Any emergency: 112.`,['hospital','police','near','num'],SRCS.kt+'; '+SRCS.lc,k);
+    if(p.ic==='temple')add(`What should I wear at ${nm}?`,'Cover shoulders and knees, leave footwear at the stand outside (a small fee or tip), and don\'t photograph inside the sanctum.',['dress'],'Mansooba etiquette notes',k);
+    if(p.ic==='church')add(`What should I wear at ${nm}?`,'Dress modestly and keep quiet inside, especially during a service.',['dress'],'Mansooba etiquette notes',k);
+    if(p.beach)add(`Is it safe to swim at ${nm}?`,'No. The waves are rough and swimming is unsafe, more so after rain. Enjoy it from the sand and keep valuables zipped. Coastal helpline: 1093.',['safety'],SRCS.kt,k)});
+  return F}
+let FAQ=null;
+const isQuestion=t=>/\?|^(what|where|when|how|is|are|can|which|who|do|does|should|will|nearest|number|call)\b/i.test(t.trim());
+function faqAnswer(text){FAQ=FAQ||buildFAQ();const w=text.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+  const topics=new Set(w.flatMap(x=>TOPW[x]||TOPW[x.replace(/s$/,'')]||[]));
+  const pk=Object.keys(PLACES).find(k=>{const n=PLACES[k].name.toLowerCase().split(/[^a-z']+/).filter(x=>x.length>3&&!['beach','temple','museum','park','street','streets','chennai','road'].includes(x));return n.some(x=>w.includes(x))})||(/beach|marina/.test(text.toLowerCase())?'marina':null);
+  const cur=stops(S.day)[S.cur];const ck=cur?sel(cur)[0]:null;
+  let best=null,bs=0;FAQ.forEach(f=>{let sc=0;f.topics.forEach(t=>{if(topics.has(t))sc+=3});
+    if(f.k){if(pk&&PLACES[f.k].name===PLACES[pk].name)sc+=4;else if(pk)sc-=4;else if(!pk&&ck&&f.k===ck)sc+=.5;else sc-=1}else if(!pk)sc+=1;
+    const qw=f.q.toLowerCase().split(/[^a-z']+/);sc+=w.filter(x=>x.length>3&&qw.includes(x)).length*.5;if(sc>bs){bs=sc;best=f}});
+  if(!best||bs<3){const here=pk?PLACES[pk]:(cur?place(ck):STAY);const h=HOSP.map(x=>({x,d:km(here,{lat:x[3],lng:x[4]})})).sort((a,b)=>a.d-b.d)[0];const pi=POLXY.map((c,j)=>({j,d:km(here,{lat:c[0],lng:c[1]})})).sort((a,b)=>a.d-b.d)[0].j;
+    S.unans=(S.unans||[]).concat([{q:text.slice(0,200),at:Date.now()}]).slice(-30);save();
+    const say=`I'm very sorry, I can't answer that yet because it isn't saved in Mansooba. Please ask a police officer or the staff nearby. For police call 100, for an ambulance 108, and for any emergency 112. The nearest police station is ${POL[pi][0]}, and the nearest big hospital is ${h.x[0]}.`;
+    return {say,html:`<b>I'm very sorry, I can't answer that yet.</b> It isn't saved in Mansooba, and I've noted your question so it can be added.<br>Please ask a police officer or the staff nearby. If you need help now:<br>Emergency ${tel('112')} · Police ${tel('100')} · Ambulance ${tel('108')}<br>Nearest police: ${esc(POL[pi][0])} station, ${tel(POL[pi][2])}<br>Nearest big hospital: ${esc(h.x[0])}, ${tel(h.x[2])}<br><span class="note">Sources: ${esc(SRCS.dt)}; ${esc(SRCS.kt)}; ${esc(SRCS.lc)}, ${CHK}.</span>`}}
+  const say=best.a.replace(/[஀-௿]+[஀-௿\s,.?]*/g,'').replace(/\(\s*\)/g,'');
+  return {say,html:`<b>${esc(best.q)}</b><br>${esc(best.a).replace(/(\b0?\d{2,4}[- ]?\d{6,8}\b|\b1[0-9]{2,3}\b)/g,m=>/^(10[0-9]|11[0-9]|1066|1091|1093|1098)$|^0?44/.test(m.replace(/\D/g,''))?tel(m):m)}${best.src?`<br><span class="note">Source: ${esc(best.src)}${best.src==='not checked'?'':', '+CHK}.</span>`:''}`}}
+function openHelp(){micFor='help';const body=openDlg(`<h2 style="padding-right:44px">Help</h2><p class="note">Answers come from this phone, so they work without signal. I read each answer aloud too.</p>
+  <form id="hf" class="acts" style="flex-wrap:nowrap"><input id="hq" placeholder="Ask, like “nearest hospital?”" style="flex:1;min-width:0" aria-label="Your question"><button class="pri" type="submit">Ask</button>${DICT&&navigator.onLine!==false?'<button type="button" id="hmic">🎤 Ask</button>':''}</form>
+  ${navigator.onLine===false?'<p class="note">Voice questions need signal on this phone, so type it. I\'ll still read the answer aloud.</p>':''}
+  <div id="ha" class="best" aria-live="polite" hidden></div>
+  ${(S.unans||[]).length?`<details class="note"><summary>Questions I couldn't answer yet (${S.unans.length}, saved on this phone)</summary><ul>${S.unans.slice().reverse().map(u=>`<li>${esc(u.q)}</li>`).join('')}</ul><button type="button" class="sm" id="hclr">Clear the list</button></details>`:''}
+  <div class="alts">${['Emergency numbers','Nearest hospital','How do I get back?','Is it open now?','Auto fare','Is there a ticket?'].map(q=>`<button type="button" data-hq="${q}">${q}</button>`).join('')}</div>`);
+  const go=t=>{document.getElementById('hq').value=t;helpAsk(t)};
+  body.querySelector('#hf').onsubmit=e=>{e.preventDefault();helpAsk(body.querySelector('#hq').value)};
+  body.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>go(b.dataset.hq));
+  const hc=body.querySelector('#hclr');if(hc)hc.onclick=()=>{S.unans=[];save();hc.closest('details').remove()};
+  const hm=body.querySelector('#hmic');if(hm)hm.onclick=()=>{if(hm.textContent.includes('Stop')){try{DICT.stop()}catch(e){}return}try{DICT.start().catch(()=>{hm.hidden=true})}catch(e){hm.hidden=true}}}
+function helpAsk(t){t=(t||'').trim();if(!t)return;const map={'emergency numbers':'emergency number','nearest hospital':'nearest hospital','is it open now?':'when open','auto fare':'auto fare','is there a ticket?':'ticket fee'};const a=faqAnswer(map[t.toLowerCase()]||t);const el=document.getElementById('ha');el.hidden=false;el.innerHTML=a.html;speak(a.say)}
+document.getElementById('helpb').onclick=openHelp;
+
+/* ---------- start ---------- */
+openDB().then(d=>{idb=d});
+render(false);
+const start=(location.hash||'').slice(1);if(start==='stop'||start==='route'){try{history.replaceState(null,'','#plan')}catch(e){}}
+if(!S.offSeen){setTimeout(()=>{if(!dlg.open){offlineDlg('');S.offSeen=1;save()}},1500)}
+requestAnimationFrame(()=>{fitDay();if(['check','journal','diary','trip','budget','talk'].includes(start))gotoTab(start)});
+new ResizeObserver(()=>{if(!document.getElementById('v-plan').hidden)focusCur()}).observe(document.getElementById('mapwrap'));
+}
+</script>
+<script>
+(function(){
+ let ev=null;const hb=document.getElementById('helpb');
+ const ib=document.createElement('button');ib.id='instb';ib.textContent='Install';ib.hidden=true;ib.className=hb?hb.className:'';
+ ib.setAttribute('aria-label','Install Mansooba as an app');
+ if(hb)hb.parentNode.insertBefore(ib,hb);
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;ib.hidden=false});
+ ib.onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;ib.hidden=true};
+ addEventListener('appinstalled',()=>{ib.hidden=true});
+ if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
