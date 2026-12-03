@@ -5,6 +5,12 @@ Mansooba is a map-first, voice-first trip planner that learns what you like. Thi
 ## Install
 Open the site in Chrome on a phone or computer, then press **Install** in the header (or Chrome's menu, then "Install app" / "Add to Home screen"). Open it once with signal; after that it opens with no signal too.
 
+## New in this build (3 Dec)
+- The map labels only your previous, current and next stops; the rest are small numbered dots. 📍 shows where you are, live.
+- ☰ Day opens a top-to-bottom timeline from the left, with a red Now line, travel between stops and Done / Add memory on the current stop.
+- 📷 adds a memory in one tap: photo, video, voice note, ticket or file, link, rating, note. Each lands on that place's diary page. You can also share photos from the gallery straight into the installed app.
+- Voice: "add my current location as Friends meet", "skip stop three", "add a filter coffee after lunch", "take a photo for my diary".
+
 ## What works where
 - Everywhere, offline included: map, stop cards, routes and fares, timeline, edit mode, Help/FAQ with read-aloud, SOS numbers, phrasebook, journal and diary (kept on the device only).
 - Needs signal: voice typing in Chrome, Google Maps and photo links.

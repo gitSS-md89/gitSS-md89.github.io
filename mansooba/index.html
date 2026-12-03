@@ -163,6 +163,58 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 .foot{margin-top:28px;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.spend{margin-left:0;width:100%}.evt{grid-template-columns:72px minmax(0,1fr)}.page{padding:22px 18px 40px 24px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.page{transition:none}}
+#vtoast{position:absolute;left:10px;right:60px;bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:14px;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:5}
+#vtoast.show{opacity:1;transform:none;pointer-events:auto}
+#vtoast button{background:var(--mari);color:#2a1a00;border:0;border-radius:10px;padding:6px 12px;font-weight:700}
+.pin.flash .full,.pin.flash .mini{animation:fl .65s ease-in-out 4}
+@keyframes fl{50%{filter:drop-shadow(0 0 7px #ffb11f) drop-shadow(0 0 3px #ffb11f)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+.tlopen{position:absolute;left:10px;top:10px;z-index:3;min-height:42px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);font:600 15px 'Anek Latin',sans-serif;box-shadow:0 2px 8px #0003;border:1px solid var(--line)}
+.mapwrap.tlo .tlopen,.editing .tlopen{display:none}
+.tledge{position:absolute;left:0;top:64px;bottom:56px;width:14px;z-index:2;touch-action:none}
+.tld{position:absolute;left:0;top:0;bottom:0;width:min(330px,84%);z-index:4;background:var(--card);border-right:1px solid var(--line);box-shadow:6px 0 24px #0004;transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.3,.7,.2,1),visibility 0s .28s;display:flex;flex-direction:column;touch-action:pan-y}
+.mapwrap.tlo .tld{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.3,.7,.2,1)}
+.tldh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}.tldh b{color:var(--ink)}.tldh #tldh{flex:1}
+.tldh button{width:42px;padding:0;min-height:42px}
+.tldl{list-style:none;margin:0;padding:10px 10px 24px 0;overflow:auto;flex:1;overscroll-behavior:contain}
+.tr{display:grid;grid-template-columns:52px 28px minmax(0,1fr);align-items:start;cursor:pointer;border-radius:12px;padding:6px 6px 6px 0}
+.tr time{font:600 13px/28px 'Anek Latin',sans-serif;text-align:right;padding-right:6px;color:var(--mut)}
+.tr .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px 'Anek Latin',sans-serif;font-style:normal;background:var(--card);border:2px solid var(--mari2);color:var(--ink)}
+.tr .tb{padding-left:10px;min-width:0}.tn{font-weight:650;line-height:1.25;padding-top:3px}.tk{font-size:13px;color:var(--mut)}.tx{font-size:13px;margin-top:4px}
+.ta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tr.done .dot{background:var(--leaf);border-color:var(--leaf);color:#fff}.tr.done .tn{opacity:.75}
+.tr.now .dot{background:var(--mari);border-color:var(--mari);color:#2a1a00;animation:tpulse 1.8s infinite}
+.tr.next .dot{border-color:var(--sea);border-width:3px}
+.tr.cur{background:light-dark(#fff4dd,#22301f)}.tr.home{opacity:.7}
+.chip{display:inline-block;font:700 10px/16px 'Anek Latin',sans-serif;letter-spacing:.06em;padding:0 6px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.chip.now{background:var(--mari);color:#2a1a00}.chip.next{background:var(--sea);color:#fff}.chip.done{background:var(--leaf);color:#fff}
+.leg{display:grid;grid-template-columns:52px 28px minmax(0,1fr);font-size:12px;color:var(--mut)}
+.leg::before{content:'';grid-column:2;justify-self:center;width:3px;background:repeating-linear-gradient(var(--mari2) 0 6px,transparent 6px 11px);border-radius:2px}
+.leg span{grid-column:3;padding-left:10px;align-self:center}
+.nowl{display:grid;grid-template-columns:52px 1fr;align-items:center;color:#d6336c;font:700 12px 'Anek Latin',sans-serif;margin:3px 0}
+.nowl span{text-align:right;padding-right:6px}.nowl::after{content:'';height:2px;background:#d6336c;border-radius:2px}
+.mc{color:var(--mari2);font-weight:600}
+@keyframes tpulse{0%{box-shadow:0 0 0 0 #ffb11f99}70%{box-shadow:0 0 0 10px #ffb11f00}100%{box-shadow:0 0 0 0 #ffb11f00}}
+.mapbtns button.on{background:#1a73e8;color:#fff}
+.you .ring{animation:yr 2s infinite;transform-box:fill-box;transform-origin:center}
+.pin .pulse{animation:yr 1.8s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes yr{0%{opacity:.5;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+.pin.flash .fd{animation:fl 1.2s 2}
+@media (prefers-reduced-motion:reduce){.tld,.mapwrap.tlo .tld{transition:none}.you .ring,.pin .pulse,.tr.now .dot{animation:none}}
+.mapwrap.tlo .maplegend{display:none}
+.emenu[hidden]{display:none}
+.altl{display:none}.editing .altl{display:inline}
+.maplegend{transition:opacity .6s}.maplegend.gone{opacity:0;pointer-events:none}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font:600 13px/1.2 'Hind Madurai',sans-serif;text-align:center;cursor:pointer;padding:8px;color:var(--ink)}
+.qt span{font-size:26px;line-height:1}.qt.rec{background:#d6336c;color:#fff;border-color:#d6336c}
+.qt:focus-within{outline:3px solid var(--mari);outline-offset:2px}
+.qadded{display:flex;flex-wrap:wrap;gap:6px}.qadded .qa{display:flex;gap:6px;align-items:center;background:light-dark(#e6f4ea,#173a26);border-radius:10px;padding:4px 4px 4px 10px;font-size:13px}
+.je video,.page video{width:100%;max-height:320px;border-radius:10px;background:#000;display:block}
+.je audio,.page audio{width:100%;display:block}
+.fileln{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;word-break:break-all;margin:4px 4px 0 0}
+@media(max-width:420px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -198,8 +250,10 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
     <svg id="map" role="img" aria-label="Map of central Chennai with numbered stops"></svg>
     <div class="ebar" id="ebar"><span>Editing: tap a stop or a line to change it.</span><button class="sm pri" id="edone">Done</button></div>
     <div class="emenu" id="emenu" hidden></div>
-    <div class="mapbtns"><button id="vmic" aria-label="Say a change">🎤</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stops">⤢</button></div>
-    <div class="maplegend">Tap a stop or a line for details. Press and hold to edit.</div>
+    <button class="tlopen" id="tlopen" aria-expanded="false" aria-controls="tld">☰ Day</button><div class="tledge" id="tledge" aria-hidden="true"></div>
+    <aside class="tld" id="tld" aria-label="The day, top to bottom" aria-hidden="true" inert><div class="tldh"><span id="tldh"></span><button id="tlclose" aria-label="Close the timeline">‹</button></div><ol class="tldl" id="tldl"></ol></aside>
+    <div class="mapbtns"><button id="vmic" aria-label="Say a change">🎤</button><button id="locb" aria-label="Show where I am" aria-pressed="false">📍</button><button id="memb" aria-label="Add a photo or memory here">📷</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stops">⤢</button></div>
+    <div class="maplegend" id="mlegend">Tap a dot to focus it. Hold to edit.</div>
   </div>
   <details class="tl" id="tl" open><summary id="tlsum">Day by the hour</summary><div class="tlbar" id="tlbar"></div><div class="tlticks" id="tlticks"></div></details>
   <div class="navrow" style="margin-top:12px"><button id="prev" class="sm">‹ Previous stop</button><span class="note" id="pos"></span><button id="next" class="sm">Next stop ›</button></div>
@@ -236,7 +290,7 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
         <label>What is it?<select id="jtype"><option value="note">A note</option><option value="shayari">Shayari or a poem</option><option value="photo">Photos</option><option value="people">Someone I met</option><option value="hiccup">A hiccup and how it got sorted</option></select></label>
         <label>Where?<select id="jstop"></select></label>
         <label>Words<textarea id="jtext" placeholder="Write freely. For a hiccup: what went wrong, then how it got sorted."></textarea></label>
-        <label>Photos<input type="file" id="jphotos" accept="image/*" multiple></label>
+        <label>Photos, videos, voice notes or tickets<input type="file" id="jphotos" accept="image/*,video/*,audio/*,application/pdf,.pdf" multiple></label>
         <button class="pri" type="submit">Save to journal</button>
         <span class="note" id="jmsg" aria-live="polite"></span>
       </form></div>
@@ -246,7 +300,8 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 
 <section class="view" id="v-diary" hidden>
   <h2>Your Chennai memory diary</h2>
-  <p class="note">Made from your ratings, photos, notes, shayari and the people you met, in the order of your trip. Flip through it any time; it grows as you go.</p>
+  <p class="note">Made from your ratings, photos, videos, voice notes, tickets, shayari and the people you met, in the order of your trip. It grows as you go.</p>
+  <p><button class="pri" id="dmem">📷 Add a memory</button></p>
   <div class="book" id="book"></div>
   <div class="bookbar"><button id="bprev">‹ Turn back</button><span id="bpos" class="note"></span><button id="bnext" class="pri">Turn page ›</button></div>
 </section>
@@ -314,12 +369,15 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 window.__PWA=1;
 if(!window.claude){(function(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- let fin=[],st=[],rec=null;
+ let fin=[],st=[],itm=[],rec=null;
  const dict=SR?{onFinal(f){fin.push(f)},onState(f){st.push(f)},
   start(){return new Promise((ok,no)=>{try{rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=1;
-   rec.onresult=e=>{const t=[...e.results].filter(r=>r.isFinal).map(r=>r[0].transcript).join(' ').trim();if(t)fin.forEach(f=>f({text:t}))};
-   rec.onstart=()=>st.forEach(f=>f({state:'listening'}));rec.onend=()=>st.forEach(f=>f({state:'idle'}));
-   rec.onerror=()=>st.forEach(f=>f({state:'idle'}));rec.start();ok()}catch(e){no(e)}})},
+   rec.interimResults=true;let err='',got=false;
+   rec.onresult=e=>{const all=[...e.results];const fin_=all.filter(r=>r.isFinal).map(r=>r[0].transcript).join(' ').trim();const tmp=all.map(r=>r[0].transcript).join(' ').trim();
+     if(fin_&&all.every(r=>r.isFinal)){got=true;fin.forEach(f=>f({text:fin_}))}else if(tmp)itm.forEach(f=>f({text:tmp}))};
+   rec.onstart=()=>{err='';got=false;st.forEach(f=>f({state:'listening'}))};rec.onend=()=>st.forEach(f=>f({state:'idle',error:got?'':err}));
+   rec.onerror=e=>{err=e&&e.error||'error'};rec.start();ok()}catch(e){no(e)}})},
+  onInterim(f){itm.push(f)},
   stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}:null;
  window.claude={use(n){return Promise.resolve(n==='dictation'?dict:null)}};
 })()}
@@ -430,6 +488,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(
 const fresh=()=>({day:0,cur:0,habits:{sunrise:true,music:true},checks:{},spent:[],lang:'English',offSeen:0,
   plan:DAYS.map(d=>d.slots.map((s,i)=>({k:i,sel:0,done:false})))});
 let S=store.get()||window.__MS||fresh();S.taste=S.taste||{sunrise:{s:2,told:1},music:{s:2,told:1},museum:{s:2,told:1}};
+S.mine=S.mine||{};for(const k in S.mine)PLACES[k]=S.mine[k];
 const save=()=>store.set(S);
 const place=k=>k==='stay'?STAY:PLACES[k];
 const tmin=t=>{const m=String(t).match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m[1]%12;if(m[3].toLowerCase()==='pm')h+=12;return h*60+ +m[2]};
@@ -493,30 +552,47 @@ const icon=(k,sz=16)=>`<svg viewBox="0 0 20 20" width="${sz}" height="${sz}" ari
 const tShort=t=>t.replace(' am','a').replace(' pm','p');
 let NODES=[];
 function nodeList(){const list=stops(S.day);const pts=[{p:STAY,home:true}];list.forEach((x,i)=>pts.push({p:place(sel(x)[0]),x,i}));pts.push({p:STAY,home:true,end:true});return pts}
+let YOU=null;
+function shortTxt(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1).trim()+'…':s}
+/* which stop is happening now, on the trip day only */
+function nowIdx(L){const n=istNow();if(n.date!==TRIPDATE[S.day])return -1;for(let i=0;i<L.length;i++){const x=L[i];if(x.p.done||x.slot.home)continue;const e=i<L.length-1?tmin(L[i+1].slot.t):tmin(x.slot.t)+75;if(n.min<e)return i}return -1}
 function drawMap(){
-  const list=stops(S.day);const curX=list[S.cur];
+  const list=stops(S.day);const curX=list[S.cur];const ni=nowIdx(list);
   let h=BASE;
   const nodes=nodeList();NODES=nodes;
-  // edges
+  // edges: the legs into this stop and into the next one stand out, the rest stay faint
   for(let e=0;e<nodes.length-1;e++){const a=nodes[e].p,b=nodes[e+1].p;if(a===b)continue;
-    const x1=X(a.lng),y1=Y(a.lat),x2=X(b.lng),y2=Y(b.lat);
-    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mari2)" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" class="evis"/>
-    <line class="edge" data-e="${e}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="30" style="cursor:pointer"/>
-    <g class="sc edgeb" data-e="${e}" data-x="${(x1+x2)/2}" data-y="${(y1+y2)/2}" style="cursor:pointer"><circle r="13" fill="var(--card)" stroke="var(--mari2)" stroke-width="2.5"/><path d="M-5 0h9M1-4l4 4-4 4" fill="none" stroke="var(--mari2)" stroke-width="2.5" stroke-linecap="round"/></g>`}
-  if(curX){curX.slot.opts.forEach((o,i)=>{if(i===curX.p.sel)return;const p=place(o[0]);h+=`<g class="alt sc" data-alt="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer"><circle r="10" fill="var(--card)" stroke="var(--mari2)" stroke-width="3" stroke-dasharray="4 3"/><text class="lbl" x="15" y="5">${esc(p.name.split(',')[0])} (alternative)</text></g>`})}
-  h+=`<g class="sc stay" data-x="${X(STAY.lng)}" data-y="${Y(STAY.lat)}"><circle r="12" fill="var(--sea)" stroke="#fff" stroke-width="3"/><g transform="translate(-8,-8)" style="color:#fff">${ICON.home.replace(/currentColor/g,'#fff').replace('<path','<path transform="scale(.8)"')}</g><text class="lbl" x="16" y="5">Your stay</text></g>`;
-  list.forEach((x,i)=>{const p=place(sel(x)[0]);
-    const on=i===S.cur,lab=`${i+1} · ${tShort(x.slot.t)}`,bd=badgeOf(S.day,sel(x)[0]),bw=bd?Math.round(14+bd.length*6.2):0,lw=Math.round(lab.length*7.4),w=44+lw+(bd?bw+6:0);
-    const fill=x.p.done?'var(--leaf)':on?'var(--ink)':'var(--card)',ink=x.p.done||on?'#fff':'var(--ink)',nw=Math.round(30+String(i+1).length*8);
-    h+=`<g class="pin sc" data-i="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer">
+    const x1=X(a.lng),y1=Y(a.lat),x2=X(b.lng),y2=Y(b.lat);const hot=e===S.cur||e===S.cur+1;
+    h+=hot?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mari)" stroke-width="6" stroke-linecap="round" class="evis2"/>`
+      :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mari2)" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" class="evis" opacity=".5"/>`;
+    h+=`<line class="edge" data-e="${e}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="30" style="cursor:pointer"/>`;
+    if(hot)h+=`<g class="sc edgeb" data-e="${e}" data-x="${(x1+x2)/2}" data-y="${(y1+y2)/2}" style="cursor:pointer"><circle r="13" fill="var(--card)" stroke="var(--mari2)" stroke-width="2.5"/><path d="M-5 0h9M1-4l4 4-4 4" fill="none" stroke="var(--mari2)" stroke-width="2.5" stroke-linecap="round"/></g>`}
+  if(curX){curX.slot.opts.forEach((o,i)=>{if(i===curX.p.sel)return;const p=place(o[0]);h+=`<g class="alt sc" data-alt="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer"><circle r="10" fill="var(--card)" stroke="var(--mari2)" stroke-width="3" stroke-dasharray="4 3"/><text class="lbl altl" x="15" y="5">or ${esc(shortTxt(p.name.split(',')[0],22))}</text></g>`})}
+  h+=`<g class="sc stay" data-x="${X(STAY.lng)}" data-y="${Y(STAY.lat)}"><circle r="12" fill="var(--sea)" stroke="#fff" stroke-width="3"/><g transform="translate(-8,-8)" style="color:#fff">${ICON.home.replace(/currentColor/g,'#fff').replace('<path','<path transform="scale(.8)"')}</g>${[S.cur-1,S.cur,S.cur+1].some(j=>list[j]&&list[j].slot.home)?'':'<text class="lbl" data-st x="16" y="5">Your stay</text>'}</g>`;
+  list.forEach((x,i)=>{const p=place(sel(x)[0]);const done=x.p.done;
+    const role=i===S.cur?'cur':i===S.cur-1?'prev':i===S.cur+1?'next':'';
+    if(!role&&x.slot.home)return; // the stay marker already stands for a stop at home
+    if(!role){const r=String(i+1).length>1?13:11;const fill=done?'var(--leaf)':'var(--card)',ink=done?'#fff':'var(--ink)';
+      h+=`<g class="pin far sc" data-i="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer" aria-label="Stop ${i+1}, ${esc(p.name)}"><circle r="${r+9}" fill="transparent"/><circle class="fd" r="${r}" fill="${fill}" stroke="var(--mari2)" stroke-width="2"/><text y="4.5" text-anchor="middle" style="font:700 12px 'Anek Latin',sans-serif;fill:${ink}">${done?'✓':i+1}</text></g>`;return}
+    const tag=role==='cur'?(i===ni?'NOW':done?'DONE':'THIS STOP'):role==='prev'?(done?'DONE':'BEFORE'):(ni>=0&&i===ni+1?'UP NEXT':'NEXT');
+    const nm=shortTxt(p.name.split(',')[0].split(' & ')[0],23);
+    let l3='';const g=goFor(S.day,list,i)[0];const roomy=(svg.clientHeight||400)>=440;if(g&&(role==='cur'||(role==='next'&&roomy))){const mins=(String(g.t).match(/\d+(?= min)/g)||[]).reduce((a,b)=>a+ +b,0);l3=g.m.split(/[ ,]/)[0]+(mins?` · ${mins} min`:'')}
+    if(role==='cur'){const bd=badgeOf(S.day,sel(x)[0]);if(bd)l3=bd+(l3?' · '+l3:'')}
+    l3=shortTxt(l3,34);const l1=`${tag} · ${i+1} · ${tShort(x.slot.t)}`;
+    const w=Math.min(236,Math.round(Math.max(l1.length*6.4,nm.length*7.7,l3.length*6.4)+48)),hh=l3?58:44;
+    const dark=role==='cur',fill=dark?'#0b2a36':'var(--card)',ink=dark?'#fff':'var(--ink)',mut=dark?'#ffcf73':'var(--mut)',stroke=role==='prev'?'var(--line)':'var(--mari)';
+    h+=`<g class="pin sc ${role}" data-i="${i}" data-x="${X(p.lng)}" data-y="${Y(p.lat)}" style="cursor:pointer"${role==='prev'?' opacity=".88"':''}>
       <line class="ldr" x1="0" y1="0" x2="0" y2="0" stroke="var(--mari2)" stroke-width="2"/>
-      <g class="pp" data-w="${w}" data-nw="${nw}"><g class="wg">
-       <g class="full"><rect width="${w}" height="32" rx="16" fill="${fill}" stroke="var(--mari)" stroke-width="${on?3:2}"/>
-        <circle cx="16" cy="16" r="11" fill="var(--mari)"/><g transform="translate(8,8)" style="color:#2a1a00">${icon(p.ic,16)}</g>
-        <text x="32" y="21" style="font:650 14px 'Anek Latin',sans-serif;fill:${ink}">${esc(lab)}</text>${bd?`<rect x="${36+lw}" y="7" width="${bw}" height="18" rx="9" fill="var(--mari)" opacity=".9"/><text x="${36+lw+bw/2}" y="20" text-anchor="middle" style="font:600 11px 'Hind Madurai',sans-serif;fill:#2a1a00">${esc(bd)}</text>`:''}</g>
-       <g class="mini" style="display:none"><rect width="${nw}" height="28" rx="14" fill="${fill}" stroke="var(--mari)" stroke-width="${on?3:2}"/><text x="${nw/2}" y="19" text-anchor="middle" style="font:700 14px 'Anek Latin',sans-serif;fill:${ink}">${i+1}</text></g>
-      </g></g>
-      <circle r="5" fill="${fill}" stroke="var(--mari2)" stroke-width="2.5"/></g>`});
+      <g class="pp" data-w="${w}" data-h="${hh}"><g class="wg"><g class="full">
+       <rect width="${w}" height="${hh}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="${dark?3:2}"/>
+       <circle cx="20" cy="${hh/2}" r="13" fill="${done?'var(--leaf)':'var(--mari)'}"/><g transform="translate(12,${hh/2-8})" style="color:#2a1a00">${icon(p.ic,16)}</g>
+       <text x="40" y="17" style="font:700 11px 'Anek Latin',sans-serif;letter-spacing:.04em;fill:${mut}">${esc(l1)}</text>
+       <text x="40" y="34" style="font:650 14.5px 'Anek Latin',sans-serif;fill:${ink}">${esc(nm)}</text>
+       ${l3?`<text x="40" y="50" style="font:500 12px 'Hind Madurai',sans-serif;fill:${mut}">${esc(l3)}</text>`:''}
+      </g></g></g>
+      ${role==='cur'&&i===ni?'<circle class="pulse" r="10" fill="var(--mari)" opacity=".5"/>':''}
+      <circle r="7" fill="${dark?'#0b2a36':done?'var(--leaf)':'var(--card)'}" stroke="var(--mari)" stroke-width="3"/></g>`});
+  if(YOU&&km(YOU,STAY)<40){const acc=Math.min(400,YOU.acc||0);h+=`<g class="sc you" data-x="${X(YOU.lng)}" data-y="${Y(YOU.lat)}" aria-label="You are here"><circle class="ring" r="22" fill="#1a73e8"/><circle r="9" fill="#1a73e8" stroke="#fff" stroke-width="3"/><g transform="translate(14,-26)"><rect width="38" height="22" rx="11" fill="#1a73e8"/><text x="19" y="15" text-anchor="middle" style="font:700 12px 'Anek Latin',sans-serif;fill:#fff">You</text></g></g>`}
   svg.innerHTML=h;setVB();
 }
 function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
@@ -524,37 +600,56 @@ function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   svg.querySelectorAll('.sc').forEach(el=>el.setAttribute('transform',`translate(${el.dataset.x},${el.dataset.y}) scale(${k})`));
   svg.querySelectorAll('.edge').forEach(el=>el.setAttribute('stroke-width',30*k));
   svg.querySelectorAll('.evis').forEach(el=>el.setAttribute('stroke-width',4*k));
+  svg.querySelectorAll('.evis2').forEach(el=>el.setAttribute('stroke-width',6*k));
   svg.querySelectorAll('[data-st]').forEach(t=>t.style.display=vb.w<900?'':'none');layoutPins(k)}
-/* place each pill where it overlaps nothing; stop 1 and the selected stop go first */
-function layoutPins(k){const W=svg.clientWidth||380,H=svg.clientHeight||400;const pins=[...svg.querySelectorAll('.pin')];if(!pins.length)return;
-  const sx=el=>(+el.dataset.x-vb.x)/k,sy=el=>(+el.dataset.y-vb.y)/k;const boxes=[];
-  const hit=(r)=>boxes.some(b=>r.x<b.x+b.w+3&&r.x+r.w+3>b.x&&r.y<b.y+b.h+3&&r.y+r.h+3>b.y);
-  // anchors and the stay marker are obstacles
-  pins.forEach(el=>boxes.push({x:sx(el)-7,y:sy(el)-7,w:14,h:14}));
-  svg.querySelectorAll('.stay').forEach(el=>boxes.push({x:sx(el)-14,y:sy(el)-14,w:90,h:28}));
-  const order=pins.slice().sort((a,b)=>{const pa=(+a.dataset.i===S.cur?0:+a.dataset.i===0?1:2),pb=(+b.dataset.i===S.cur?0:+b.dataset.i===0?1:2);return pa-pb||+a.dataset.i-+b.dataset.i});
-  const cands=(w,h)=>[[-w/2,-h-12],[12,-h/2],[-w-12,-h/2],[-w/2,12],[10,-h-8],[-w-10,-h-8],[10,8],[-w-10,8],[-w/2,-h-48],[-w/2,48],[40,-h/2],[-w-40,-h/2],[30,-h-40],[-w-30,-h-40],[30,40],[-w-30,40],[-w/2,-h-84],[-w/2,84]];
-  const inView=r=>r.x>=4&&r.y>=4&&r.x+r.w<=W-56&&r.y+r.h<=H-4;
-  order.forEach(el=>{const pp=el.querySelector('.pp'),ax=sx(el),ay=sy(el);let pick=null,mini=false;
-    outer:for(const pass of [true,false])for(const m of [false,true]){const w=m?+pp.dataset.nw:+pp.dataset.w,h=m?28:32;
-      for(const [dx,dy] of cands(w,h)){const r={x:ax+dx,y:ay+dy,w,h};if(!hit(r)&&(!pass||inView(r))){pick={dx,dy,w,h,r};mini=m;break outer}}}
-    if(!pick){const w=+pp.dataset.nw;pick={dx:-w/2,dy:-40,w,h:28,r:{x:ax-w/2,y:ay-40,w,h:28}};mini=true}
+const tlLeft=W=>{const m=document.getElementById('mapwrap');return m&&m.classList.contains('tlo')&&W>=640?Math.min(330,W*.45):0};
+/* only the previous, current and next stops get a label; everything else is a small numbered dot */
+function layoutPins(k){const W=svg.clientWidth||380,H=svg.clientHeight||400;const all=[...svg.querySelectorAll('.pin')];if(!all.length)return;
+  const pins=all.filter(el=>el.querySelector('.pp'));
+  const sx0=el=>(+el.dataset.x-vb.x)/k,sy0=el=>(+el.dataset.y-vb.y)/k;
+  // small dots that sit on top of each other are nudged apart so every number can be read
+  const nud=new Map(),taken=pins.map(el=>[sx0(el),sy0(el)]);svg.querySelectorAll('.stay,.you').forEach(el=>taken.push([sx0(el),sy0(el)]));
+  const OFF=[[0,0],[22,0],[-22,0],[0,22],[0,-22],[18,18],[-18,18],[18,-18],[-18,-18],[40,0],[-40,0],[0,40],[0,-40],[32,32],[-32,32],[32,-32],[-32,-32],[60,0],[-60,0],[0,60],[0,-60]];
+  all.filter(el=>el.classList.contains('far')).forEach(el=>{const x=sx0(el),y=sy0(el);for(const [dx,dy] of OFF){if(!taken.some(([a,b])=>Math.hypot(a-x-dx,b-y-dy)<23)){taken.push([x+dx,y+dy]);if(dx||dy){nud.set(el,[dx,dy]);el.setAttribute('transform',`translate(${+el.dataset.x+dx*k},${+el.dataset.y+dy*k}) scale(${k})`)}return}}taken.push([x,y])});
+  const sx=el=>sx0(el)+((nud.get(el)||[0])[0]),sy=el=>sy0(el)+((nud.get(el)||[0,0])[1]);const boxes=[];const lp=tlLeft(W);
+  const hit=(r,soft)=>boxes.some(b=>(!soft||!b.soft)&&r.x<b.x+b.w+3&&r.x+r.w+3>b.x&&r.y<b.y+b.h+3&&r.y+r.h+3>b.y);
+  all.forEach(el=>{const f=el.classList.contains('far'),r=f?14:9;boxes.push({x:sx(el)-r,y:sy(el)-r,w:2*r,h:2*r,soft:f})});
+  svg.querySelectorAll('.stay').forEach(el=>{boxes.push({x:sx(el)-14,y:sy(el)-14,w:28,h:28});if(vb.w<900)boxes.push({x:sx(el)+14,y:sy(el)-12,w:64,h:24,soft:true})});
+  svg.querySelectorAll('.you').forEach(el=>boxes.push({x:sx(el)-12,y:sy(el)-30,w:66,h:42}));
+  if(!lp&&!mapwrap.classList.contains('editing'))boxes.push({x:4,y:4,w:104,h:52});
+  const nObs=boxes.length;const rank=el=>el.classList.contains('cur')?0:el.classList.contains('next')?1:2;
+  const order=pins.slice().sort((a,b)=>rank(a)-rank(b));
+  const cands=(w,h)=>[[-w/2,-h-14],[14,-h/2],[-w-14,-h/2],[-w/2,14],[12,-h-8],[-w-12,-h-8],[12,8],[-w-12,8],[-w/2,-h-50],[-w/2,50],[44,-h/2],[-w-44,-h/2],[34,-h-40],[-w-34,-h-40],[34,40],[-w-34,40],[-w/2,-h-90],[-w/2,90],[70,-h/2],[-w-70,-h/2]];
+  const inView=r=>r.x>=4+lp&&r.y>=4&&r.x+r.w<=W-56&&r.y+r.h<=H-4;
+  order.forEach(el=>{const pp=el.querySelector('.pp'),ax=sx(el),ay=sy(el);pp.style.display='';const w=+pp.dataset.w,h=+pp.dataset.h;let pick=null;
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    // 0: free spot in view; 1: nudged into view; 2: in view, may cover a small dot; 3: anywhere free
+    const tryPass=pass=>{for(const [dx,dy] of cands(w,h)){const r={x:ax+dx,y:ay+dy,w,h};if(pass===1||pass===2){r.x=cl(r.x,4+lp,W-56-w);r.y=cl(r.y,4,H-4-h)}if(!hit(r,pass===2)&&(pass===3||inView(r)))return {dx:r.x-ax,dy:r.y-ay,w,h,r}}return null};
+    // nearest free place anywhere in view, first without covering any dot, then allowing it
+    const grid=soft=>{const c=[];for(let y=4;y<=H-4-h;y+=10)for(let x=4+lp;x<=W-56-w;x+=10)c.push([x,y,Math.hypot(x+w/2-ax,y+h/2-ay)]);c.sort((p,q)=>p[2]-q[2]);
+      for(const [x,y] of c){if(Math.hypot(x+w/2-ax,y+h/2-ay)>Math.max(W,H)*.7)break;const r={x,y,w,h};if(!hit(r,soft))return {dx:x-ax,dy:y-ay,w,h,r}}return null};
+    pick=tryPass(0)||tryPass(1)||grid(false)||tryPass(2)||grid(true);
+    // still no room in view: the previous stop keeps just its dot, the others squeeze in over small dots only
+    if(!pick&&el.classList.contains('prev')){pp.style.display='none';el.querySelector('.ldr').setAttribute('x2',0);el.querySelector('.ldr').setAttribute('y2',0);return}
+    if(!pick){const r={x:cl(ax-w/2,4+lp,W-56-w),y:cl(ay-h-14,4,H-4-h),w,h};pick={dx:r.x-ax,dy:r.y-ay,w,h,r}}
+    if(!pick)pick={dx:-w/2,dy:-h-14,w,h,r:{x:ax-w/2,y:ay-h-14,w,h}};
     boxes.push(pick.r);pp.setAttribute('transform',`translate(${pick.dx},${pick.dy})`);
-    pp.querySelector('.full').style.display=mini?'none':'';pp.querySelector('.mini').style.display=mini?'':'none';
     const cx=Math.max(pick.dx,Math.min(0,pick.dx+pick.w)),cy=Math.max(pick.dy,Math.min(0,pick.dy+pick.h));const l=el.querySelector('.ldr');l.setAttribute('x2',cx);l.setAttribute('y2',cy)});
-  // the selected stop and stop 1 draw on top
+  // labelled stops draw on top, the current one last
   [...order].reverse().forEach(el=>el.parentNode.appendChild(el));
-  // hide route arrows that sit under a pill
-  svg.querySelectorAll('.edgeb').forEach(el=>{const x=sx(el),y=sy(el);el.style.display=boxes.slice(pins.length+1).some(b=>x>b.x-12&&x<b.x+b.w+12&&y>b.y-12&&y<b.y+b.h+12)?'none':''})}
+  svg.querySelectorAll('.edgeb').forEach(el=>{const x=sx(el),y=sy(el);el.style.display=boxes.slice(nObs).some(b=>x>b.x-12&&x<b.x+b.w+12&&y>b.y-12&&y<b.y+b.h+12)?'none':''})}
 function fit(list,pad=90){if(!list.length)return;const xs=list.map(p=>X(p.lng)),ys=list.map(p=>Y(p.lat));
-  const SW=Math.max(1,svg.clientWidth),SH=Math.max(1,svg.clientHeight),px=Math.min(90,SW*.22),py=Math.min(70,SH*.16);
+  const SW=Math.max(1,svg.clientWidth),SH=Math.max(1,svg.clientHeight),lp=tlLeft(SW),AW=Math.max(120,SW-lp),px=Math.min(120,AW*.26),py=Math.min(90,SH*.2);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const bw=Math.max(x1-x0,200),bh=Math.max(y1-y0,200);
-  const kk=Math.max(bw/(SW-2*px-56),bh/(SH-2*py));x0-=px*kk+28*kk;x1+=px*kk+28*kk;y0-=py*kk;y1+=py*kk;
-  const r=SW/SH;let w=x1-x0,h=y1-y0;
+  const kk=Math.max(bw/(AW-2*px-56),bh/(SH-2*py));x0-=px*kk;x1+=px*kk+56*kk;y0-=py*kk;y1+=py*kk;
+  let w=x1-x0,h=y1-y0;const r=AW/SH;
   if(w/h<r){const nw=h*r;x0-=(nw-w)/2;w=nw}else{const nh=w/r;y0-=(nh-h)/2;h=nh}
-  vb={x:x0,y:y0,w,h};setVB()}
+  const k2=w/AW;vb={x:x0-lp*k2,y:y0,w:SW*k2,h};setVB()}
 const fitDay=()=>fit(stops(S.day).map(x=>place(sel(x)[0])),110);
-function focusCur(){const x=stops(S.day)[S.cur];if(!x)return;const ps=x.slot.opts.map(o=>place(o[0]));const prev=stops(S.day)[S.cur-1];if(prev)ps.push(place(sel(prev)[0]));fit(ps,120)}
+function focusCur(){const L=stops(S.day);const x=L[S.cur];if(!x)return;const here=place(sel(x)[0]);const ps=[here];
+  x.slot.opts.forEach(o=>{const q=place(o[0]);if(km(q,here)<3)ps.push(q)});
+  [L[S.cur-1],L[S.cur+1]].forEach(y=>{if(y){const q=place(sel(y)[0]);if(km(q,here)<9)ps.push(q)}});
+  if(YOU&&km(YOU,here)<8)ps.push(YOU);fit(ps,120)}
 function zoom(f,cx,cy){cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;const w=vb.w*f,h=vb.h*f;if(w<150||w>6000)return;vb={x:cx-(cx-vb.x)*f,y:cy-(cy-vb.y)*f,w,h};setVB()}
 document.getElementById('zin').onclick=()=>zoom(.7);document.getElementById('zout').onclick=()=>zoom(1.4);document.getElementById('zfit').onclick=fitDay;
 let drag=null;
@@ -590,12 +685,12 @@ function render(focus){
     ${p.sig?`<div class="sig">Signal can drop inside big temples, halls and museums (general caution, not a measured dead spot). <button class="sm" data-off>Get ready offline</button></div>`:''}
     ${late}<div class="go"><div class="kind">${goFrom} · <button class="lnk" data-route>all ways to get there</button></div>${gl.map(r=>`<div><span>${esc(r.m)} · ${esc(r.t)}</span><span>${esc(r.c)}</span></div>`).join('')}${back}</div>
     ${x.slot.opts.length>1?`<div><div class="kind">Swap for</div><div class="alts">${x.slot.opts.map((a,j)=>`<button data-sw="${j}" aria-pressed="${j===x.p.sel}">${esc(place(a[0]).name.split(',')[0].split(' & ')[0])}</button>`).join('')}</div></div>`:''}
-    <div class="acts"><button class="sm ${x.p.done?'':'pri'}" data-done>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-up aria-label="Move earlier">↑</button><button class="sm" data-dn aria-label="Move later">↓</button><button class="sm" data-open>Details</button><button class="sm" data-skip>${x.slot.custom?'Remove':'Skip'}</button><button class="sm" data-jr>Add memory</button><a class="sm" style="align-self:center;font-size:14px" href="${maps}" target="_blank" rel="noopener">Google Maps</a></div>
+    <div class="acts"><button class="sm ${x.p.done?'':'pri'}" data-done>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-up aria-label="Move earlier">↑</button><button class="sm" data-dn aria-label="Move later">↓</button><button class="sm" data-open>Details</button><button class="sm" data-skip>${x.slot.custom?'Remove':'Skip'}</button><button class="sm" data-jr>📷 Add memory</button><a class="sm" style="align-self:center;font-size:14px" href="${maps}" target="_blank" rel="noopener">Google Maps</a></div>
     </article>`}).join('')||'<p class="empty">No stops for this day. Turn your habits back on in Your trip.</p>';
   document.getElementById('pos').textContent=list.length?`Stop ${S.cur+1} of ${list.length}`:'';
   drawMap();
   if(focus){focusCur();const el=slider.children[S.cur];if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})}
-  fillStopSelect();renderEdit();renderTL();renderLearn();
+  fillStopSelect();renderEdit();renderTL();renderTLD();renderLearn();
 }
 function chooseAlt(j){const x=stops(S.day)[S.cur];if(!x)return;learn(place(sel(x)[0]).ic,-.5,'swap');x.p.sel=j;learn(place(sel(x)[0]).ic,1,'swap');save();render(true)}
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;S.cur=0;save();render(false);fitDay()});
@@ -609,7 +704,7 @@ slider.addEventListener('click',e=>{const card=e.target.closest('.stop');if(!car
   if(sw){learn(place(sel(x)[0]).ic,-.5,'swap');x.p.sel=+sw.dataset.sw;learn(place(sel(x)[0]).ic,1,'swap')}
   else if(e.target.closest('[data-done]')){x.p.done=!x.p.done;if(x.p.done)learn(place(sel(x)[0]).ic,.5,'done');save();render(false);if(x.p.done&&!place(sel(x)[0]).id)askVisit(i);return}
   else if(e.target.closest('[data-up]')||e.target.closest('[data-dn]')){const up=!!e.target.closest('[data-up]');const arr=S.plan[S.day];const a=arr.indexOf(x.p),b=up?arr.indexOf(list[i-1]?.p):arr.indexOf(list[i+1]?.p);if(b>=0){[arr[a],arr[b]]=[arr[b],arr[a]];S.cur=up?i-1:i+1}}
-  else if(e.target.closest('[data-jr]')){gotoTab('journal');document.getElementById('jstop').value=S.day+':'+x.p.k;document.getElementById('jtext').focus();return}
+  else if(e.target.closest('[data-jr]')){quickMem(S.day+':'+x.p.k);return}
   save();render(true)});
 const step=d=>{const n=stops(S.day).length;if(!n)return;S.cur=Math.min(n-1,Math.max(0,S.cur+d));save();render(true)};
 document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
@@ -623,7 +718,7 @@ document.getElementById('checks').addEventListener('change',e=>{if(e.target.id){
 function renderHabits(){document.getElementById('habits').innerHTML=HABITS.map(([k,l])=>`<label><input type="checkbox" data-h="${k}" ${S.habits[k]!==false?'checked':''}> ${l}</label>`).join('')}
 renderHabits();
 document.getElementById('habits').addEventListener('change',e=>{const k=e.target.dataset.h;if(!k)return;S.habits[k]=e.target.checked;save();render(false)});
-document.getElementById('reset').onclick=()=>{const keep={checks:S.checks,spent:S.spent,lang:S.lang,offSeen:S.offSeen,taste:S.taste};S=fresh();Object.assign(S,keep);save();renderHabits();render(false);fitDay();gotoTab('plan')};
+document.getElementById('reset').onclick=()=>{const keep={checks:S.checks,spent:S.spent,lang:S.lang,offSeen:S.offSeen,taste:S.taste,mine:S.mine};S=fresh();Object.assign(S,keep);save();renderHabits();render(false);fitDay();gotoTab('plan')};
 
 /* ---------- tabs ---------- */
 const tabs=[...document.querySelectorAll('[role=tab]')];
@@ -642,38 +737,23 @@ function shrink(file){return new Promise(res=>{const fr=new FileReader();fr.onlo
 const photosOf=async input=>(await Promise.all([...(input.files||[])].slice(0,8).map(shrink))).filter(Boolean);
 function stopLabel(ref){if(!ref)return'Anywhere';const [d,k]=ref.split(':');const pp=S.plan[+d]?.find(p=>String(p.k)===k);if(!pp)return'Anywhere';const sl=slotOf(+d,pp);return sl?place((sl.opts[pp.sel]||sl.opts[0])[0]).name:'Anywhere'}
 function fillStopSelect(){const el=document.getElementById('jstop');const v=el.value;el.innerHTML='<option value="">Anywhere on the trip</option>'+DAYS.map((d,di)=>stops(di).filter(x=>!x.slot.home).map(x=>`<option value="${di}:${x.p.k}">${d.label.split(' ')[0]} · ${esc(place(sel(x)[0]).name)}</option>`).join('')).join('');el.value=v}
-const LABEL={note:'Note',shayari:'Shayari',photo:'Photos',people:'Someone I met',hiccup:'Hiccup & fix',visit:'Visit'};
-document.getElementById('jform').addEventListener('submit',async e=>{e.preventDefault();const text=document.getElementById('jtext').value.trim();const inp=document.getElementById('jphotos');const photos=await photosOf(inp);
-  const msg=document.getElementById('jmsg');if(!text&&!photos.length){msg.textContent='Add some words or a photo first.';return}
-  await putEntry({id:Date.now()+''+Math.random().toString(36).slice(2,6),at:Date.now(),type:document.getElementById('jtype').value,stop:document.getElementById('jstop').value,text,photos});
-  document.getElementById('jtext').value='';inp.value='';msg.textContent='Saved to your journal.';renderJournal()});
+const LABEL={note:'Note',shayari:'Shayari',photo:'Photos',people:'Someone I met',hiccup:'Hiccup & fix',visit:'Visit',video:'Video',audio:'Voice note',file:'Ticket or file',link:'Link'};
+document.getElementById('jform').addEventListener('submit',async e=>{e.preventDefault();const text=document.getElementById('jtext').value.trim();const inp=document.getElementById('jphotos');const files=[...(inp.files||[])];
+  const msg=document.getElementById('jmsg');if(!text&&!files.length){msg.textContent='Add some words, a photo or a file first.';return}
+  const stop=document.getElementById('jstop').value;msg.textContent='Saving…';let r=null;if(files.length)r=await saveFiles(stop,files);
+  if(text)await putEntry({id:newId(),at:Date.now(),type:document.getElementById('jtype').value,stop,text,photos:[]});
+  document.getElementById('jtext').value='';inp.value='';msg.textContent='Saved to your journal'+(r&&r.big.length?', except '+r.big.join(', ')+', which is over 200 MB.':'.');countMem().then(renderTLD);renderJournal()});
 async function renderJournal(){const list=(await allEntries()).sort((a,b)=>b.at-a.at);const el=document.getElementById('jlist');
   if(!list.length){el.innerHTML='<p class="empty">Nothing yet. Notes, shayari and photos you add, and your answers when you finish a stop, show up here.</p>';return}
   el.innerHTML=list.map(e=>`<div class="je ${e.type}"><div class="meta"><span>${LABEL[e.type]||'Note'} · ${esc(stopLabel(e.stop))}</span><span>${new Date(e.at).toLocaleString('en-IN',{weekday:'short',hour:'numeric',minute:'2-digit'})}</span></div>
   ${e.rating?`<div aria-label="${e.rating} stars">${'★'.repeat(e.rating)}${'☆'.repeat(5-e.rating)}</div>`:''}
   ${e.text?`<div class="txt">${esc(e.text)}</div>`:''}${e.people?`<div class="txt"><b>Met:</b> ${esc(e.people)}</div>`:''}
-  ${e.photos?.length?`<div class="thumbs">${e.photos.map(p=>`<img alt="" src="${p.startsWith('data:image/')?p:''}">`).join('')}</div>`:''}
+  ${e.photos?.length?`<div class="thumbs">${e.photos.map(p=>`<img alt="" src="${p.startsWith('data:image/')?p:''}">`).join('')}</div>`:''}${mediaHTML(e)}
   <div><button class="sm" data-del="${esc(e.id)}">Delete</button></div></div>`).join('')}
-document.getElementById('jlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.sure){await delEntry(b.dataset.del);renderJournal()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}});
+document.getElementById('jlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.dataset.sure){await delEntry(b.dataset.del);countMem().then(renderTLD);renderJournal()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}});
 
 /* ---------- pop-up after a stop ---------- */
 const dlg=document.getElementById('dlg');
-function askVisit(i){const x=stops(S.day)[i];if(!x||x.slot.home)return;const p=place(sel(x)[0]);let rating=0;
-  const body=document.getElementById('dlgbody');
-  body.innerHTML=`<button class="x" id="dx" aria-label="Close">✕</button><h2 style="padding-right:44px">How was ${esc(p.name)}?</h2><p class="note">All optional. Close it to skip; anything you add goes into your memory diary.</p>
-  <div><div class="kind">Your rating</div><div class="stars" id="st">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} stars">★</button>`).join('')}</div></div>
-  <label>Did you take pictures?<input type="file" id="dp" accept="image/*" multiple></label>
-  <label>A note, or a line of shayari<textarea id="dn" placeholder="What stayed with you?"></textarea></label>
-  <label>Did you meet anyone? How were they?<input id="dm" placeholder="The flower seller, a fellow rasika at the concert…"></label>
-  <div class="acts"><button class="pri" id="ds">Save to my diary</button><button id="dk">Skip</button></div>`;
-  const st=body.querySelector('#st');st.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;rating=+b.dataset.n;[...st.children].forEach((c,j)=>c.classList.toggle('lit',j<rating))};
-  const close=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
-  body.querySelector('#dx').onclick=close;body.querySelector('#dk').onclick=close;
-  body.querySelector('#ds').onclick=async()=>{const photos=await photosOf(body.querySelector('#dp'));const text=body.querySelector('#dn').value.trim(),people=body.querySelector('#dm').value.trim();
-    if(rating)learn(p.ic,rating-3,'rate');
-    if(rating||photos.length||text||people)await putEntry({id:Date.now()+'v',at:Date.now(),type:'visit',stop:S.day+':'+x.p.k,rating,text,people,photos});close()};
-  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
-
 /* ---------- memory diary (book) ---------- */
 let pages=[],pi=0;
 async function buildBook(){const ents=(await allEntries()).sort((a,b)=>a.at-b.at);
@@ -687,12 +767,13 @@ async function buildBook(){const ents=(await allEntries()).sort((a,b)=>a.at-b.at
       const ph=(es||[]).flatMap(e=>e.photos||[]).filter(s=>s.startsWith('data:image/'));
       pages.push(`<div class="page"><h3>${esc(x.slot.t)} · ${esc(p.name)}</h3>${r?`<div style="color:#c97900;font-size:22px">${'★'.repeat(r)}${'☆'.repeat(5-r)}</div>`:''}
       ${ph.length?`<div class="ph">${ph.slice(0,6).map(s=>`<img alt="" src="${s}">`).join('')}</div>`:''}
+      ${(es||[]).map(e=>mediaHTML(e)).join('')}
       ${(es||[]).map(e=>`${e.text?`<p style="white-space:pre-wrap">${e.type==='hiccup'?'<b>A hiccup:</b> ':''}${esc(e.text)}</p>`:''}${e.people?`<p><b>Met:</b> ${esc(e.people)}</p>`:''}`).join('')}
       ${!es?`<p style="opacity:.7">Visited ✓ — ${esc(p.kind)}</p>`:''}</div>`)})});
-  const loose=by['']||[];if(loose.length){pages.push(`<div class="page"><h3>Along the way</h3>${loose.map(e=>`${e.photos?.length?`<div class="ph">${e.photos.filter(s=>s.startsWith('data:image/')).slice(0,4).map(s=>`<img alt="" src="${s}">`).join('')}</div>`:''}${e.text?`<p style="white-space:pre-wrap">${e.type==='hiccup'?'<b>A hiccup:</b> ':''}${esc(e.text)}</p>`:''}${e.people?`<p><b>Met:</b> ${esc(e.people)}</p>`:''}`).join('')}</div>`)}
+  const loose=by['']||[];if(loose.length){pages.push(`<div class="page"><h3>Along the way</h3>${loose.map(e=>`${mediaHTML(e)}${e.photos?.length?`<div class="ph">${e.photos.filter(s=>s.startsWith('data:image/')).slice(0,4).map(s=>`<img alt="" src="${s}">`).join('')}</div>`:''}${e.text?`<p style="white-space:pre-wrap">${e.type==='hiccup'?'<b>A hiccup:</b> ':''}${esc(e.text)}</p>`:''}${e.people?`<p><b>Met:</b> ${esc(e.people)}</p>`:''}`).join('')}</div>`)}
   const done=DAYS.reduce((n,d,di)=>n+stops(di).filter(x=>x.p.done&&!x.slot.home).length,0);
-  pages.push(`<div class="page"><h2>The end, for now</h2><p>${done} places visited · ${photosAll.length} photos · ${ents.filter(e=>e.type==='shayari').length} shayari · ${ents.filter(e=>e.people).length+ents.filter(e=>e.type==='people').length} people met</p>${ents.some(e=>e.type==='hiccup')?'<p>And the hiccups? Sorted, one by one.</p>':''}<p>Until the next journey.</p></div>`);
-  if(pages.length===4&&!ents.length&&!done)pages.splice(2,0,`<div class="page"><h3>Empty pages, waiting</h3><p>Mark a stop Done and answer the little pop-up, or add notes and photos in the Journal. Each place gets its own page here.</p></div>`);
+  pages.push(`<div class="page"><h2>The end, for now</h2><p>${done} places visited · ${photosAll.length} photos · ${ents.filter(e=>e.video).length?ents.filter(e=>e.video).length+' videos · ':''}${ents.filter(e=>e.audio).length?ents.filter(e=>e.audio).length+' voice notes · ':''}${ents.filter(e=>e.type==='shayari').length} shayari · ${ents.filter(e=>e.people).length+ents.filter(e=>e.type==='people').length} people met</p>${ents.some(e=>e.type==='hiccup')?'<p>And the hiccups? Sorted, one by one.</p>':''}<p>Until the next journey.</p></div>`);
+  if(pages.length===4&&!ents.length&&!done)pages.splice(2,0,`<div class="page"><h3>Empty pages, waiting</h3><p>Tap 📷 on the map or Add memory on any stop: photos, videos, voice notes, tickets and notes each land on that place's page. Each place gets its own page here.</p></div>`);
   pi=Math.min(pi,pages.length-1);showPage(0)}
 function showPage(dir){const book=document.getElementById('book');
   const mk=i=>{const w=document.createElement('div');w.innerHTML=pages[i];const el=w.firstElementChild;el.insertAdjacentHTML('beforeend',i?`<span class="pn">${i}</span>`:'');return el};
@@ -765,7 +846,8 @@ const cu=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Pr
 cu('sample').then(x=>{SAMPLE=x;if(!x)document.getElementById('tnote').textContent='Live translation isn\'t available in this view. The phrasebook below works anywhere.'}).catch(()=>{});
 cu('dictation').then(d=>{DICT=d;if(!d)return;const b=document.getElementById('tmic');b.hidden=false;
   d.onFinal(({text})=>{if(micFor==='help'){const v=document.getElementById('hq');if(v){v.value=text;helpAsk(text)}return}if(micFor==='plan'){const v=document.getElementById('vtx');if(v){v.value=text;doVoice(text)}return}const t=document.getElementById('tin');t.value=(t.value?t.value+' ':'')+text});
-  d.onState(({state})=>{if(micFor==='help'){const v=document.getElementById('hmic');if(v)v.textContent=state==='listening'?'■ Stop':'🎤 Ask';return}if(micFor==='plan'){const v=document.getElementById('vst');if(v)v.textContent=state==='listening'?'■ Stop listening':'Listening stopped';return}b.textContent=state==='listening'?'■ Stop':'🎤 Speak'})}).catch(()=>{});
+  if(typeof d.onInterim==='function')d.onInterim(({text})=>{if(micFor==='plan'){const v=document.getElementById('vtx');if(v)v.value=text}});
+  d.onState((ev)=>{const state=ev.state;if(micFor==='help'){const v=document.getElementById('hmic');if(v)v.textContent=state==='listening'?'■ Stop':'🎤 Ask';return}if(micFor==='plan'){const v=document.getElementById('vst');if(v)v.textContent=state==='listening'?'■ Stop listening':'🎤 Listen again';const tx=document.getElementById('vtx'),o=document.getElementById('vout');if(state!=='listening'&&tx&&!tx.value.trim()&&o&&!vBusy)vhelp(o,ev.error==='not-allowed'?'The microphone is blocked for Mansooba. Allow it in Chrome settings, or type a change, like:':ev.error==='network'?'Voice needs signal. Type a change, like:':'I didn\'t hear anything. Tap Listen again, or try:');return}b.textContent=state==='listening'?'■ Stop':'🎤 Speak'})}).catch(()=>{});
 document.getElementById('tmic').onclick=()=>{if(!DICT)return;const b=document.getElementById('tmic');if(b.textContent.includes('Stop')){DICT.stop().catch(()=>{});return}DICT.start().catch(()=>{b.hidden=true})};
 let lastTa='';const sayBtn=document.getElementById('tsay');
 const canSay=()=>{try{return 'speechSynthesis' in window}catch(e){return false}};
@@ -904,8 +986,10 @@ function renderEdit(){const el=document.getElementById('edit');const arr=S.plan[
   const used=new Set(stops(S.day).map(x=>sel(x)[0]));const pool=Object.keys(PLACES).filter(k=>!used.has(k)&&!closedOn(S.day,k)).sort((a,b)=>tasteOf(PLACES[b].ic)-tasteOf(PLACES[a].ic));
   el.innerHTML=`<b>Edit the route</b>
   ${sk.length?`<span>Skipped: ${sk.map(p=>{const sl=slotOf(S.day,p);return `<button class="sm" data-back="${esc(String(p.k))}">+ ${esc(place((sl.opts[p.sel]||sl.opts[0])[0]).name.split(',')[0])}</button>`}).join(' ')}</span>`:'<span class="note">Skip a stop and it waits here to add back.</span>'}
-  <label style="display:flex;gap:8px;align-items:center">Add a place after stop ${S.cur+1}<select id="addp"><option value="">Choose…</option>${pool.map(k=>`<option value="${k}">${tasteOf(PLACES[k].ic)>=1.5?'★ ':''}${esc(PLACES[k].name)}</option>`).join('')}</select></label>`;
+  <label style="display:flex;gap:8px;align-items:center">Add a place after stop ${S.cur+1}<select id="addp"><option value="">Choose…</option>${pool.map(k=>`<option value="${k}">${tasteOf(PLACES[k].ic)>=1.5?'★ ':''}${esc(PLACES[k].name)}</option>`).join('')}</select></label>
+  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="herenm" placeholder="Name, like Friends meet" style="flex:1;min-width:150px" aria-label="Name for this stop"><button class="sm pri" id="hereb">📍 Add where I am now</button></span><span class="note" id="heren"></span>`;
   el.onclick=e=>{const b=e.target.closest('[data-back]');if(!b)return;const p=arr.find(q=>String(q.k)===b.dataset.back);if(p){p.skip=false;save();render(false)}};
+  el.querySelector('#hereb').onclick=async()=>{const n=document.getElementById('heren');n.textContent='Finding where you are…';const nmv=(document.getElementById('herenm').value||'').trim().slice(0,40);const r=await addHere(nmv?nmv[0].toUpperCase()+nmv.slice(1):'My spot',null);n.textContent=r.msg;if(r.ok){render(false);flashStop(r.p);vtoast(r.msg)}};
   el.querySelector('#addp').onchange=e=>{const k=e.target.value;if(!k)return;const L=stops(S.day);const after=L[S.cur];const pos=after?arr.indexOf(after.p)+1:arr.length;learn(PLACES[k].ic,1,'add');arr.splice(pos,0,{k:'c'+Date.now(),custom:1,place:k,sel:0,done:false});S.cur=L.length?S.cur+1:0;save();render(true)}}
 
 
@@ -917,7 +1001,7 @@ const badgeOf=(di,k)=>closedOn(di,k)?'Shut Fri':BADGE[k]||'';
 /* ---------- taste learning (local only) ---------- */
 const TL={sunrise:'sunrise walks and runs',sunset:'sunsets',food:'local food spots',temple:'temples',music:'live music',museum:'art and museums',fort:'heritage sites',church:'churches',light:'viewpoints',park:'parks and green walks',shop:'malls'};
 const tasteOf=ic=>S.taste[ic]?.s||0;
-function learn(ic,d,why){if(!ic||ic==='home')return;const t=S.taste[ic]||(S.taste[ic]={s:0});t.s=Math.max(-5,Math.min(5,Math.round((t.s+d)*10)/10));t.why=why;save();renderLearn()}
+function learn(ic,d,why){if(!ic||ic==='home'||ic==='mine')return;const t=S.taste[ic]||(S.taste[ic]={s:0});t.s=Math.max(-5,Math.min(5,Math.round((t.s+d)*10)/10));t.why=why;save();renderLearn()}
 function renderLearn(){const el=document.getElementById('learn');if(!el)return;const rows=Object.entries(S.taste).filter(([k,t])=>t.told||Math.abs(t.s)>=1.5).sort((a,b)=>b[1].s-a[1].s);
   el.innerHTML=rows.length?rows.map(([k,t])=>`<li><span>${t.told&&t.s>=1.5?'You told me you love':t.s>=1.5?'You enjoy':'You tend to skip'} ${esc(TL[k]||k)}</span><button class="sm" data-forget="${k}">Forget</button></li>`).join(''):'<li class="note">Nothing yet. Rate, skip or swap a few stops and I\'ll start to learn.</li>';
   el.onclick=e=>{const b=e.target.closest('[data-forget]');if(!b)return;delete S.taste[b.dataset.forget];save();renderLearn();render(false)}}
@@ -940,7 +1024,9 @@ function renderTL(){const L=stops(S.day);const bar=document.getElementById('tlba
     let tg=false;if(i>0){const a=place(sel(L[i-1])[0]),b=place(sel(x)[0]);if(s-tmin(L[i-1].slot.t)<autoMin(a,b)+20)tg=true}if(tg)tight++;
     return `<button data-tl="${i}" class="${x.slot.home?'home ':''}${tg?'tight ':''}${x.p.done?'done ':''}${i===S.cur?'on':''}" style="left:${pc(s)};width:calc(${pc(e)} - ${pc(s)} - 2px)" aria-label="Stop ${i+1}, ${esc(place(sel(x)[0]).name)}, ${esc(x.slot.t)}${tg?', tight':''}">${i+1}</button>`}).join('');
   const now=istNow();let late=0,nowL='';
-  if(now.date===TRIPDATE[S.day]){if(now.min>=t0&&now.min<=t1)nowL=`<div class="tlnow" style="left:${pc(now.min)}"></div>`;const nx=L.find(x=>!x.p.done&&!x.slot.home);if(nx&&now.min>tmin(nx.slot.t)+20)late=now.min-tmin(nx.slot.t)}
+  if(now.date===TRIPDATE[S.day]){if(now.min>=t0&&now.min<=t1)nowL=`<div class="tlnow" style="left:${pc(now.min)}"></div>`;
+    // only judge lateness once Done is being used today: the stop after the last one ticked off
+    let ld=-1;L.forEach((x,i)=>{if(x.p.done)ld=i});const nx=ld>=0?L.slice(ld+1).find(x=>!x.p.done&&!x.slot.home):null;if(nx&&now.min>tmin(nx.slot.t)+20)late=now.min-tmin(nx.slot.t)}
   bar.innerHTML=blocks+nowL;
   document.getElementById('tlticks').innerHTML=Array.from({length:Math.floor(span/180)+1},(_,j)=>t0+j*180).map(m=>`<span style="left:${pc(m)}">${tShort(tfmt(m)).replace(':00','')}</span>`).join('');
   sum.innerHTML=`<b>Day by the hour</b> · ${esc(L[0].slot.t)} to ${esc(L[L.length-1].slot.t)}${late?` · <span class="late">running about ${late} min late</span>`:tight?` · <span class="late">${tight} tight gap${tight>1?'s':''}</span>`:''}`;
@@ -974,50 +1060,256 @@ function menuFor(el,cx,cy){const L=stops(S.day);let h='';
   const mh=emenu.offsetHeight,top=Math.max(54,Math.min(cy-r.top+8,r.height-mh-10));emenu.style.top=top+'px'}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&editing&&!dlg.open)exitEdit()});
 
+/* ---------- day timeline: top to bottom, slides in from the left ---------- */
+const tld=document.getElementById('tld'),tldl=document.getElementById('tldl'),tlob=document.getElementById('tlopen');
+const tlIsOpen=()=>mapwrap.classList.contains('tlo');
+function setTL(open,user){mapwrap.classList.toggle('tlo',open);tlob.setAttribute('aria-expanded',String(open));tld.setAttribute('aria-hidden',String(!open));tld.inert=!open;
+  if(user){S.tlOpen=open?1:0;save()}
+  if(open){renderTLD();const on=tldl.querySelector('.cur')||tldl.querySelector('.now');if(on)try{on.scrollIntoView({block:'center'})}catch(e){}}
+  if(svg.clientWidth>=640)setTimeout(focusCur,open?300:0);else setVB()}
+let MEMC={};
+async function countMem(){try{const es=await allEntries();const c={};es.forEach(e=>{if(!e.stop)return;c[e.stop]=(c[e.stop]||0)+((e.photos&&e.photos.length)||0)+(e.video||e.audio||e.file||e.link?1:0)+(e.text||e.people||e.rating?1:0)});MEMC=c}catch(e){}}
+function renderTLD(){if(!tld)return;const L=stops(S.day);const ni=nowIdx(L),n=istNow(),trip=n.date===TRIPDATE[S.day];
+  document.getElementById('tldh').innerHTML=`<b>${esc(DAYS[S.day].label)}</b>${L.length?` · ${esc(tShort(L[0].slot.t))} to ${esc(tShort(L[L.length-1].slot.t))}`:''}`;
+  if(!L.length){tldl.innerHTML='<li class="empty" style="padding:12px 16px">No stops for this day.</li>';return}
+  let h='',nowPut=!trip;const nowRow=`<li class="nowl" aria-label="Now, ${esc(tfmt(n.min))}"><span>Now ${esc(tShort(tfmt(n.min)))}</span></li>`;
+  L.forEach((x,i)=>{const p=place(sel(x)[0]);const s=tmin(x.slot.t);
+    if(!nowPut&&n.min<s){h+=nowRow;nowPut=true}
+    if(i>0){const g=goFor(S.day,L,i)[0];const gap=Math.max(0,s-tmin(L[i-1].slot.t));h+=`<li class="leg" style="min-height:${Math.round(Math.max(16,Math.min(72,gap*.32)))}px" aria-hidden="true"><span>${g?esc(g.m)+' · '+esc(g.t):''}</span></li>`}
+    const st=x.p.done?'done':i===ni?'now':(ni>=0&&i===ni+1)?'next':'';
+    const chip=st?`<span class="chip ${st}">${st==='done'?'DONE':st==='now'?'NOW':'NEXT'}</span>`:'';
+    const ref=S.day+':'+x.p.k,mc=MEMC[ref]||0,open=i===S.cur||st==='now';const bd=badgeOf(S.day,sel(x)[0]);
+    h+=`<li class="tr ${st}${i===S.cur?' cur':''}${x.slot.home?' home':''}" data-i="${i}" tabindex="0" aria-label="Stop ${i+1}, ${esc(p.name)}, ${esc(x.slot.t)}${st?', '+st:''}">
+      <time>${esc(tShort(x.slot.t))}</time><i class="dot">${x.p.done?'✓':i+1}</i>
+      <div class="tb"><div class="tn">${esc(p.name.split(',')[0])}</div><div class="tk">${chip}${esc(p.kind)}${mc?` · <span class="mc">📷 ${mc} in diary</span>`:''}</div>
+      ${open?`<div class="tx">${p.open&&p.open!=='—'?'Open '+esc(p.open):''}${bd?` · <b>${esc(bd)}</b>`:''}</div>
+      <div class="ta">${x.slot.home?'':`<button class="sm ${x.p.done?'':'pri'}" data-tdone>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-tmem>📷 Add memory</button>`}<button class="sm" data-topen>Details</button></div>`:''}</div></li>`});
+  if(!nowPut&&trip&&n.min>=tmin(L[L.length-1].slot.t))h+=nowRow;
+  tldl.innerHTML=h}
+tlob.onclick=()=>setTL(true,true);document.getElementById('tlclose').onclick=()=>setTL(false,true);
+tldl.addEventListener('click',e=>{const li=e.target.closest('.tr');if(!li)return;const i=+li.dataset.i;const L=stops(S.day),x=L[i];if(!x)return;
+  if(e.target.closest('[data-tmem]')){quickMem(S.day+':'+x.p.k);return}
+  if(e.target.closest('[data-topen]')){S.cur=i;save();render(false);openStop(i);return}
+  if(e.target.closest('[data-tdone]')){S.cur=i;x.p.done=!x.p.done;if(x.p.done)learn(place(sel(x)[0]).ic,.5,'done');save();render(false);if(x.p.done)askVisit(i);return}
+  S.cur=i;save();render(true);if(svg.clientWidth<640)setTL(false)});
+tldl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('tr'))e.target.click()});
+// swipe the drawer left to close it, or swipe in from the left edge to open it
+(()=>{let sx=null;tld.addEventListener('pointerdown',e=>{sx=e.clientX});tld.addEventListener('pointerup',e=>{if(sx!==null&&e.clientX-sx<-60)setTL(false,true);sx=null});
+  const ed=document.getElementById('tledge');let ex=null;ed.addEventListener('pointerdown',e=>{ex=e.clientX;try{ed.setPointerCapture(e.pointerId)}catch(_){}});
+  ed.addEventListener('pointerup',e=>{if(ex!==null&&(e.clientX-ex>30||Math.abs(e.clientX-ex)<6))setTL(true,true);ex=null})})();
+let lastNi=null;setInterval(()=>{if(document.hidden)return;renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni},60000);
+
+/* ---------- where am I: a live "You" dot ---------- */
+const locb=document.getElementById('locb');let youW=null;
+function youStart(quiet){if(!navigator.geolocation){if(!quiet)vtoast("This browser can't share your location with Mansooba.");return}
+  if(youW!==null){if(YOU){const L=stops(S.day);const x=L[S.cur];const ps=[YOU];if(x&&km(YOU,place(sel(x)[0]))<8)ps.push(place(sel(x)[0]));fit(ps,120)}return}
+  locb.classList.add('on');locb.setAttribute('aria-pressed','true');let first=true;
+  youW=navigator.geolocation.watchPosition(gp=>{const c=gp.coords;YOU={lat:c.latitude,lng:c.longitude,acc:c.accuracy,at:Date.now()};if(!S.youOn){S.youOn=1;save()}
+      if(first){first=false;drawMap();if(km(YOU,STAY)>40){if(!quiet)vtoast("You look far from Chennai, so the map stays on the plan.")}else focusCur()}else drawMap()},
+    err=>{youOff();if(err&&err.code===1){S.youOn=0;save()}if(!quiet)vtoast(err&&err.code===1?"Location is blocked for Mansooba. Allow it in the browser's site settings, then tap 📍 again.":"Couldn't find you just now. Try again in the open.")},
+    {enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
+function youOff(){if(youW!==null)try{navigator.geolocation.clearWatch(youW)}catch(e){}youW=null;YOU=null;locb.classList.remove('on');locb.setAttribute('aria-pressed','false');drawMap()}
+locb.onclick=()=>youStart(false);
+if(S.youOn&&navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')youStart(true)}).catch(()=>{})}
+
+/* ---------- quick memory: photos, videos, voice notes, tickets, links ---------- */
+const newId=()=>Date.now()+''+Math.random().toString(36).slice(2,6);
+const BURL=new Map();const burl=(id,b)=>{if(!(b instanceof Blob))return '';let u=BURL.get(id);if(!u){try{u=URL.createObjectURL(b)}catch(e){u=''}BURL.set(id,u)}return u};
+const safeHref=u=>/^https?:\/\/[^\s"'<>\\]+$/i.test(u||'')?u:'';
+function mediaHTML(e){let h='';
+  if(e.video)h+=`<video controls playsinline preload="metadata" src="${burl(e.id+':v',e.video)}"></video>`;
+  if(e.audio)h+=`<audio controls preload="metadata" src="${burl(e.id+':a',e.audio)}"></audio>`;
+  if(e.file)h+=`<a class="fileln" href="${burl(e.id+':f',e.file)}" download="${esc(e.fname||'file')}" target="_blank">📎 ${esc(e.fname||'File')}</a>`;
+  if(e.link&&safeHref(e.link))h+=`<a class="fileln" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(e.link.replace(/^https?:\/\/(www\.)?/,'').slice(0,48))}</a>`;
+  return h}
+let persistAsked=false;
+async function saveFiles(ref,files){const n={photo:0,video:0,audio:0,file:0},ids=[],imgs=[],big=[];
+  if(!persistAsked){persistAsked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+  for(const f of files){const t=f.type||'';if(t.startsWith('image/')&&!/svg/.test(t)){imgs.push(f);continue}
+    if(f.size>200e6){big.push(f.name||'a file');continue}
+    const kind=t.startsWith('video/')?'video':t.startsWith('audio/')?'audio':'file';const id=newId();ids.push(id);
+    await putEntry({id,at:Date.now(),type:kind,stop:ref,text:'',[kind]:f,fname:f.name||'',mime:t});n[kind]++}
+  if(imgs.length){const photos=(await Promise.all(imgs.slice(0,30).map(shrink))).filter(Boolean);if(photos.length){const id=newId();ids.push(id);await putEntry({id,at:Date.now(),type:'photo',stop:ref,text:'',photos});n.photo=photos.length}}
+  return {n,ids,big}}
+const countTxt=n=>[[n.photo,'photo'],[n.video,'video'],[n.audio,'voice note'],[n.file,'file']].filter(a=>a[0]).map(([c,w])=>`${c} ${w}${c>1?'s':''}`).join(' and ');
+function stopOptions(v){return '<option value="">Anywhere on the trip</option>'+DAYS.map((d,di)=>stops(di).filter(x=>!x.slot.home).map(x=>{const r=di+':'+x.p.k;return `<option value="${r}"${r===v?' selected':''}>${d.label.split(' ')[0]} · ${esc(place(sel(x)[0]).name.split(',')[0])}</option>`}).join('')).join('')}
+function placeOfRef(ref){if(!ref)return null;const [d,k]=ref.split(':');const pp=S.plan[+d]?.find(p=>String(p.k)===k);if(!pp)return null;const sl=slotOf(+d,pp);return sl?place((sl.opts[pp.sel]||sl.opts[0])[0]):null}
+function refNow(){const L=stops(S.day);let i=nowIdx(L);if(i<0)i=S.cur;const x=L[i];return x&&!x.slot.home?S.day+':'+x.p.k:''}
+let recState=null;
+function quickMem(ref,opt={}){if(ref==null)ref=refNow();const p0=stopLabel(ref);const saved=[];let rating=0,done=false;
+  const body=openDlg(`<h2 style="padding-right:44px">${opt.visit?`How was ${esc(p0.split(',')[0])}?`:'Add a memory'}</h2>
+  <p class="note">One tap saves it to your diary${ref?'':' for the whole trip'}. It stays on this phone.</p>
+  <label>For<select id="qms">${stopOptions(ref)}</select></label>
+  <div class="qgrid">
+   <label class="qt"><input type="file" accept="image/*" capture="environment" id="qcam" hidden><span>📷</span>Take a photo</label>
+   <label class="qt"><input type="file" accept="video/*" capture="environment" id="qvid" hidden><span>🎥</span>Record a video</label>
+   <label class="qt"><input type="file" accept="image/*,video/*" multiple id="qgal" hidden><span>🖼️</span>Photos & videos</label>
+   <button type="button" class="qt" id="qrec"><span>🎙️</span><b id="qrecl" style="font-weight:600">Voice note</b></button>
+   <label class="qt"><input type="file" accept="application/pdf,.pdf,image/*,audio/*" multiple id="qfile" hidden><span>🎟️</span>Ticket or file</label>
+   <button type="button" class="qt" id="qlinkb"><span>🔗</span>A link</button>
+  </div>
+  <div class="qadded" id="qadded" aria-live="polite"></div>
+  <label id="qlw" hidden>Link (a website, a song, a video)<input id="ql" type="url" inputmode="url" placeholder="https://"></label>
+  <div><div class="kind">Your rating</div><div class="stars" id="qst">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} stars">★</button>`).join('')}</div></div>
+  <label>A note, or a line of shayari<textarea id="qn" placeholder="What stayed with you?"></textarea></label>
+  <label>Someone you met<input id="qp" placeholder="The flower seller, a fellow rasika…"></label>
+  <div class="acts"><button class="pri" id="qsave">Save to my diary</button><button id="qclose">${opt.visit?'Skip':'Close'}</button></div>`);
+  const $=s=>body.querySelector(s),sel_=$('#qms'),added=$('#qadded');
+  const addChip=(txt,ids)=>{const d=document.createElement('div');d.className='qa';d.innerHTML=`<span>✓ ${esc(txt)}</span><button type="button" class="sm">Undo</button>`;added.appendChild(d);
+    d.querySelector('button').onclick=async()=>{for(const id of ids)await delEntry(id);ids.forEach(id=>{const k=saved.indexOf(id);if(k>=0)saved.splice(k,1)});d.remove();countMem().then(renderTLD)}};
+  const take=async(files)=>{files=[...files||[]];if(!files.length)return;const tmp=document.createElement('div');tmp.className='qa';tmp.textContent='Saving…';added.appendChild(tmp);
+    const r=await saveFiles(sel_.value,files);tmp.remove();saved.push(...r.ids);if(r.ids.length)addChip(`${countTxt(r.n)} saved`,r.ids);
+    if(r.big.length)addChip(`${r.big.join(', ')} is too big to keep (over 200 MB)`,[]);countMem().then(renderTLD)};
+  ['#qcam','#qvid','#qgal','#qfile'].forEach(s=>{const inp=$(s);inp.onchange=()=>{take(inp.files);inp.value=''}});
+  sel_.onchange=async()=>{for(const id of saved){const all=await allEntries();const e=all.find(z=>z.id===id);if(e){e.stop=sel_.value;await putEntry(e)}}countMem().then(renderTLD)};
+  $('#qlinkb').onclick=()=>{$('#qlw').hidden=false;$('#ql').focus()};
+  const st=$('#qst');st.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;rating=+b.dataset.n;[...st.children].forEach((c,j)=>c.classList.toggle('lit',j<rating))};
+  // voice note
+  const rb=$('#qrec'),rl=$('#qrecl');
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder))rb.hidden=true;
+  rb.onclick=async()=>{if(recState){recState.mr.stop();return}
+    try{const ms=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(ms);const ch=[];const t0=Date.now();
+      recState={mr,ms,tick:setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);rl.textContent=`Recording ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · tap to stop`;if(s>=300)mr.stop()},500)};
+      rb.classList.add('rec');rl.textContent='Recording · tap to stop';
+      mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+      mr.onstop=async()=>{clearInterval(recState.tick);ms.getTracks().forEach(t=>t.stop());recState=null;rb.classList.remove('rec');rl.textContent='Voice note';
+        if(ch.length){const type=ch[0].type||mr.mimeType||'audio/webm';const f=new File(ch,`voice-${new Date().toISOString().slice(11,16).replace(':','')}.${/mp4/.test(type)?'m4a':'webm'}`,{type});await take([f])}};
+      mr.start()}catch(e){rl.textContent='Mic is blocked';setTimeout(()=>rl.textContent='Voice note',2500)}};
+  const saveText=async()=>{const text=$('#qn').value.trim(),people=$('#qp').value.trim(),link=safeHref($('#ql').value.trim());
+    if($('#ql').value.trim()&&!link){$('#ql').setCustomValidity('Start the link with https://');$('#ql').reportValidity();return false}
+    if(rating){const pr=placeOfRef(sel_.value);if(pr)learn(pr.ic,rating-3,'rate')}
+    if(rating||text||people||link){await putEntry({id:newId()+'v',at:Date.now(),type:opt.visit||rating?'visit':link&&!text?'link':'note',stop:sel_.value,rating,text,people,link});return true}return null};
+  const finish=async(how)=>{if(done)return;done=true;if(recState)try{recState.mr.stop()}catch(e){}
+    const r=how==='skip'?null:await saveText();if(r===false){done=false;return}
+    closeDlg();const nm=stopLabel(sel_.value);const any=r||saved.length;
+    if(any&&how!=='skip')vtoast(`Saved to your diary${nm!=='Anywhere'?' for '+nm.split(',')[0]:''}.`);countMem().then(renderTLD)};
+  $('#qsave').onclick=()=>finish('save');$('#qclose').onclick=()=>finish(opt.visit&&!saved.length?'skip':'close');
+  body.querySelector('[data-x]').onclick=()=>finish('close');
+  dlg.addEventListener('close',()=>{if(!done)finish('close')},{once:true});
+  if(opt.files&&opt.files.length)take(opt.files);
+  if(opt.link){$('#qlw').hidden=false;$('#ql').value=opt.link}
+  return body}
+function askVisit(i){const x=stops(S.day)[i];if(!x||x.slot.home)return;quickMem(S.day+':'+x.p.k,{visit:true})}
+document.getElementById('memb').onclick=()=>quickMem();
+document.getElementById('dmem').onclick=()=>{quickMem();dlg.addEventListener('close',()=>{if(!document.getElementById('v-diary').hidden)setTimeout(buildBook,50)},{once:true})};
+
+/* ---------- photos shared from the gallery into Mansooba ---------- */
+async function takeShared(){if(!/[?&]shared=1/.test(location.search)||!('caches' in window))return;
+  try{history.replaceState(null,'',location.pathname+'#plan')}catch(e){}
+  try{const c=await caches.open('mansooba-share');const ks=await c.keys();const files=[];
+    let link='';for(const k of ks){const r=await c.match(k);if(/shared-link$/.test(k.url)){link=safeHref((await r.text()).trim());await c.delete(k);continue}
+      const b=await r.blob();files.push(new File([b],decodeURIComponent(r.headers.get('x-name')||'shared'),{type:b.type||r.headers.get('content-type')||''}));await c.delete(k)}
+    if(files.length||link)quickMem(null,{files,link});}catch(e){}}
+
 /* ---------- voice: say a change ---------- */
 let micFor='tr';
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-document.getElementById('vmic').onclick=()=>{micFor='plan';let on=false;if(DICT){try{DICT.start().catch(()=>{});on=true}catch(e){}}
-  const body=openDlg(`<h2 style="padding-right:44px">Say a change</h2><p class="note">Like “skip the fort”, “add a concert after stop 4”, “move 3 after 5”, “swap the beach for the museum” or “show Friday”.</p>
-  <label>What I heard<textarea id="vtx" rows="2" placeholder="${on?'Listening…':'Type it here'}"></textarea></label>
-  <div class="acts"><button class="pri" id="vgo">Do it</button>${on?'<button id="vst">■ Stop listening</button>':''}<button data-x>Close</button></div><p id="vout" class="note">${on?'Listening… speak now.':'Voice input isn\'t available in this view, so type it instead.'}</p>`);
+const NUMW={one:1,won:1,two:2,to:2,too:2,three:3,tree:3,free:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10};
+function norm(t){t=' '+String(t||'').toLowerCase().replace(/[“”"’]/g,"'").replace(/[.!?]+\s*$/,'')+' ';
+  t=t.replace(/\b(please|kindly|can you|could you|would you|will you|i want to|i wanna|i'd like to|i would like to|let's|lets|let us|mansooba|hey|okay|ok|just)\b/g,' ');
+  t=t.replace(/\b(stop|number|no)\s+(one|won|two|to|too|three|tree|free|four|for|fore|five|six|seven|eight|ate|nine|ten|eleven|twelve)\b/g,(m,a,b)=>'stop '+NUMW[b]);
+  t=t.replace(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+(stop|place|one)\b/g,(m,a)=>'stop '+NUMW[a]);
+  t=t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,m=>NUMW[m]);
+  return t.replace(/\s+/g,' ').trim()}
+const STOPW=new Set(['the','and','after','before','stop','add','skip','swap','for','with','move','tonight','today','please','then','also','put','into','from','this','that','want','visit','some','there','want','place','more','one','instead','remove','drop','delete','replace','change','switch','show','open','route','plan','trip','have','let','our','your','its','near','time','day','me','my','go','to','a','an','of','in','at','on']);
+const words=s=>String(s).toLowerCase().split(/[^a-z0-9']+/).filter(x=>x.length>2&&!STOPW.has(x));
+const SYNW={sunrise:'beach sunrise sea marina morning run',sunset:'beach sunset sea evening',food:'food eat lunch dinner breakfast meal meals cafe coffee tea tiffin idli dosa snack restaurant',temple:'temple kovil',music:'concert music kutcheri flute show',museum:'museum art gallery',fort:'fort history heritage',church:'church basilica',light:'lighthouse view',park:'park garden walk',home:'home stay hotel room rest',shop:'mall shop shopping',mine:'my spot friends meet'};
+function scoreP(w,p){const own=words(p.name+' '+(p.kind||'')),syn=words(SYNW[p.ic]||'');let s=0;for(const a of w){if(own.includes(a))s+=3;else if(a.length>3&&own.some(h=>h.length>3&&(h.startsWith(a)||a.startsWith(h))))s+=2;else if(syn.includes(a))s+=1}return s}
+function findKey(q){const w=words(q);if(!w.length)return null;let best=null,bs=0.9;const used=new Set(stops(S.day).map(x=>sel(x)[0]));
+  for(const k of Object.keys(PLACES)){if(closedOn(S.day,k))continue;const s=scoreP(w,PLACES[k])-(used.has(k)?0.5:0)+tasteOf(PLACES[k].ic)*0.05;if(s>bs){bs=s;best=k}}
+  return best}
+function stopRef(L,q){q=String(q||'').trim();if(!q)return null;
+  if(/\b(last|final)\b/.test(q)&&!/\d/.test(q))return L[L.length-1]||null;
+  const m=q.match(/\d+/);if(m)return L[+m[0]-1]||null;
+  if(/^(this|it|this one|this stop|current|selected)$/.test(q))return L[S.cur]||null;
+  const w=words(q);if(!w.length)return null;let best=null,bs=0;
+  L.forEach(x=>{const s=scoreP(w,place(sel(x)[0]));if(s>bs){bs=s;best=x}});return best}
+const HERE=/\b(my (?:current |present )?(?:location|position|place|spot)|(?:current|present) (?:location|position|place|spot)|where i am|where i'm|here)\b/;
+const VERB=/\b(add|include|insert|visit|go to|skip|remove|drop|delete|cancel|cut|swap|replace|change|switch|move|put|shift|push|bring|open|show|route|directions|mark|save|pin)\b/;
+function hereName(c){let n=c;const m=c.match(/\b(?:as|called|named|name it|for)\s+(.+)$/);if(m)n=m[1];else n=c.replace(HERE,' ').replace(VERB,' ').replace(/\b(a|an|the|stop|new|as|my|current|location)\b/g,' ');
+  n=n.replace(/\b(stop|please|a|an|new|1|place|spot)\b/g,' ').replace(/\s+/g,' ').trim();return n?n[0].toUpperCase()+n.slice(1):'My spot'}
+function parseClause(c,L){let m;const no=x=>x?L.indexOf(x)+1:0;
+  let tail=null;const tm=c.match(/^(.*?)\s+(after|before)\s+(.+)$/);
+  if(HERE.test(c)&&!/\b(skip|remove|drop|delete|route|directions)\b/.test(c)){let body=c,after=null;if(tm){body=tm[1];const r=stopRef(L,tm[3]);if(r)after=tm[2]==='after'?no(r):no(r)-1}
+    return {op:'here',name:hereName(body),after}}
+  if(m=c.match(/\b(?:route|directions|way|get)\s+(?:to|for)\s+(.+)$/)){const x=stopRef(L,m[1]);return x?{op:'route',stop:no(x)}:{op:'none',why:`I couldn't find “${m[1]}” in today's stops`}}
+  if(m=c.match(/\b(?:move|put|shift|push|bring|take)\s+(.+?)\s+(?:to\s+)?(?:the\s+)?(start|beginning|top|first|end|last|bottom)\b/)){const x=stopRef(L,m[1]);if(!x)return {op:'none',why:`I couldn't find “${m[1]}” in today's stops`};return {op:'move',stop:no(x),after:/start|beginning|top|first/.test(m[2])?0:L.length}}
+  if(m=c.match(/\b(?:move|put|shift|push|bring|take)\s+(.+?)\s+(after|before)\s+(.+)$/)){const x=stopRef(L,m[1]),y=stopRef(L,m[3]);if(!x||!y)return {op:'none',why:`I couldn't find “${!x?m[1]:m[3]}” in today's stops`};return {op:'move',stop:no(x),after:m[2]==='after'?no(y):no(y)-1}}
+  if(m=c.match(/^(?:go to |visit |do )?(.+?)\s+instead of\s+(.+)$/)){const x=stopRef(L,m[2]),k=findKey(m[1]);if(x&&k)return {op:'swap',stop:no(x),place:k}}
+  if(m=c.match(/\b(?:swap|replace|change|switch)\s+(.+?)\s+(?:for|with|to|into|by)\s+(.+)$/)){const x=stopRef(L,m[1]),k=findKey(m[2]);if(!x)return {op:'none',why:`I couldn't find “${m[1]}” in today's stops`};if(!k)return {op:'none',why:`I don't have “${m[2]}” in Mansooba's Chennai places yet`};return {op:'swap',stop:no(x),place:k}}
+  if(m=c.match(/\b(?:skip|remove|drop|delete|cancel|cut)\s+(.+)$/)||c.match(/\b(?:don't|dont|do not)\s+(?:want to\s+)?(?:go to|visit|do)\s+(.+)$/)){const x=stopRef(L,m[1]);return x?{op:'skip',stop:no(x)}:{op:'none',why:`I couldn't find “${m[1]}” in today's stops`}}
+  if(m=c.match(/\b(?:add|include|insert|visit|go to|squeeze in|fit in)\s+(.+)$/)){let what=m[1],after=null;const t2=what.match(/^(.*?)\s+(after|before)\s+(.+)$/);if(t2){what=t2[1];const r=stopRef(L,t2[3]);if(r)after=t2[2]==='after'?no(r):no(r)-1}
+    const k=findKey(what);return k?{op:'add',place:k,after}:{op:'none',why:`I don't have “${what}” in Mansooba's Chennai places yet. To add a spot you're at, say “add my location as ${what}”`}}
+  if(/\b(friday|tomorrow|day 2|second day)\b/.test(c))return {op:'day',day:1};
+  if(/\b(thursday|today|day 1|first day)\b/.test(c))return {op:'day',day:0};
+  if(m=c.match(/\b(?:open|show|details|tell me about)\s+(?:of\s+|for\s+)?(.+)$/)){const x=stopRef(L,m[1]);if(x)return {op:'open',stop:no(x)}}
+  return null}
+function ruleParse(raw){const L=stops(S.day);const t=norm(raw);const parts=t.split(/\s*(?:,|;|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b)\s*/).filter(Boolean);
+  const A=[],why=[];let lastVerb='';
+  for(let c of parts){const vm=c.match(VERB);if(vm)lastVerb=vm[0];else if(lastVerb&&!HERE.test(c)&&(/\d/.test(c)||findKey(c)))c=lastVerb+' '+c;
+    const a=parseClause(c,L);if(!a){const h=A[A.length-1];if(h&&h.op==='here'&&h.name==='My spot'&&!VERB.test(c)){const n=c.replace(/\b(stop|please)\b/g,' ').trim();if(n)h.name=n[0].toUpperCase()+n.slice(1)}continue}if(a.op==='none')why.push(a.why);else A.push(a)}
+  return {actions:A,why,complete:A.length>0&&!why.length}}
+function istHM(){const n=istNow();return n}
+function addHere(name,afterNo){return new Promise(res=>{
+  if(!navigator.geolocation)return res({ok:0,msg:"This phone or view can't share its location. Open Mansooba from the installed app or in Chrome and allow location."});
+  navigator.geolocation.getCurrentPosition(gp=>{const {latitude:lat,longitude:lng,accuracy}=gp.coords;const k='m'+Date.now().toString(36);const nw=istNow();
+    const pl={name:name||'My spot',lat,lng,kind:'Your stop',ic:'mine',mine:1,what:`Added from where you were at ${tfmt(nw.min)}${accuracy?`, accurate to about ${Math.round(accuracy)} m`:''}.`,open:'—',entry:0,food:0};
+    S.mine[k]=pl;PLACES[k]=pl;const arr=S.plan[S.day];const L=stops(S.day);let pos,t=null;
+    if(afterNo!=null){const ref=L[afterNo-1];pos=ref?arr.indexOf(ref.p)+1:0}
+    else if(nw.date===TRIPDATE[S.day]){const i=L.reduce((acc,x,j)=>tmin(x.slot.t)<=nw.min?j:acc,-1);pos=i>=0?arr.indexOf(L[i].p)+1:0;t=tfmt(Math.ceil(nw.min/5)*5)}
+    else{const ref=L[S.cur];pos=ref?arr.indexOf(ref.p)+1:arr.length}
+    const p={k:'c'+Date.now()+Math.random().toString(36).slice(2,5),custom:1,place:k,sel:0,done:false};if(t)p.t=t;arr.splice(pos,0,p);save();
+    const far=km(pl,STAY);res({ok:1,p,msg:`Added ${pl.name} where you are`+(far>30?`. It's about ${Math.round(far)} km from your stay, so the map zooms out`:'')})},
+   err=>res({ok:0,msg:err&&err.code===1?'Location is turned off for Mansooba. Allow location for this site in Chrome settings, then try again.':'I couldn\'t get your location just now. Step outside or turn on GPS, then try again.'}),
+   {enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
+function flashStop(p){const L=stops(S.day);const i=L.findIndex(x=>x.p===p);if(i<0)return;S.cur=i;render(true);setTimeout(()=>{const g=document.querySelector(`#map .pin[data-i="${i}"]`);if(g){g.classList.add('flash');setTimeout(()=>g.classList.remove('flash'),2600)}},60)}
+function vtoast(msg,undo){let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.getElementById('mapwrap').appendChild(el)}
+  el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">Undo</button>':''}`;el.className='show';clearTimeout(el._t);
+  if(undo)el.querySelector('button').onclick=()=>{undo();el.className=''};el._t=setTimeout(()=>{el.className=''},7000)}
+const VEX=['skip the fort','add my location as Friends meet','move lunch after the temple','swap the beach for the lighthouse','show Friday'];
+function vhelp(out,lead){out.innerHTML=`${esc(lead)}<div class="chips" style="margin-top:8px">${VEX.map(x=>`<button type="button" class="sm" data-vex="${esc(x)}">${esc(x)}</button>`).join(' ')}</div>`;
+  out.querySelectorAll('[data-vex]').forEach(b=>b.onclick=()=>{const v=document.getElementById('vtx');if(v)v.value=b.dataset.vex;doVoice(b.dataset.vex)})}
+document.getElementById('vmic').onclick=()=>{micFor='plan';const can=!!DICT&&navigator.onLine!==false;let on=false;if(can){try{DICT.start().catch(()=>{});on=true}catch(e){}}
+  const body=openDlg(`<h2 style="padding-right:44px">Say a change</h2>
+  <label>What I heard<textarea id="vtx" rows="2" placeholder="${on?'Listening… speak now':'Type it here'}"></textarea></label>
+  <div class="acts"><button class="pri" id="vgo">Do it</button>${DICT?`<button id="vst">${on?'■ Stop listening':'🎤 Listen'}</button>`:''}<button data-x>Close</button></div><div id="vout" class="note"></div>`);
+  vhelp(body.querySelector('#vout'),on?'Listening… say a change, like:':(DICT?'Voice needs signal. Type a change, like:':'Type a change, like:'));
   body.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{try{DICT&&DICT.stop()}catch(e){}micFor='tr';closeDlg()});
-  const vs=body.querySelector('#vst');if(vs)vs.onclick=()=>{try{DICT.stop()}catch(e){}};
+  const vs=body.querySelector('#vst');if(vs)vs.onclick=()=>{if(vs.textContent.includes('Stop')){try{DICT.stop()}catch(e){}return}if(navigator.onLine===false){vhelp(document.getElementById('vout'),'Voice needs signal. Type a change, like:');return}micFor='plan';document.getElementById('vtx').value='';try{DICT.start().catch(()=>{})}catch(e){}};
   body.querySelector('#vgo').onclick=()=>doVoice(body.querySelector('#vtx').value)};
 dlg.addEventListener('close',()=>{if(micFor==='plan'||micFor==='help'){try{DICT&&DICT.stop()}catch(e){}micFor='tr'}});
-function findKey(q){q=q.toLowerCase();const syn={concert:'music',music:'music',kutcheri:'music',beach:'sunrise',sunrise:'sunrise',sunset:'sunset',museum:'museum',art:'museum',temple:'temple',church:'church',mall:'shop',park:'park',food:'food',lunch:'food',dinner:'food',breakfast:'food',lighthouse:'light'};
-  const keys=Object.keys(PLACES);const w=q.split(/[^a-z']+/).filter(x=>x.length>2&&!['the','and','after','stop','add','skip','swap','for','with','move','tonight','today','please'].includes(x));
-  for(const word of w){const k=keys.find(k=>PLACES[k].name.toLowerCase().split(/[^a-z']+/).includes(word));if(k)return k}
-  for(const word of w){if(syn[word]){const c=keys.filter(k=>PLACES[k].ic===syn[word]&&!closedOn(S.day,k));if(c.length)return c.sort((a,b)=>tasteOf(PLACES[b].ic)-tasteOf(PLACES[a].ic))[0]}}
-  return null}
-function stopRef(L,q){const m=String(q).match(/\d+/);if(m)return L[+m[0]-1];const k=findKey(String(q));if(!k)return null;return L.find(x=>sel(x)[0]===k)||L.find(x=>PLACES[sel(x)[0]]&&PLACES[sel(x)[0]].ic===PLACES[k].ic)}
-function ruleParse(t){const L=stops(S.day);t=t.toLowerCase();const A=[];let m;
-  if(/friday/.test(t))A.push({op:'day',day:1});else if(/thursday/.test(t))A.push({op:'day',day:0});
-  if(m=t.match(/move (?:stop )?(\d+) (?:to )?after (?:stop )?(\d+)/))A.push({op:'move',stop:+m[1],after:+m[2]});
-  else if(m=t.match(/(?:skip|remove|drop) (.+)/)){const x=stopRef(L,m[1]);if(x)A.push({op:'skip',stop:L.indexOf(x)+1})}
-  else if(m=t.match(/swap (.+?) (?:for|with) (.+)/)){const x=stopRef(L,m[1]),k=findKey(m[2]);if(x&&k)A.push({op:'swap',stop:L.indexOf(x)+1,place:k})}
-  else if(m=t.match(/add (.+?)(?: after (?:stop )?(\d+))?$/)){const k=findKey(m[1]);if(k)A.push({op:'add',place:k,after:m[2]?+m[2]:S.cur+1})}
-  else if(m=t.match(/(?:open|show) (?:stop )?(\d+)/))A.push({op:'open',stop:+m[1]});
-  return {actions:A,say:A.length?'Done.':'Sorry, I didn\'t catch a change I can make. Try “skip stop 3” or “add a temple after stop 2”.'}}
-async function doVoice(text){const out=document.getElementById('vout');text=(text||'').trim();if(!text)return;let r=null;
-  if(isQuestion(text)||(navigator.onLine===false&&!ruleParse(text).actions.length)){const a=faqAnswer(text);out.innerHTML=a.html;speak(a.say);return}
-  if(SAMPLE&&navigator.onLine!==false){out.textContent='Working on it…';const L=stops(S.day);
-    const prompt=`You edit a one-and-a-half day Chennai trip plan. Today shown: ${DAYS[S.day].label}. Current stops:\n${L.map((x,i)=>`${i+1}. ${place(sel(x)[0]).name} (${x.slot.t})`).join('\n')}\nPlaces you may use (key: name, kind):\n${Object.keys(PLACES).filter(k=>!closedOn(S.day,k)).map(k=>`${k}: ${PLACES[k].name}, ${PLACES[k].kind}`).join('\n')}\nThe traveller likes: ${Object.entries(S.taste).filter(([k,t])=>t.s>=1.5).map(([k])=>TL[k]).join(', ')||'unknown'}.\nThe traveller said: "${text.replace(/"/g,"'")}"\nReply with JSON only: {"say":"one short spoken sentence saying what you changed","actions":[...]}. Actions: {"op":"skip","stop":N} | {"op":"add","place":"key","after":N} (after 0 = first) | {"op":"move","stop":N,"after":M} | {"op":"swap","stop":N,"place":"key"} | {"op":"day","day":0 or 1} | {"op":"open","stop":N} | {"op":"route","to":N}. Stop numbers are the current ones. Use only keys listed. If they ask for something not listed, pick the closest listed place and say so in "say". If they ask to plan another city or other dates, return no actions and say that a new city needs fresh research, which they can ask Claude for in the chat.`;
-    try{const res=await SAMPLE(prompt,{modelTier:'quick'});const j=res.text.slice(res.text.indexOf('{'),res.text.lastIndexOf('}')+1);r=JSON.parse(j)}catch(e){r=null}}
-  if(!r||!Array.isArray(r.actions))r=ruleParse(text);
-  const L=stops(S.day);const ref=n=>L[(+n||0)-1];const arr=()=>S.plan[S.day];let openAfter=null;
+let vBusy=false;
+async function doVoice(text){const out=document.getElementById('vout');text=(text||'').trim();if(!text||vBusy)return;vBusy=true;try{
+  if(/\b(add|take|save|record|capture|click|keep|put)\b.*\b(memory|memories|diary|photo|photos|picture|pictures|pic|selfie|video|voice note)\b/i.test(text)){vBusy=false;quickMem();return}
+  const rp=ruleParse(text);
+  if(!rp.actions.length&&isQuestion(text)){const a=faqAnswer(text);out.innerHTML=a.html;speak(a.say);return}
+  let r=null;
+  if(!rp.complete&&SAMPLE&&navigator.onLine!==false){out.textContent='Working on it…';const L=stops(S.day);
+    const prompt=`You edit a one-and-a-half day Chennai trip plan. Today shown: ${DAYS[S.day].label}. Current stops:\n${L.map((x,i)=>`${i+1}. ${place(sel(x)[0]).name} (${x.slot.t})`).join('\n')}\nPlaces you may use (key: name, kind):\n${Object.keys(PLACES).filter(k=>!closedOn(S.day,k)).map(k=>`${k}: ${PLACES[k].name}, ${PLACES[k].kind}`).join('\n')}\nThe traveller likes: ${Object.entries(S.taste).filter(([k,t])=>t.s>=1.5).map(([k])=>TL[k]).join(', ')||'unknown'}.\nThe traveller said: "${text.replace(/"/g,"'")}"\nReply with JSON only: {"say":"one short spoken sentence saying what you changed","actions":[...]}. Actions: {"op":"skip","stop":N} | {"op":"add","place":"key","after":N} (after 0 = first) | {"op":"move","stop":N,"after":M} | {"op":"swap","stop":N,"place":"key"} | {"op":"here","name":"short name","after":N or null} (adds the traveller's current GPS location as a stop; use when they say here, my location, where I am) | {"op":"day","day":0 or 1} | {"op":"open","stop":N} | {"op":"route","stop":N}. Stop numbers are the current ones. Use only keys listed. If they ask for something not listed, pick the closest listed place and say so in "say". If they ask to plan another city or other dates, return no actions and say that a new city needs fresh research, which they can ask Claude for in the chat.`;
+    try{const res=await SAMPLE(prompt,{modelTier:'quick'});const j=res.text.slice(res.text.indexOf('{'),res.text.lastIndexOf('}')+1);r=JSON.parse(j);if(r&&Array.isArray(r.actions))r.actions=r.actions.map(a=>a.op==='route'&&a.to&&!a.stop?{...a,stop:a.to}:a)}catch(e){r=null}}
+  if(!r||!Array.isArray(r.actions)||!r.actions.length)r=rp;
+  if(!r.actions.length){const lead=(rp.why[0]?rp.why[0]+'. ':`I heard “${text}”, but couldn't match it to a change. `)+'Try one of these:';vhelp(out,lead);speak(rp.why[0]||'Sorry, I could not match that to a change.');return}
+  const snap={plan:JSON.stringify(S.plan),day:S.day,cur:S.cur};const L=stops(S.day);const ref=n=>L[(+n||0)-1];const arr=()=>S.plan[S.day];
+  const nm=x=>place(sel(x)[0]).name.split(',')[0];const msgs=[];let openAfter=null,flash=null,changed=false;
   const acts=r.actions.map(a=>({...a,x:ref(a.stop),af:ref(a.after)}));
   for(const a of acts){try{
-    if(a.op==='day'){S.day=a.day?1:0;S.cur=0;save();render(false);fitDay()}
-    else if(a.op==='skip'&&a.x)skipStop(a.x);
-    else if(a.op==='swap'&&a.x&&PLACES[a.place])replaceWith(a.x,a.place);
-    else if(a.op==='add'&&PLACES[a.place]){const pos=a.af?arr().indexOf(a.af.p)+1:a.after===0?0:arr().length;learn(PLACES[a.place].ic,1,'add');arr().splice(pos,0,{k:'c'+Date.now()+Math.random().toString(36).slice(2,5),custom:1,place:a.place,sel:0,done:false});save();render(false)}
-    else if(a.op==='move'&&a.x&&a.af&&a.x!==a.af){arr().splice(arr().indexOf(a.x.p),1);arr().splice(arr().indexOf(a.af.p)+1,0,a.x.p);save();render(false)}
-    else if(a.op==='open'&&a.x)openAfter=()=>openStop(stops(S.day).indexOf(a.x));
-    else if(a.op==='route'&&a.x)openAfter=()=>openRoute(stops(S.day).indexOf(a.x));
+    if(a.op==='day'){S.day=a.day?1:0;S.cur=0;save();render(false);fitDay();msgs.push('Showing '+DAYS[S.day].label);changed=true}
+    else if(a.op==='skip'&&a.x){msgs.push((a.x.slot.custom?'Removed ':'Skipped ')+nm(a.x));skipStop(a.x);changed=true}
+    else if(a.op==='swap'&&a.x&&PLACES[a.place]){msgs.push(`Swapped ${nm(a.x)} for ${PLACES[a.place].name.split(',')[0]}`);replaceWith(a.x,a.place);changed=true}
+    else if(a.op==='add'&&PLACES[a.place]){const pos=a.af?arr().indexOf(a.af.p)+1:+a.after===0&&a.after!=null?0:(L[S.cur]?arr().indexOf(L[S.cur].p)+1:arr().length);learn(PLACES[a.place].ic,1,'add');const p={k:'c'+Date.now()+Math.random().toString(36).slice(2,5),custom:1,place:a.place,sel:0,done:false};arr().splice(pos,0,p);save();render(false);flash=p;changed=true;msgs.push(`Added ${PLACES[a.place].name.split(',')[0]}`+(a.af?` after ${nm(a.af)}`:''))}
+    else if(a.op==='here'){out.textContent='Finding where you are…';const h=await addHere(String(a.name||'My spot').slice(0,40),a.after!=null&&a.after!==''?+a.after:null);if(h.ok){render(false);flash=h.p;changed=true}msgs.push(h.msg)}
+    else if(a.op==='move'&&a.x&&a.x!==a.af){const p=a.x.p;arr().splice(arr().indexOf(p),1);if(a.af)arr().splice(arr().indexOf(a.af.p)+1,0,p);else if(+a.after>=L.length)arr().push(p);else arr().unshift(p);save();render(false);flash=p;changed=true;msgs.push(`Moved ${nm(a.x)} `+(a.af?`after ${nm(a.af)}`:+a.after>=L.length?'to the end':'to the start'))}
+    else if(a.op==='open'&&a.x){openAfter=()=>openStop(stops(S.day).indexOf(a.x));msgs.push('Opening '+nm(a.x))}
+    else if(a.op==='route'&&a.x){openAfter=()=>openRoute(stops(S.day).indexOf(a.x));msgs.push('Ways to get to '+nm(a.x))}
   }catch(e){}}
-  const say=r.say||'Done.';out.textContent=say;speak(say);
-  if(openAfter){micFor='tr';closeDlg();setTimeout(openAfter,400)}}
+  for(const w of rp.why)if(r===rp)msgs.push(w);
+  const say=(r!==rp&&r.say)||msgs.join('. ')||'Done.';
+  if(changed){micFor='tr';closeDlg();if(flash)setTimeout(()=>flashStop(flash),120);
+    vtoast(say,()=>{S.plan=JSON.parse(snap.plan);S.day=snap.day;S.cur=snap.cur;save();render(false);fitDay();speak('Undone.')})}
+  else out.textContent=say;
+  speak(say);
+  if(openAfter){micFor='tr';closeDlg();setTimeout(openAfter,400)}
+}finally{vBusy=false}}
 
 
 /* ---------- offline kit per stop ---------- */
@@ -1108,11 +1400,13 @@ function helpAsk(t){t=(t||'').trim();if(!t)return;const map={'emergency numbers'
 document.getElementById('helpb').onclick=openHelp;
 
 /* ---------- start ---------- */
-openDB().then(d=>{idb=d});
+openDB().then(d=>{idb=d;countMem().then(renderTLD);takeShared()});
+{const _n=istNow();const _d=TRIPDATE.indexOf(_n.date);if(_d>=0&&DAYS[_d]){S.day=_d;const _i=nowIdx(stops(_d));if(_i>=0)S.cur=_i;save()}}
 render(false);
 const start=(location.hash||'').slice(1);if(start==='stop'||start==='route'){try{history.replaceState(null,'','#plan')}catch(e){}}
 if(!S.offSeen){setTimeout(()=>{if(!dlg.open){offlineDlg('');S.offSeen=1;save()}},1500)}
-requestAnimationFrame(()=>{fitDay();if(['check','journal','diary','trip','budget','talk'].includes(start))gotoTab(start)});
+setTimeout(()=>{const m=document.getElementById('mlegend');if(m)m.classList.add('gone')},9000);
+requestAnimationFrame(()=>{setTL(S.tlOpen!=null?!!S.tlOpen:mapwrap.clientWidth>=900,false);(TRIPDATE.includes(istNow().date)?focusCur:fitDay)();if(['check','journal','diary','trip','budget','talk'].includes(start))gotoTab(start)});
 new ResizeObserver(()=>{if(!document.getElementById('v-plan').hidden)focusCur()}).observe(document.getElementById('mapwrap'));
 }
 </script>
