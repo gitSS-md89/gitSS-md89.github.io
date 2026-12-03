@@ -215,6 +215,41 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 .je audio,.page audio{width:100%;display:block}
 .fileln{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;word-break:break-all;margin:4px 4px 0 0}
 @media(max-width:420px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tlplay{width:auto!important;padding:0 12px!important;font-weight:700;color:var(--sea)}
+body.pbbody{overflow:hidden}
+#mapwrap.playing{position:fixed!important;inset:0;z-index:60;height:auto!important;max-height:none!important;border-radius:0!important;margin:0!important}
+#mapwrap.playing #map{width:100%;height:100%}
+#mapwrap.playing .mapbtns,#mapwrap.playing .maplegend,#mapwrap.playing #tlopen,#mapwrap.playing #tledge,#mapwrap.playing #ebar,#mapwrap.playing #tld,#mapwrap.playing #vtoast,#mapwrap.playing #emenu{display:none!important}
+#pb{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+#pb[hidden]{display:none}
+.pbtop{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.pbtop span{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pbtop button{width:44px;height:44px;padding:0;border-radius:50%;background:var(--card);font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pbcard{pointer-events:auto;background:var(--card);margin:0 auto 10px;width:min(560px,calc(100% - 20px));border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:10px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.pbm{border-radius:14px;overflow:hidden;background:#0b2a36;aspect-ratio:16/9;max-height:30vh;display:flex;align-items:center;justify-content:center;position:relative}
+.pbm img,.pbm video{width:100%;height:100%;object-fit:cover;animation:pbkb 3.2s ease-out both}
+.pbm video{animation:none;object-fit:contain;background:#000}
+@keyframes pbkb{from{transform:scale(1.08);opacity:.2}12%{opacity:1}to{transform:scale(1)}}
+.pbsc{width:100%;height:100%}.pbsc svg{width:100%;height:100%;display:block}
+.pbcap{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:14px}
+.pbfile,.pbau,.pbend{color:#fff;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px}
+.pbend b{font-size:22px}
+.pbtrv{color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px;background:radial-gradient(circle at 50% 120%,rgba(255,177,31,.35),transparent 60%);width:100%;height:100%;justify-content:center}.pbtrv b{font-size:21px}.pbtrv span{opacity:.85;font-size:15px}.pbar{font-size:30px;color:var(--mari);opacity:1!important;animation:pbmv 1.2s ease-in-out infinite}.pbdayc b{font-size:28px}
+@keyframes pbmv{0%{transform:translateX(-14px)}50%{transform:translateX(14px)}100%{transform:translateX(-14px)}}.pbend span{opacity:.8;font-size:15px}
+.pbwave{display:flex;gap:5px;align-items:center;height:40px}.pbwave i{display:block;width:6px;background:var(--mari);border-radius:3px;animation:pbw 1s ease-in-out infinite}
+.pbwave i:nth-child(2n){animation-delay:.2s}.pbwave i:nth-child(3n){animation-delay:.4s}
+@keyframes pbw{0%,100%{height:8px}50%{height:38px}}
+.pbinf{line-height:1.25}.pbt{font-size:13px;color:var(--mut);font-weight:600}.pbn{font-size:19px;font-weight:800;color:var(--ink)}
+.pbs{font-size:14px;color:var(--ink);margin-top:2px;max-height:3.9em;overflow:hidden}.pbst{color:#d98a00;letter-spacing:1px}.pbme{color:var(--mut)}
+.pbseek{position:relative}.pbseek input{width:100%;margin:0;accent-color:var(--mari)}
+.pbtk{display:flex;justify-content:space-between;padding:0 6px;margin-top:-2px}
+.pbtk button{width:10px;height:10px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--sea);background:var(--card)}
+.pbtk button.on{background:var(--sea)}.pbtk button.dayb{border-color:var(--mari);transform:scale(1.3)}
+.pbctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pbctl button{min-width:46px;height:44px;padding:0 10px;font-size:18px}
+#pbdet{font-size:15px;font-weight:700}
+@media (max-height:560px){.pbm{max-height:22vh}.pbs{max-height:2.6em}}
+@media (prefers-reduced-motion:reduce){.pbm img{animation:none}.pbwave i{animation:none;height:20px}}
 </style>
 </head>
 <body>
@@ -251,7 +286,7 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
     <div class="ebar" id="ebar"><span>Editing: tap a stop or a line to change it.</span><button class="sm pri" id="edone">Done</button></div>
     <div class="emenu" id="emenu" hidden></div>
     <button class="tlopen" id="tlopen" aria-expanded="false" aria-controls="tld">☰ Day</button><div class="tledge" id="tledge" aria-hidden="true"></div>
-    <aside class="tld" id="tld" aria-label="The day, top to bottom" aria-hidden="true" inert><div class="tldh"><span id="tldh"></span><button id="tlclose" aria-label="Close the timeline">‹</button></div><ol class="tldl" id="tldl"></ol></aside>
+    <aside class="tld" id="tld" aria-label="The day, top to bottom" aria-hidden="true" inert><div class="tldh"><span id="tldh"></span><button id="tlplay" aria-label="Replay the day with your memories">▶ Replay</button><button id="tlclose" aria-label="Close the timeline">‹</button></div><ol class="tldl" id="tldl"></ol></aside>
     <div class="mapbtns"><button id="vmic" aria-label="Say a change">🎤</button><button id="locb" aria-label="Show where I am" aria-pressed="false">📍</button><button id="memb" aria-label="Add a photo or memory here">📷</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stops">⤢</button></div>
     <div class="maplegend" id="mlegend">Tap a dot to focus it. Hold to edit.</div>
   </div>
@@ -301,7 +336,7 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 <section class="view" id="v-diary" hidden>
   <h2>Your Chennai memory diary</h2>
   <p class="note">Made from your ratings, photos, videos, voice notes, tickets, shayari and the people you met, in the order of your trip. It grows as you go.</p>
-  <p><button class="pri" id="dmem">📷 Add a memory</button></p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="dmem">📷 Add a memory</button><button id="dplay">▶ Play my journey</button></p>
   <div class="book" id="book"></div>
   <div class="bookbar"><button id="bprev">‹ Turn back</button><span id="bpos" class="note"></span><button id="bnext" class="pri">Turn page ›</button></div>
 </section>
@@ -1086,7 +1121,7 @@ function renderTLD(){if(!tld)return;const L=stops(S.day);const ni=nowIdx(L),n=is
       <div class="ta">${x.slot.home?'':`<button class="sm ${x.p.done?'':'pri'}" data-tdone>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-tmem>📷 Add memory</button>`}<button class="sm" data-topen>Details</button></div>`:''}</div></li>`});
   if(!nowPut&&trip&&n.min>=tmin(L[L.length-1].slot.t))h+=nowRow;
   tldl.innerHTML=h}
-tlob.onclick=()=>setTL(true,true);document.getElementById('tlclose').onclick=()=>setTL(false,true);
+tlob.onclick=()=>setTL(true,true);document.getElementById('tlclose').onclick=()=>setTL(false,true);document.getElementById('tlplay').onclick=()=>startPlay({day:S.day});
 tldl.addEventListener('click',e=>{const li=e.target.closest('.tr');if(!li)return;const i=+li.dataset.i;const L=stops(S.day),x=L[i];if(!x)return;
   if(e.target.closest('[data-tmem]')){quickMem(S.day+':'+x.p.k);return}
   if(e.target.closest('[data-topen]')){S.cur=i;save();render(false);openStop(i);return}
@@ -1097,7 +1132,7 @@ tldl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.conta
 (()=>{let sx=null;tld.addEventListener('pointerdown',e=>{sx=e.clientX});tld.addEventListener('pointerup',e=>{if(sx!==null&&e.clientX-sx<-60)setTL(false,true);sx=null});
   const ed=document.getElementById('tledge');let ex=null;ed.addEventListener('pointerdown',e=>{ex=e.clientX;try{ed.setPointerCapture(e.pointerId)}catch(_){}});
   ed.addEventListener('pointerup',e=>{if(ex!==null&&(e.clientX-ex>30||Math.abs(e.clientX-ex)<6))setTL(true,true);ex=null})})();
-let lastNi=null;setInterval(()=>{if(document.hidden)return;renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni},60000);
+let lastNi=null;setInterval(()=>{if(document.hidden||window.__pbOn)return;renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni},60000);
 
 /* ---------- where am I: a live "You" dot ---------- */
 const locb=document.getElementById('locb');let youW=null;
@@ -1191,6 +1226,7 @@ function quickMem(ref,opt={}){if(ref==null)ref=refNow();const p0=stopLabel(ref);
   return body}
 function askVisit(i){const x=stops(S.day)[i];if(!x||x.slot.home)return;quickMem(S.day+':'+x.p.k,{visit:true})}
 document.getElementById('memb').onclick=()=>quickMem();
+document.getElementById('dplay').onclick=()=>startPlay();
 document.getElementById('dmem').onclick=()=>{quickMem();dlg.addEventListener('close',()=>{if(!document.getElementById('v-diary').hidden)setTimeout(buildBook,50)},{once:true})};
 
 /* ---------- photos shared from the gallery into Mansooba ---------- */
@@ -1267,7 +1303,7 @@ let LASTUNDO=null;
 function vtoast(msg,undo){let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.getElementById('mapwrap').appendChild(el)}
   el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">Undo</button>':''}`;el.className='show';clearTimeout(el._t);
   if(undo){LASTUNDO={fn:undo,at:Date.now()};el.querySelector('button').onclick=()=>{LASTUNDO=null;undo();el.className=''}};el._t=setTimeout(()=>{el.className=''},7000)}
-const VEX=['skip the fort','add my location as Friends meet','move lunch after the temple','swap the beach for the lighthouse','show Friday'];
+const VEX=['play my journey','skip the fort','add my location as Friends meet','move lunch after the temple','swap the beach for the lighthouse','show Friday'];
 function vhelp(out,lead){out.innerHTML=`${esc(lead)}<div class="chips" style="margin-top:8px">${VEX.map(x=>`<button type="button" class="sm" data-vex="${esc(x)}">${esc(x)}</button>`).join(' ')}</div>`;
   out.querySelectorAll('[data-vex]').forEach(b=>b.onclick=()=>{const v=document.getElementById('vtx');if(v)v.value=b.dataset.vex;doVoice(b.dataset.vex)})}
 document.getElementById('vmic').onclick=()=>{micFor='plan';const can=!!DICT&&navigator.onLine!==false;let on=false;if(can){try{DICT.start().catch(()=>{});on=true}catch(e){}}
@@ -1282,6 +1318,7 @@ dlg.addEventListener('close',()=>{if(micFor==='plan'||micFor==='help'){try{DICT&
 let vBusy=false;
 async function doVoice(text){const out=document.getElementById('vout');text=(text||'').trim();if(!text||vBusy)return;vBusy=true;try{
   if(/^\s*(undo|undo (that|it|this|the last (one|change))|cancel (that|it)|go back|put it back|revert( that)?|bring it back)\s*[.!]?\s*$/i.test(text)){const u=LASTUNDO;if(u&&Date.now()-u.at<15*60000){LASTUNDO=null;u.fn();const t=document.getElementById('vtoast');if(t)t.className='';out.textContent='Undone.';speak('Undone.')}else{out.textContent='There is nothing to undo right now.';speak('There is nothing to undo right now.')}return}
+  if(/\b(replay|play ?back|play|show|relive)\b.*\b(day|days|trip|journey|memories|memory book|diary|story|route)\b/i.test(text)&&!/\b(add|take|save|record|capture|skip|remove|swap|move)\b/i.test(text)){vBusy=false;const fri=/\b(friday|fri|day 2|second day|tomorrow)\b/i.test(text),thu=/\b(thursday|thu|day 1|first day|today)\b/i.test(text);closeDlg();setTimeout(()=>startPlay(fri?{day:1}:thu?{day:0}:/\bday\b/i.test(text)?{day:S.day}:{}),350);return}
   if(/\b(add|take|save|record|capture|click|keep|put)\b.*\b(memory|memories|diary|photo|photos|picture|pictures|pic|selfie|video|voice note)\b/i.test(text)){vBusy=false;quickMem();return}
   const rp=ruleParse(text);
   if(!rp.actions.length&&isQuestion(text)){const a=faqAnswer(text);out.innerHTML=a.html;speak(a.say);return}
@@ -1313,6 +1350,116 @@ async function doVoice(text){const out=document.getElementById('vout');text=(tex
   if(openAfter){micFor='tr';closeDlg();setTimeout(openAfter,400)}
 }finally{vBusy=false}}
 
+
+/* ---------- journey playback: the trip replays along the route, stop by stop, with its memories ---------- */
+const PB={on:false,items:[],i:0,paused:false,speed:1,sound:true,tok:0,saved:null,slideT:null,media:null,raf:0};
+function pbItems(){const out=[];DAYS.forEach((d,di)=>stops(di).forEach((x,i)=>{if(x.slot.home)return;out.push({di,i,x,ref:di+':'+x.p.k,p:place(sel(x)[0])})}));return out}
+function pbFit(list,bottom){const xs=list.map(p=>X(p.lng)),ys=list.map(p=>Y(p.lat));
+  const SW=Math.max(1,svg.clientWidth),SH=Math.max(1,svg.clientHeight),AH=Math.max(120,SH-bottom),px=Math.min(90,SW*.2),py=Math.min(70,AH*.2);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const bw=Math.max(x1-x0,160),bh=Math.max(y1-y0,160);
+  const kk=Math.max(bw/(SW-2*px),bh/(AH-2*py));const cx=(x0+x1)/2,cy=(y0+y1)/2;let w=bw+2*px*kk,h=bh+2*py*kk;
+  if(w/h<SW/AH)w=h*SW/AH;else h=w*AH/SW;const k2=w/SW;return {x:cx-w/2,y:cy-h/2,w,h:SH*k2}}
+function pbTween(to,ms,tok,onf){const from={...vb};const t0=performance.now();return new Promise(res=>{
+  const step=now=>{if(tok!==PB.tok)return res(false);const u=Math.min(1,(now-t0)/Math.max(1,ms));const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    vb={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,w:from.w+(to.w-from.w)*e,h:from.h+(to.h-from.h)*e};if(onf)onf(e);setVB();
+    if(u<1)PB.raf=requestAnimationFrame(step);else res(true)};PB.raf=requestAnimationFrame(step)})}
+function pbDot(x,y){let g=svg.querySelector('#pbtrav');if(!g){g=document.createElementNS(NS,'g');g.id='pbtrav';g.setAttribute('class','sc');
+    g.innerHTML='<circle r="17" fill="rgba(255,177,31,.35)"/><circle r="10" fill="var(--mari)" stroke="#fff" stroke-width="3.5"/>';svg.appendChild(g)}
+  g.dataset.x=x;g.dataset.y=y;const k=vb.w/Math.max(1,svg.clientWidth);g.setAttribute('transform',`translate(${x},${y}) scale(${k})`)}
+const pbWait=(ms,tok)=>new Promise(res=>{const t0=Date.now();const tick=()=>{if(tok!==PB.tok)return res(false);if(PB.paused)return setTimeout(tick,120);
+  if(Date.now()-t0>=ms/PB.speed)return res(true);setTimeout(tick,60)};tick()});
+async function pbSlides(it){const ents=(await allEntries()).filter(e=>e.stop===it.ref).sort((a,b)=>a.at-b.at);const sl=[];let notes=[],rating=0,people=[];
+  ents.forEach(e=>{(e.photos||[]).forEach(src=>{if(/^data:image\//.test(src))sl.push({t:'img',src})});
+    if(e.video)sl.push({t:'video',id:e.id,b:e.video});if(e.audio)sl.push({t:'audio',id:e.id,b:e.audio});
+    if(e.file)sl.push({t:'file',name:e.fname||'File'});if(e.link&&safeHref(e.link))sl.push({t:'link',href:e.link});
+    if(e.text)notes.push(e.text);if(e.rating)rating=e.rating;if(e.people)people.push(e.people)});
+  if(!sl.length)sl.push({t:'scene'});return {sl,notes,rating,people,n:ents.length}}
+function pbUI(){let el=document.getElementById('pb');if(el)return el;el=document.createElement('div');el.id='pb';el.setAttribute('role','region');el.setAttribute('aria-label','Journey playback');
+  el.innerHTML=`<div class="pbtop"><span id="pbday"></span><button id="pbx" aria-label="Close playback">✕</button></div>
+  <div class="pbcard"><div class="pbm" id="pbm"></div>
+   <div class="pbinf"><div class="pbt" id="pbt"></div><div class="pbn" id="pbn"></div><div class="pbs" id="pbs"></div></div>
+   <div class="pbseek"><input type="range" id="pbr" min="0" value="0" step="1" aria-label="Seek to a stop"><div class="pbtk" id="pbtk"></div></div>
+   <div class="pbctl"><button id="pbprev" aria-label="Previous stop">⏮</button><button id="pbpp" class="pri" aria-label="Pause">⏸</button><button id="pbnext" aria-label="Next stop">⏭</button>
+   <button id="pbspd" aria-label="Speed">1×</button><button id="pbsnd" aria-label="Sound on" aria-pressed="true">🔊</button><button id="pbdet">Details</button></div></div>`;
+  mapwrap.appendChild(el);
+  el.querySelector('#pbx').onclick=()=>stopPlay();
+  el.querySelector('#pbpp').onclick=()=>pbPause(!PB.paused);
+  el.querySelector('#pbprev').onclick=()=>pbGo(PB.i-1);el.querySelector('#pbnext').onclick=()=>pbGo(PB.i+1);
+  el.querySelector('#pbspd').onclick=e=>{PB.speed=PB.speed===1?2:PB.speed===2?0.5:1;e.target.textContent=(PB.speed===0.5?'½':PB.speed)+'×';if(PB.media)try{PB.media.playbackRate=PB.speed}catch(err){}};
+  el.querySelector('#pbsnd').onclick=e=>{PB.sound=!PB.sound;e.target.textContent=PB.sound?'🔊':'🔇';e.target.setAttribute('aria-pressed',String(PB.sound));e.target.setAttribute('aria-label',PB.sound?'Sound on':'Sound off');
+    if(PB.media)PB.media.muted=!PB.sound;if(!PB.sound)try{speechSynthesis.cancel()}catch(err){}};
+  el.querySelector('#pbdet').onclick=()=>{const it=PB.items[PB.i];if(!it)return;pbPause(true);openStop(it.i)};
+  const r=el.querySelector('#pbr');r.oninput=()=>{pbLabel(+r.value)};r.onchange=()=>pbGo(+r.value);
+  el.querySelector('#pbtk').onclick=e=>{const b=e.target.closest('[data-pi]');if(b)pbGo(+b.dataset.pi)};
+  el.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();pbPause(!PB.paused)}else if(e.key==='ArrowRight'&&e.target.id!=='pbr')pbGo(PB.i+1);else if(e.key==='ArrowLeft'&&e.target.id!=='pbr')pbGo(PB.i-1);else if(e.key==='Escape')stopPlay()});
+  return el}
+function pbLabel(i){const it=PB.items[i];if(!it)return;document.getElementById('pbt').textContent=`Stop ${i+1} of ${PB.items.length} · ${it.x.slot.t||''}`;document.getElementById('pbn').textContent=it.p.name}
+function pbPause(p){PB.paused=p;const b=document.getElementById('pbpp');if(b){b.textContent=p?'▶':'⏸';b.setAttribute('aria-label',p?'Play':'Pause')}
+  if(PB.media){try{p?PB.media.pause():PB.media.play().catch(()=>{})}catch(e){}}if(p)try{speechSynthesis.cancel()}catch(e){}}
+function pbStopMedia(){if(PB.media){try{PB.media.pause()}catch(e){}PB.media=null}try{speechSynthesis.cancel()}catch(e){}}
+function pbGo(i){if(!PB.on)return;i=Math.max(0,Math.min(PB.items.length-1,i));PB.tok++;cancelAnimationFrame(PB.raf);pbStopMedia();PB.paused=false;pbPause(false);pbRun(i,PB.tok,true)}
+function pbSay(t){if(!PB.sound||PB.paused)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.rate=Math.min(1.6,PB.speed);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+async function pbShow(sd,it,tok){const m=document.getElementById('pbm');pbStopMedia();
+  if(sd.t==='img'){m.innerHTML=`<img alt="Your photo at ${esc(it.p.name)}" src="${sd.src}">`;return pbWait(2600,tok)}
+  if(sd.t==='scene'){m.innerHTML=`<div class="pbsc">${scene(it.p.ic)}</div><div class="pbcap">${esc(shortTxt(it.p.what,110))}</div>`;return pbWait(3200,tok)}
+  if(sd.t==='file'){m.innerHTML=`<div class="pbfile">📎 ${esc(sd.name)}</div>`;return pbWait(1800,tok)}
+  if(sd.t==='link'){m.innerHTML=`<div class="pbfile">🔗 ${esc(sd.href.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))}</div>`;return pbWait(1800,tok)}
+  const isV=sd.t==='video';m.innerHTML=isV?`<video playsinline src="${burl(sd.id+':v',sd.b)}"></video>`:`<div class="pbau"><span>🎙 Voice note</span><div class="pbwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><audio src="${burl(sd.id+':a',sd.b)}"></audio>`;
+  const med=m.querySelector(isV?'video':'audio');PB.media=med;med.muted=!PB.sound;try{med.playbackRate=PB.speed}catch(e){}
+  if(!isV&&!PB.sound){PB.media=null;return pbWait(2000,tok)}
+  const cap=isV?12000:30000;let ended=false;med.onended=()=>{ended=true};med.onerror=()=>{ended=true};
+  try{await med.play()}catch(e){ended=true}
+  const t0=Date.now();let played=0;return new Promise(res=>{const tick=()=>{if(tok!==PB.tok)return res(false);if(!PB.paused)played+=100;
+    if(ended||played>=cap/PB.speed){PB.media=null;return res(true)}setTimeout(tick,100)};tick()})}
+async function pbRun(i,tok,jump){const it=PB.items[i];if(!it){return pbEnd(tok)}PB.i=i;
+  const r=document.getElementById('pbr');r.value=i;pbLabel(i);
+  document.querySelectorAll('#pbtk [data-pi]').forEach(b=>b.classList.toggle('on',+b.dataset.pi<=i));
+  document.getElementById('pbday').textContent=DAYS[it.di].label;
+  const prev=PB.items[i-1];const dayChange=S.day!==it.di;
+  if(dayChange){S.day=it.di;render(false)}
+  S.cur=it.i;drawMap();
+  const bottom=document.getElementById('pb').querySelector('.pbcard').offsetHeight+16;
+  const a=(!jump&&prev&&prev.di===it.di)?prev.p:it.p;const b=it.p;
+  pbDot(X(a.lng),Y(a.lat));
+  const moving=prev&&prev.di===it.di&&!jump;let how='';try{const g=goFor(it.di,stops(it.di),it.i)[0];if(g){const mins=(String(g.t).match(/\d+(?= min)/g)||[]).reduce((a,c)=>a+ +c,0);how=g.m.split(/[ ,]/)[0]+(mins?` · ${mins} min`:'')}}catch(e){}
+  pbStopMedia();const pm=document.getElementById('pbm');
+  if(dayChange||i===0){pm.innerHTML=`<div class="pbtrv pbdayc"><b>${esc(DAYS[it.di].label)}</b><span>${PB.items.filter(x=>x.di===it.di).length} stops</span></div>`;if(!(await pbWait(1300,tok)))return}
+  pm.innerHTML=moving?`<div class="pbtrv"><span class="pbar">➜</span><b>On the way to ${esc(shortTxt(it.p.name.split(',')[0],30))}</b><span>${esc(how)}</span></div>`:`<div class="pbtrv"><b>${esc(shortTxt(it.p.name.split(',')[0],34))}</b><span>${esc(it.x.slot.t||'')}</span></div>`;
+  document.getElementById('pbs').innerHTML=moving?`From ${esc(shortTxt(prev.p.name.split(',')[0],28))}${how?' · '+esc(how):''}`:'';
+  if(a!==b){await pbTween(pbFit([a,b],bottom),900/PB.speed,tok);if(tok!==PB.tok)return;
+    await pbTween(pbFit([a,b],bottom),Math.max(700,Math.min(2200,km(a,b)*420))/PB.speed,tok,e=>pbDot(X(a.lng)+(X(b.lng)-X(a.lng))*e,Y(a.lat)+(Y(b.lat)-Y(a.lat))*e));if(tok!==PB.tok)return}
+  pbDot(X(b.lng),Y(b.lat));
+  const L=stops(S.day);const near=[b];[L[it.i-1],L[it.i+1]].forEach(y=>{if(y){const q=place(sel(y)[0]);if(km(q,b)<6)near.push(q)}});
+  await pbTween(pbFit(near,bottom),700/PB.speed,tok);if(tok!==PB.tok)return;
+  const info=await pbSlides(it);if(tok!==PB.tok)return;
+  const st=info.rating?'★'.repeat(info.rating)+'☆'.repeat(5-info.rating)+' · ':'';
+  const nt=info.notes.length?'“'+esc(shortTxt(info.notes.join(' '),140))+'”':'';
+  document.getElementById('pbs').innerHTML=`${st?`<span class="pbst">${st}</span>`:''}${nt}${info.people.length?` <span class="pbme">Met: ${esc(shortTxt(info.people.join(', '),40))}</span>`:''}${!info.n?'<span class="pbme">No memories here yet. Tap Details or 📷 to add one.</span>':''}`;
+  if(!info.sl.some(s=>s.t==='audio'))pbSay(`${it.p.name.split(',')[0]}.${info.notes.length?' '+shortTxt(info.notes[0],120):''}`);
+  for(const sd of info.sl){const ok=await pbShow(sd,it,tok);if(!ok||tok!==PB.tok)return}
+  if(!(await pbWait(500,tok)))return;
+  pbRun(i+1,tok,false)}
+function pbEnd(tok){if(tok!==PB.tok)return;pbStopMedia();const m=document.getElementById('pbm');const n=PB.items.length;
+  m.innerHTML=`<div class="pbend"><b>That's your journey so far</b><span>${n} stops across ${DAYS.length} days</span></div>`;
+  document.getElementById('pbs').innerHTML='';document.getElementById('pbt').textContent='The end, for now';document.getElementById('pbn').textContent='Until the next journey';
+  PB.paused=true;const b=document.getElementById('pbpp');b.textContent='↺';b.setAttribute('aria-label','Play again');b.onclick=()=>{b.onclick=()=>pbPause(!PB.paused);pbGo(0)};
+  const L=PB.items.filter(x=>x.di===S.day).map(x=>x.p);if(L.length)pbTween(pbFit(L,document.getElementById('pb').querySelector('.pbcard').offsetHeight+16),900,PB.tok)}
+async function startPlay(opt={}){if(PB.on)stopPlay(true);
+  if(document.getElementById('v-plan')?.hidden){document.querySelector('[data-v="plan"]')?.click()}
+  try{if(dlg.open)closeDlg()}catch(e){}
+  PB.items=pbItems();if(!PB.items.length){vtoast('There are no stops to play yet.');return}
+  PB.saved={day:S.day,cur:S.cur,vb:{...vb},tl:mapwrap.classList.contains('tlo')};PB.on=true;window.__pbOn=true;PB.paused=false;PB.speed=1;
+  if(PB.saved.tl)setTL(false);if(typeof exitEdit==='function'&&editing)exitEdit();
+  mapwrap.classList.add('playing');document.body.classList.add('pbbody');const el=pbUI();el.hidden=false;
+  document.getElementById('pbspd').textContent='1×';const pp=document.getElementById('pbpp');pp.onclick=()=>pbPause(!PB.paused);
+  const r=document.getElementById('pbr');r.max=PB.items.length-1;
+  document.getElementById('pbtk').innerHTML=PB.items.map((it,j)=>`<button data-pi="${j}" class="${j&&PB.items[j-1].di!==it.di?'dayb':''}" aria-label="Stop ${j+1}: ${esc(it.p.name)}" tabindex="-1"></button>`).join('');
+  setVB();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  let start=0;if(opt.day!=null){start=Math.max(0,PB.items.findIndex(x=>x.di===opt.day))}
+  pp.focus({preventScroll:true});PB.tok++;pbRun(start,PB.tok,true)}
+function stopPlay(quiet){if(!PB.on)return;PB.tok++;cancelAnimationFrame(PB.raf);pbStopMedia();PB.on=false;window.__pbOn=false;
+  mapwrap.classList.remove('playing');document.body.classList.remove('pbbody');const el=document.getElementById('pb');if(el)el.hidden=true;
+  const s=PB.saved;if(s){S.day=s.day;S.cur=s.cur;render(false);vb=s.vb;setVB();if(s.tl)setTL(true)}svg.querySelector('#pbtrav')?.remove()}
 
 /* ---------- offline kit per stop ---------- */
 const TA={marina:'மெரினா கடற்கரை',elliots:'எலியட்ஸ் கடற்கரை, பெசன்ட் நகர்',kapali:'கபாலீஸ்வரர் கோவில், மயிலாப்பூர்',partha:'பார்த்தசாரதி கோவில், திருவல்லிக்கேணி',fort:'புனித ஜார்ஜ் கோட்டை',egmore:'அரசு அருங்காட்சியகம், எழும்பூர்',santhome:'சாந்தோம் தேவாலயம்',light:'கலங்கரை விளக்கம், மெரினா',ashta:'அஷ்டலட்சுமி கோவில், பெசன்ட் நகர்',nagpark:'நாகேஸ்வர ராவ் பூங்கா, மயிலாப்பூர்',c1:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c2:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c4:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c3:'நாரத கான சபா, டி.டி.கே சாலை',sunset:'மெரினா கடற்கரை'};
