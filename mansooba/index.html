@@ -1263,9 +1263,10 @@ function addHere(name,afterNo){return new Promise(res=>{
    err=>res({ok:0,msg:err&&err.code===1?'Location is turned off for Mansooba. Allow location for this site in Chrome settings, then try again.':'I couldn\'t get your location just now. Step outside or turn on GPS, then try again.'}),
    {enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
 function flashStop(p){const L=stops(S.day);const i=L.findIndex(x=>x.p===p);if(i<0)return;S.cur=i;render(true);setTimeout(()=>{const g=document.querySelector(`#map .pin[data-i="${i}"]`);if(g){g.classList.add('flash');setTimeout(()=>g.classList.remove('flash'),2600)}},60)}
+let LASTUNDO=null;
 function vtoast(msg,undo){let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.getElementById('mapwrap').appendChild(el)}
   el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">Undo</button>':''}`;el.className='show';clearTimeout(el._t);
-  if(undo)el.querySelector('button').onclick=()=>{undo();el.className=''};el._t=setTimeout(()=>{el.className=''},7000)}
+  if(undo){LASTUNDO={fn:undo,at:Date.now()};el.querySelector('button').onclick=()=>{LASTUNDO=null;undo();el.className=''}};el._t=setTimeout(()=>{el.className=''},7000)}
 const VEX=['skip the fort','add my location as Friends meet','move lunch after the temple','swap the beach for the lighthouse','show Friday'];
 function vhelp(out,lead){out.innerHTML=`${esc(lead)}<div class="chips" style="margin-top:8px">${VEX.map(x=>`<button type="button" class="sm" data-vex="${esc(x)}">${esc(x)}</button>`).join(' ')}</div>`;
   out.querySelectorAll('[data-vex]').forEach(b=>b.onclick=()=>{const v=document.getElementById('vtx');if(v)v.value=b.dataset.vex;doVoice(b.dataset.vex)})}
@@ -1280,6 +1281,7 @@ document.getElementById('vmic').onclick=()=>{micFor='plan';const can=!!DICT&&nav
 dlg.addEventListener('close',()=>{if(micFor==='plan'||micFor==='help'){try{DICT&&DICT.stop()}catch(e){}micFor='tr'}});
 let vBusy=false;
 async function doVoice(text){const out=document.getElementById('vout');text=(text||'').trim();if(!text||vBusy)return;vBusy=true;try{
+  if(/^\s*(undo|undo (that|it|this|the last (one|change))|cancel (that|it)|go back|put it back|revert( that)?|bring it back)\s*[.!]?\s*$/i.test(text)){const u=LASTUNDO;if(u&&Date.now()-u.at<15*60000){LASTUNDO=null;u.fn();const t=document.getElementById('vtoast');if(t)t.className='';out.textContent='Undone.';speak('Undone.')}else{out.textContent='There is nothing to undo right now.';speak('There is nothing to undo right now.')}return}
   if(/\b(add|take|save|record|capture|click|keep|put)\b.*\b(memory|memories|diary|photo|photos|picture|pictures|pic|selfie|video|voice note)\b/i.test(text)){vBusy=false;quickMem();return}
   const rp=ruleParse(text);
   if(!rp.actions.length&&isQuestion(text)){const a=faqAnswer(text);out.innerHTML=a.html;speak(a.say);return}
