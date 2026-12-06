@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e5a78">
-<meta name="description" content="Mansooba: a map-first, voice-first trip planner that learns what you like. Beta test build with a Chennai plan inside.">
+<meta name="description" content="Mansooba: a map-first, voice-first trip planner that learns what you like. Beta test build with a Puri race-weekend plan inside, and Chennai as a past trip.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
@@ -19,8 +19,8 @@
 <style>
 /*
 VOICE: a calm, capable travel companion; warm but exact, every time and rupee shown.
-IDEA: a coastal route card of Madras: the Bay of Bengal on the right, stops strung like marigolds along the shore.
-PICTURE: a hand-drawn vector map of Chennai's coast (sea, sand, Cooum, Adyar, MRTS line) with numbered marigold pins and a dashed route.
+IDEA: a coastal route card of Puri: the Bay of Bengal below, stops strung like marigolds along the shore.
+PICTURE: a hand-drawn vector map of the Puri–Konark coast (sea, sand, Marine Drive) with numbered marigold pins and a dashed route.
 COLOUR and TYPE: sea blue dominant, sand support, marigold accent; Anek Latin titles, Hind Madurai body, Kalam for the diary hand.
 LAYOUT: map first, a sliding row of stop cards under it, tabs for checklist, journal and the diary book.
 */
@@ -257,13 +257,16 @@ body.pbbody{overflow:hidden}
   <div class="row">
     <div>
       <div class="brand" style="font:600 13px/1 'Anek Latin';letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px"><img src="icons/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;margin-right:6px;border-radius:5px">Mansooba <b style="background:var(--mari);color:#2a1a00;border-radius:6px;padding:2px 6px;letter-spacing:.08em;font-size:11px">BETA</b> · <span lang="ur">منصوبہ</span> · <span lang="hi">मंसूबा</span></div>
-      <h1>Chennai in a day and a half</h1>
-      <p>Thu 3 Dec, 6 am to Fri 4 Dec, about 2 pm · staying near Chepauk station</p>
+      <h1>Puri for your 3 km run</h1>
+      <p>Sat 12 Dec, 7 am to Mon 14 Dec, 8 pm · race on Sun 13 Dec · stay near Sea Beach Road (not booked yet)</p>
     </div>
     <div class="wx" aria-label="Weather">
-      <span class="chip">Thu <b>23–31°</b> showers or a thunderstorm possible</span>
-      <span class="chip">Fri <b>23–31°</b> cloudy, light rain</span>
-      <span class="chip">Sunrise <b>6:15</b> · Sunset <b>5:40</b></span>
+      <span class="chip">Sat <b>18–31°</b> clear</span>
+      <span class="chip">Sun <b>18–31°</b> clear, race day</span>
+      <span class="chip">Mon <b>18–29°</b> clear</span>
+      <span class="chip">Sunrise <b>6:12</b> · Sunset <b>5:09</b></span>
+      <a class="chip trip" href="chennai.html" style="text-decoration:none;color:inherit">Past trip: Chennai ›</a>
+      <a class="chip trip" href="./" style="text-decoration:none;color:inherit">Next trip: Puri ›</a>
       <button class="chip" id="net" style="border:0;cursor:pointer">Ready offline</button>
       <button id="helpb" class="chip" style="border:0;cursor:pointer;font-weight:600">Help</button><button id="sosb" class="sos">SOS</button>
     </div>
@@ -282,7 +285,7 @@ body.pbbody{overflow:hidden}
 <section class="view" id="v-plan">
   <div class="days" id="days"></div>
   <div class="mapwrap" id="mapwrap">
-    <svg id="map" role="img" aria-label="Map of central Chennai with numbered stops"></svg>
+    <svg id="map" role="img" aria-label="Map of the Puri coast with numbered stops"></svg>
     <div class="ebar" id="ebar"><span>Editing: tap a stop or a line to change it.</span><button class="sm pri" id="edone">Done</button></div>
     <div class="emenu" id="emenu" hidden></div>
     <button class="tlopen" id="tlopen" aria-expanded="false" aria-controls="tld">☰ Day</button><div class="tledge" id="tledge" aria-hidden="true"></div>
@@ -296,26 +299,26 @@ body.pbbody{overflow:hidden}
   <div class="edit panel" id="edit"></div>
   <p class="note">Your changes stay in this browser.</p>
   <div class="grid2">
-    <div class="panel"><h3>If it rains</h3><p>Chennai's forecast says showers come and go, and the heavy-rain warnings for 3–4 Dec are for the delta districts further south, not Chennai. Carry the umbrella, keep the 2:30 pm rest slot as your buffer, and switch an outdoor stop to its indoor alternative (Express Avenue mall or a museum on Thursday). Skip the sea after heavy rain: Marina's waves are rough and swimming is unsafe.</p></div>
+    <div class="panel"><h3>If plans shift</h3><p>The forecast for 12–14 Dec is clear and dry (meteoblue, read 6 Dec). Saturday's 2:45 pm rest and Sunday's 9 am rest are your buffers. Race morning is cool, about 18°C, so wear a light layer to the start and drop it before you run. Your start time and kit pickup venue aren't published yet: check your race message and move those two stops if needed.</p></div>
     <div class="panel"><h3>Getting around</h3>
-      <div class="facts"><dt>MRTS train</dt><dd>Chepauk station is on your doorstep. It runs along the coast to Chennai Fort, Light House and Thirumayilai (Mylapore). About ₹5–10 a ride (check at the counter).</dd>
-      <dt>Metro</dt><dd>₹10–50 by distance, 20% off with QR or card, 5:30 am to 11 pm.</dd>
-      <dt>Auto</dt><dd>New meter rate notified 27 Oct: ₹50 for the first 1.8 km, then ₹25/km; check it's in force. App cabs and autos vary.</dd>
-      <dt>Bus</dt><dd>MTC buses run on Kamarajar Salai and Anna Salai; fares are small but I couldn't confirm them.</dd></div></div>
+      <div class="facts"><dt>Auto & e-rickshaw</dt><dd>Puri's autos and e-rickshaws don't run on meters: agree the fare before you sit. Short hops in town are often ₹50–100 (my rough guide, not an official rate).</dd>
+      <dt>App cab</dt><dd>Uber lists Puri to Konark at about ₹840 one way (read 6 Dec). For the Konark morning you can also hire a cab for a few hours; agree the price first.</dd>
+      <dt>Bus</dt><dd>Buses to Konark leave from near Gundicha Temple and take about 1 to 1.5 hours along Marine Drive. Fares are small; I couldn't confirm them.</dd>
+      <dt>Trains home</dt><dd>Tapaswini Express, 8:00 pm daily, due Sambalpur 3:50 am; or 18407 at 7:00 am, due 1:20 pm (timetables, not booked).</dd></div></div>
   </div>
 </section>
 
 <section class="view" id="v-check" hidden>
   <div class="grid2" style="margin-top:0">
     <div class="panel"><h3>Weather for your dates</h3>
-      <p><b>Thu 3 Dec:</b> 23–31°C, partly cloudy, moderate rain or a thunderstorm possible.<br><b>Fri 4 Dec:</b> 23–31°C, mostly cloudy with light rain.</p>
-      <p class="note">From the India Meteorological Department's Chennai (Nungambakkam) forecast issued 1 Dec. A low-pressure area over the South Andaman Sea is moving west-northwest; warnings for heavy rain on 3–4 Dec name the delta districts, not Chennai (news report, 2 Dec). Check again on the morning.</p>
-      <p><b>Sunrise</b> about 6:15 am · <b>Sunset</b> about 5:40 pm</p></div>
-    <div class="panel"><h3>Concerts on your dates</h3><div id="events"></div>
-      <p class="note">December is Chennai's Margazhi music season. Listings from a season schedule updated 27 Nov; line-ups change, so confirm with the sabha. Ticketed shows sell on MDnD.</p></div>
+      <p><b>Sat 12 Dec:</b> clear, about 18–31°C.<br><b>Sun 13 Dec (race):</b> clear, about 18–31°C; cool at the start.<br><b>Mon 14 Dec:</b> clear, about 18–29°C.</p>
+      <p class="note">From meteoblue's forecast for Puri, read 6 Dec. Check again on Friday night.</p>
+      <p><b>Sunrise</b> about 6:12 am · <b>Sunset</b> about 5:09 pm</p></div>
+    <div class="panel"><h3>Your race</h3><div id="events"></div>
+      <p class="note">From the official race site, read 6 Dec. Your registration message or SMS has your start time and the kit pickup venue; the organisers' contacts are on the official site.</p></div>
   </div>
   <div class="grid2" id="checks"></div>
-  <p class="note">Health items are general suggestions for heat, humidity and rain, not medical advice. Check with a pharmacist or your doctor before taking anything new, and keep any regular medicines with you.</p>
+  <p class="note">Health items are general suggestions for heat, sun and a short run, not medical advice. Check with a pharmacist or your doctor before taking anything new, and keep any regular medicines with you.</p>
 </section>
 
 <section class="view" id="v-journal" hidden>
@@ -334,7 +337,7 @@ body.pbbody{overflow:hidden}
 </section>
 
 <section class="view" id="v-diary" hidden>
-  <h2>Your Chennai memory diary</h2>
+  <h2>Your Puri memory diary</h2>
   <p class="note">Made from your ratings, photos, videos, voice notes, tickets, shayari and the people you met, in the order of your trip. It grows as you go.</p>
   <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="dmem">📷 Add a memory</button><button id="dplay">▶ Play my journey</button></p>
   <div class="book" id="book"></div>
@@ -349,9 +352,9 @@ body.pbbody{overflow:hidden}
       <p class="note">Planned is the rough spend from the plan: travel, tickets and food per person.</p></div>
     <div class="panel"><h3>Log a spend</h3>
       <form class="jform" id="bform">
-        <div class="row2"><label>Amount (₹)<input id="bamt" inputmode="decimal" required></label><label>Day<select id="bday"><option value="0">Thu 3 Dec</option><option value="1">Fri 4 Dec</option></select></label></div>
+        <div class="row2"><label>Amount (₹)<input id="bamt" inputmode="decimal" required></label><label>Day<select id="bday"><option value="0">Sat 12 Dec</option><option value="1">Sun 13 Dec</option><option value="2">Mon 14 Dec</option></select></label></div>
         <label>For<select id="bcat"><option>Travel</option><option>Food</option><option>Tickets</option><option>Shopping</option><option>Other</option></select></label>
-        <label>Note<input id="bnote" placeholder="Auto to Mylapore"></label>
+        <label>Note<input id="bnote" placeholder="Auto to Jagannath temple"></label>
         <button class="pri" type="submit">Add</button></form>
       <table id="btab" style="margin-top:12px"></table></div>
   </div>
@@ -361,19 +364,19 @@ body.pbbody{overflow:hidden}
   <div class="grid2" style="margin-top:0">
     <div class="panel"><h3>Translate</h3>
       <form class="jform" id="tform">
-        <label>Direction<select id="tdir"><option value="to">My language → Tamil (to say)</option><option value="from">Tamil → my language (to understand)</option></select></label>
-        <label>Words<textarea id="tin" placeholder="Please take me to Kapaleeshwarar temple by meter"></textarea></label>
+        <label>Direction<select id="tdir"><option value="to">My language → Odia (to say)</option><option value="from">Odia → my language (to understand)</option></select></label>
+        <label>Words<textarea id="tin" placeholder="Please take me to Swargadwar. How much will it be?"></textarea></label>
         <div class="acts"><button class="pri" type="submit" id="tgo">Translate</button><button type="button" id="tmic" hidden>🎤 Speak</button><button type="button" id="tsay" hidden>🔊 Read aloud</button></div>
         <div class="out" id="tout" aria-live="polite"></div>
         <p class="note" id="tnote">Live translation asks Claude, so it needs internet. Offline, use the phrasebook.</p></form></div>
     <div class="panel"><h3>Read a sign</h3>
-      <p>Take a photo of a Tamil sign, board or menu and get it in your language.</p>
+      <p>Take a photo of an Odia sign, board or menu and get it in your language.</p>
       <label>Photo of the sign<input type="file" id="scan" accept="image/*" capture="environment"></label>
       <div class="out" id="sout" style="margin-top:10px" aria-live="polite"></div>
-      <p class="note">This also needs internet. Another free option on your phone: the Google Translate app's camera, or Google Lens, at <a href="https://translate.google.com/?sl=ta&tl=en&op=images" target="_blank" rel="noopener">translate.google.com</a>.</p></div>
+      <p class="note">This also needs internet. Another free option on your phone: the Google Translate app's camera, or Google Lens, at <a href="https://translate.google.com/?sl=or&tl=en&op=images" target="_blank" rel="noopener">translate.google.com</a>.</p></div>
   </div>
   <div class="grid2">
-    <div class="panel"><h3>Tamil phrasebook (works offline)</h3><table id="phr"></table></div>
+    <div class="panel"><h3>Odia phrasebook (works offline)</h3><table id="phr"></table></div>
     <div class="panel"><h3>Local etiquette</h3><div id="etq"></div></div>
   </div>
 </section>
@@ -381,7 +384,7 @@ body.pbbody{overflow:hidden}
 <section class="view" id="v-trip" hidden>
   <div class="grid2" style="margin-top:0">
     <div class="panel"><h3>Trip</h3>
-      <div class="facts"><dt>Place</dt><dd>Chennai, Tamil Nadu</dd><dt>When</dt><dd>Thu 3 Dec 2026, early morning to Fri 4 Dec, about 2 pm</dd><dt>Staying</dt><dd>Near Chepauk MRTS station / Chepauk stadium</dd><dt>Style</dt><dd>Leisure: sights and food</dd></div>
+      <div class="facts"><dt>Place</dt><dd>Puri, Odisha</dd><dt>When</dt><dd>Sat 12 Dec 2026, about 7 am, to Mon 14 Dec, 8 pm</dd><dt>Why</dt><dd>Your 3 km run at the OMC Puri Coastal Marathon, Sun 13 Dec</dd><dt>Staying</dt><dd>Not booked yet; planned near Sea Beach Road, between Swargadwar and Blue Flag Beach</dd><dt>Style</dt><dd>Race weekend: the run, the temple, the beach and Odia food</dd><dt>Other trips</dt><dd><a href="chennai.html">Chennai, 3–4 Dec (past)</a></dd><dt>Other trips</dt><dd><a href="./">Puri, 12–14 Dec (next)</a></dd></div>
       <p class="note">To plan another city, give Claude the place, dates, how long and where you're staying; it researches weather, events, places and fares and loads a new plan in this same layout.</p></div>
     <div class="panel"><h3>Your habits shape the plan</h3>
       <div class="toggles" id="habits"></div>
@@ -394,7 +397,7 @@ body.pbbody{overflow:hidden}
       <button id="offb" class="sm" style="margin-top:12px">Get ready for offline</button></div>
   </div>
 </section>
-<p class="foot">Opening hours, fares and concerts were checked on 2 Dec 2026 from public sources; items marked “check” I couldn't confirm. Map is a schematic drawing, so use the Google Maps link on each stop to navigate.</p>
+<p class="foot">Opening hours, fares and race details were checked on 6 Dec 2026 from public sources; items marked “check” I couldn't confirm. Map is a schematic drawing, so use the Google Maps link on each stop to navigate.</p>
 <p class="foot" style="margin-top:4px">An initiative of Samanvay Bhaarat Parivaar · © 2026 samanvaybhaarat.co</p>
 </main>
 
@@ -421,108 +424,103 @@ if(!window.claude){(function(){
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /* ---------- data ---------- */
-const STAY={id:'stay',name:'Your stay near Chepauk',lat:13.0635,lng:80.2810,kind:'Home base',what:'Freshen up, rest, recharge your phone.',food:0,entry:0};
+const STAY={id:'stay',name:'Your stay in Puri',lat:19.7950,lng:85.8240,kind:'Home base (not booked yet)',what:'Planned near Sea Beach Road, between Swargadwar and Blue Flag Beach: walk to both beaches and to food. Swap in your hotel\'s name once you book.',food:0,entry:0};
 const P=(o)=>o;
 const PLACES={
-marina:P({name:'Marina Beach at Chepauk',lat:13.0562,lng:80.2862,kind:'Sunrise · walk or run',what:'Watch the sun come up over the Bay of Bengal, then walk or run the promenade on Kamarajar Salai. The sand opposite Vivekanandar Illam is closest to you.',open:'Open all day',entry:0,food:30,tip:'Fresh tender coconut or tea from beach stalls. Don\'t swim; waves are rough.'}),
-elliots:P({name:"Elliot's Beach, Besant Nagar",lat:12.9992,lng:80.2738,kind:'Sunrise · quieter beach',what:'A calmer, cleaner beach with a long walkway; locals jog here at dawn.',open:'Open all day',entry:0,food:30}),
-nagpark:P({name:'Nageswara Rao Park, Mylapore',lat:13.0367,lng:80.2655,kind:'Walk in green',what:'A shaded park with a walking track, popular with morning walkers.',open:'Early morning hours, check',entry:0,food:0,check:true}),
-ashta:P({name:'Ashtalakshmi Temple, Besant Nagar',lat:13.0010,lng:80.2752,kind:'Seaside temple',what:'A multi-tiered temple to the eight forms of Lakshmi, right by the beach.',open:'Morning darshan, check times',entry:0,food:0,check:true}),
-ratna:P({name:'Ratna Cafe, Triplicane',lat:13.0573,lng:80.2768,kind:'Breakfast',what:'Decades-old cafe famous for soft idli drowned in sambar, and filter coffee.',open:'Check hours',entry:0,food:200,check:true}),
-rayar:P({name:"Rayar's Mess, Mylapore",lat:13.0362,lng:80.2690,kind:'Breakfast',what:'A tiny, old-style tiffin room loved for pongal, vada and coffee.',open:'Early mornings only, check',entry:0,food:180,check:true}),
-murugan:P({name:'Murugan Idli Shop, Besant Nagar',lat:13.0003,lng:80.2668,kind:'Breakfast',what:'Soft idlis with several chutneys and podi.',open:'Check branch hours',entry:0,food:220,check:true}),
-fort:P({sig:1,name:'Fort St George & Fort Museum',lat:13.0800,lng:80.2875,kind:'History',what:'The East India Company\'s 17th-century fort: St Mary\'s Church (1680, the oldest British building in India) and a museum of portraits, coins, uniforms and medals.',open:'9 am–5 pm, closed Fridays',entry:20,food:20,tip:'Only possible on Thursday since it shuts Friday. Fort ₹5 + museum ₹15.'}),
-egmore:P({sig:1,name:'Government Museum, Egmore',lat:13.0697,lng:80.2563,kind:'Museum',what:'India\'s second-oldest museum, best known for its Chola bronzes gallery.',open:'9:30 am–5:30 pm, closed Fridays',entry:15,food:20,tip:'Camera ticket ₹200.'}),
-partha:P({name:'Parthasarathy Temple, Triplicane',lat:13.0538,lng:80.2768,kind:'Temple & old lanes',what:'An ancient Vishnu temple in the heart of Triplicane, walkable from your stay.',open:'Morning and evening darshan, check times',entry:0,food:50,check:true}),
-mylmeals:P({name:'Banana-leaf meals, Mylapore',lat:13.0341,lng:80.2706,kind:'Lunch',what:'Full South Indian meals near the temple tank; Karpagambal Mess is a well-known name.',open:'Check hours',entry:0,food:280,check:true}),
-tripmeals:P({name:'Meals in Triplicane',lat:13.0560,lng:80.2752,kind:'Lunch',what:'Many mess-style places on Triplicane High Road, close to your stay.',open:'Lunch hours',entry:0,food:250}),
-ea:P({sig:1,name:'Express Avenue mall',lat:13.0583,lng:80.2642,kind:'Indoor · rain plan',what:'Big indoor mall with a food court: your dry option if it pours.',open:'Check hours',entry:0,food:300,check:true}),
-santhome:P({sig:1,name:'San Thome Basilica',lat:13.0336,lng:80.2780,kind:'Heritage church',what:'A white neo-Gothic basilica (1896) said to stand over the tomb of St Thomas, with a small museum.',open:'Check visiting hours',entry:0,food:0,check:true}),
-light:P({name:'Marina Lighthouse',lat:13.0400,lng:80.2832,kind:'View from the top',what:'Take the lift up for the whole sweep of Marina Beach and the city.',open:'10 am–1 pm, 3–5 pm, closed Mondays',entry:10,food:0,tip:'Camera ₹20.'}),
-kapali:P({sig:1,name:'Kapaleeshwarar Temple & Mada streets',lat:13.0338,lng:80.2697,kind:'Temple & bazaar',what:'Mylapore\'s great Shiva temple with its tall painted gopuram and tank. The Mada streets around it sell flowers, brass and hot bajji.',open:'5 am–12 pm, 4–9:30 pm',entry:0,food:80,tip:'Dress modestly; you\'ll leave footwear outside.'}),
-c1:P({sig:1,name:'Shashank Subramanyam · flute',lat:13.0332,lng:80.2714,kind:'Free concert · 4:30 pm',what:'Bharatiya Vidya Bhavan Main Auditorium, East Mada Street, Mylapore: a two-minute walk from the temple.',open:'4:30 pm, free',entry:0,food:0,tip:'Free entry; go early for a seat.'}),
-c2:P({sig:1,name:'Dr. K. Gayathri · vocal',lat:13.0332,lng:80.2714,kind:'Free concert · 6:45 pm',what:'Same Bhavan auditorium, later in the evening.',open:'6:45 pm, free',entry:0,food:0}),
-c3:P({sig:1,name:'Gayathri Venkataraghavan · vocal',lat:13.0392,lng:80.2545,kind:'Ticketed concert · 4:30 pm',what:'Kartik Fine Arts festival at Narada Gana Sabha, TTK Road, Alwarpet.',open:'4:30 pm, tickets on MDnD',entry:0,food:0,check:true,tip:'Ticket price not listed.'}),
-sunset:P({name:'Sunset on Marina',lat:13.0480,lng:80.2852,kind:'Sunset',what:'The sun sets inland behind the city, so the sky over the sea turns pink. Stroll and snack at the stalls.',open:'Sunset about 5:40 pm',entry:0,food:60}),
-myldinner:P({name:'Dinner in Mylapore',lat:13.0345,lng:80.2690,kind:'Dinner',what:'Tiffin or a dosa near the temple, then the train or an auto home.',open:'Evening',entry:0,food:250}),
-tripdinner:P({name:'Dinner in Triplicane',lat:13.0560,lng:80.2752,kind:'Dinner',what:'Eat close to your stay and turn in early for tomorrow\'s sunrise.',open:'Evening',entry:0,food:250}),
-c4:P({sig:1,name:'Kanyakumari A. · violin',lat:13.0332,lng:80.2714,kind:'Free concert · 10:30 am',what:'Morning concert at Bharatiya Vidya Bhavan, Mylapore.',open:'10:30 am, free',entry:0,food:0}),
-chepalace:P({name:'Chepauk Palace & Triplicane walk',lat:13.0618,lng:80.2795,kind:'Easy heritage walk',what:'The Nawab of Arcot\'s Indo-Saracenic palace (seen from outside), then Triplicane\'s busy lanes.',open:'Exterior only',entry:0,food:50}),
-chlunch:P({name:'Lunch near Chepauk, then leave',lat:13.0560,lng:80.2752,kind:'Lunch & depart',what:'A last meal close to your stay before you head out.',open:'Lunch hours',entry:0,food:250})
+station:P({name:'Puri railway station',lat:19.80763,lng:85.83786,kind:'Arrive by train',what:'The Tapaswini Express from Sambalpur is due at 7:00 am (the Sonepur–Puri train at 6:45 am). Autos and e-rickshaws wait outside; agree the fare first.',open:'Trains arrive early morning',entry:0,food:0,tip:'Not booked from here: these are timetable times, so check your ticket.'}),
+bkstay:P({name:'Breakfast near your stay',lat:19.7946,lng:85.8226,kind:'Breakfast',what:'Tea, puri-sabzi or idli at a stall or café on Sea Beach Road.',open:'Early morning',entry:0,food:150}),
+vitthal:P({name:'Vitthal Kamat',lat:19.79413,lng:85.82091,kind:'Breakfast · pure veg',what:'A pure-veg restaurant on the road behind the beach: dosa, idli and thalis.',open:'Check hours',entry:0,food:250,check:true}),
+kit:P({name:'Race kit pickup',lat:19.78451,lng:85.78609,kind:'Race · collect your bib',what:'Collect your bib and timing chip for the 3 km run. Pickup runs Fri 11 and Sat 12 Dec, 9 am to 5 pm (official site). The venue isn\'t published, so check your race message; it\'s pinned at Taj Puri, the race-day venue, as my guess.',open:'Fri 11 and Sat 12 Dec, 9 am–5 pm',entry:0,food:0,check:true,tip:'Carry your registration confirmation and a photo ID.'}),
+jagannath:P({name:'Shree Jagannath Temple',lat:19.80494,lng:85.81794,kind:'Temple · darshan',what:'The great 12th-century temple of Lord Jagannath on Bada Danda, Grand Road.',open:'Listed 4:30 am–11:30 pm; darshan times vary through the day',entry:0,food:0,check:true,tip:'No phones, cameras, leather or footwear inside; leave them at your stay or the counters. Entry is for Hindus only, per the temple\'s rule.'}),
+anandabazar:P({name:'Ananda Bazar, Mahaprasad',lat:19.80534,lng:85.81819,kind:'Lunch · temple Mahaprasad',what:'The temple\'s own food market inside the complex: rice, dal, dalma and sweets cooked in earthen pots.',open:'Listed 5:30 am–11 pm',entry:0,food:200,check:true,tip:'Price is my guess; pay at the stalls.'}),
+dalma:P({name:'Dalma, VIP Road',lat:19.80885,lng:85.83218,kind:'Lunch · Odia thali',what:'Odia home-style food: dalma, santula, fish curry and thalis.',open:'12–4 pm, 7–10 pm',entry:0,food:350}),
+wildgrass:P({name:'Wildgrass',lat:19.80198,lng:85.83183,kind:'Garden restaurant',what:'A leafy garden restaurant with Odia and seafood dishes.',open:'11 am–11 pm',entry:0,food:400}),
+amo:P({name:'Amo Odisha, near Taj',lat:19.78277,lng:85.78196,kind:'Lunch · Odia, book first',what:'Odia dishes near the race venue. Needs a reservation.',open:'12:30–3 pm, 7:30–10:30 pm',entry:0,food:600,tip:'Book a table first.'}),
+seagull:P({name:'Seagull Thali',lat:19.79347,lng:85.81900,kind:'Dinner · thali',what:'Simple thalis a short walk from your stay.',open:'8 am–10:30 pm',entry:0,food:250}),
+bluesunset:P({name:'Blue Flag Beach (Golden Beach)',lat:19.79650,lng:85.83131,kind:'Sunset · clean beach',what:'Puri\'s Blue Flag certified stretch: clean sand, lifeguard posts and a walkway. An easy walk on race eve, no running.',open:'5:30 am–8 pm, small entry fee',entry:20,food:50,tip:'Entry fee is small; the exact amount is my guess.'}),
+bluesunrise:P({name:'Sunrise at Blue Flag Beach',lat:19.79650,lng:85.83131,kind:'Sunrise · beach',what:'Watch the sun come up over the Bay of Bengal on your last morning.',open:'Opens 5:30 am',entry:20,food:30}),
+swarga:P({name:'Swargadwar beach & market',lat:19.79311,lng:85.81730,kind:'Evening beach walk',what:'The busy, sacred end of the beach, with stalls selling shells, sweets and snacks along the road.',open:'Open all day',entry:0,food:80}),
+swargarise:P({name:'Sunrise at Swargadwar',lat:19.79311,lng:85.81730,kind:'Sunrise · beach',what:'Fishing boats come in at first light; a closer, busier beach.',open:'Open all day',entry:0,food:30}),
+race:P({name:'Puri Coastal Marathon · your 3 km',lat:19.78451,lng:85.78609,kind:'Race morning',what:'OMC Puri Coastal Marathon, Sun 13 Dec, run by Odisha Tourism and OMC. Taj Puri Resort & Spa is the race-day venue per the official site; other reports put the start at Blue Flag Beach. Your start time isn\'t published, so check your race message or SMS.',open:'Start time to confirm',entry:0,food:0,check:true,tip:'Already registered and paid. Light snack 90 minutes before; be there 45 minutes before your start.'}),
+postrace:P({name:'Post-race breakfast',lat:19.78451,lng:85.78609,kind:'Breakfast · included',what:'Your entry includes a post-race breakfast at the venue (official site).',open:'After the race',entry:0,food:0}),
+raghurajpur:P({name:'Raghurajpur crafts village',lat:19.88553,lng:85.82529,kind:'Crafts village',what:'A heritage village of painters: pattachitra, palm-leaf etching and masks, painted on the house walls.',open:'Daytime; artists work from home',entry:0,food:0,tip:'Buy straight from the artists if you like; prices vary.'}),
+konark:P({name:'Konark Sun Temple',lat:19.88765,lng:86.10017,kind:'Heritage · UNESCO site',what:'The 13th-century temple built as the Sun god\'s chariot, with 24 carved stone wheels. About 35 km up Marine Drive.',open:'Sunrise to sunset',entry:40,food:50,tip:'Tickets ₹40 at the counter, ₹35 online (ASI).'}),
+chandrabhaga:P({name:'Chandrabhaga Beach',lat:19.86617,lng:86.11545,kind:'Beach stop',what:'A wide, quiet beach 3 km from the temple.',open:'Open all day',entry:0,food:50}),
+stationback:P({name:'Puri station: train home',lat:19.80763,lng:85.83786,kind:'Leave by train',what:'The Tapaswini Express leaves at 8:00 pm daily and is due in Sambalpur at 3:50 am (timetable). Not booked from here.',open:'Leaves 8:00 pm',entry:0,food:0,tip:'Morning option: train 18407 leaves 7:00 am, due 1:20 pm.'})
 };
 const META={
 stay:{ic:'home',best:'Back here to shower, rest and charge your phone.'},
-marina:{ic:'sunrise',out:1,beach:1,best:'Leave by 5:30 am and be on the sand by 5:45. First light is about 5:53 and the sun clears the sea at about 6:16 (Thu) or 6:17 (Fri). Walk or run until about 7:15, before the heat builds.'},
-elliots:{ic:'sunrise',out:1,beach:1,best:'Be there by 5:45 am. First light about 5:54, sunrise about 6:17. The walkway is busy with joggers from 6.'},
-nagpark:{ic:'park',out:1,best:'Early morning, when the walking track is cool and shaded.'},
-ashta:{ic:'temple',best:'Right after sunrise, before the beach-side crowd arrives.'},
-ratna:{ic:'food',best:'Around 7:30 am, after your walk, while the idlis are freshest.'},
-rayar:{ic:'food',best:'As early as you can; it is a small room and items run out.'},
-murugan:{ic:'food',best:'7:30 to 8 am, before office-goers fill it.'},
-fort:{ic:'fort',best:'Arrive at 10 am, give it two hours, and be done by noon before the midday heat. Thursday only: it shuts on Fridays.'},
-egmore:{ic:'museum',best:'Opens 9:30 am; allow two hours for the bronze gallery. Thursday only: closed Fridays.'},
-partha:{ic:'temple',best:'Morning, before the noon closing.'},
-mylmeals:{ic:'food',best:'Lunch is served from about noon; 1 pm is a good time.'},
-tripmeals:{ic:'food',best:'1 pm.'},
-ea:{ic:'shop',best:'Any time it pours; it is all indoors.'},
-santhome:{ic:'church',best:'Mid-afternoon, after lunch, when it is quiet inside.'},
-light:{ic:'light',out:1,best:'In the 10 am to 1 pm or 3 to 5 pm windows. Clear mornings give the best view.'},
-kapali:{ic:'temple',best:'Be at the gate at 4 pm when it reopens for a calm darshan; the lamps and crowds build after 6.'},
-c1:{ic:'music',best:'Reach Bhavan by 4:10 pm to get a good seat; it is free and fills fast.'},
-c2:{ic:'music',best:'Reach by 6:30 pm.'},
-c3:{ic:'music',best:'Book on MDnD first, then reach by 4:15 pm.'},
-sunset:{ic:'sunset',out:1,beach:1,best:'Be on the sand by 5:20 pm; sunset is about 5:41 and the sky glows until about 6:04.'},
-myldinner:{ic:'food',best:'7 pm, after the concert.'},
-tripdinner:{ic:'food',best:'Early dinner, then sleep early for the sunrise.'},
-c4:{ic:'music',best:'Reach by 10:15 am.'},
-chepalace:{ic:'fort',out:1,best:'Mid-morning, a short stroll from your stay.'},
-chlunch:{ic:'food',best:'12:45 pm, leaving time to pack and head out.'}};
+station:{ic:'train',best:'Due 7:00 am. Ask your hotel about early check-in, or leave bags there.'},
+bkstay:{ic:'food',best:'Straight after you drop your bags.'},
+vitthal:{ic:'food',best:'8 to 9 am.'},
+kit:{ic:'run',best:'Go by 10 am Saturday, before the midday heat. Check your race message for the venue first.'},
+jagannath:{ic:'temple',best:'Late morning, after kit pickup. Leave phone, belt and wallet at your stay; carry cash in a cloth pouch.'},
+anandabazar:{ic:'food',best:'Right after darshan, around 1:30 pm.'},
+dalma:{ic:'food',best:'Lunch from noon; 1 pm is a good time.'},
+wildgrass:{ic:'food',best:'Any time; early dinner suits race eve.'},
+amo:{ic:'food',best:'Book a table, then lunch from 12:30 pm.'},
+seagull:{ic:'food',best:'Early dinner, then sleep early.'},
+bluesunset:{ic:'sunset',out:1,beach:1,best:'Be on the sand by 4:45 pm; sunset is about 5:09. Walk only: save your legs for tomorrow.'},
+bluesunrise:{ic:'sunrise',out:1,beach:1,best:'Be there by 5:50 am. First light about 5:49, sunrise about 6:13.'},
+swarga:{ic:'sunset',out:1,beach:1,best:'From about 5 pm, as the stalls light up.'},
+swargarise:{ic:'sunrise',out:1,beach:1,best:'5:45 am to watch the boats come in; sunrise about 6:13.'},
+race:{ic:'run',out:1,best:'Wake 4:15 am, light snack, leave by 4:50 so you\'re at the venue by 5:15 am. Adjust once you know your start time.'},
+postrace:{ic:'food',best:'Straight after you finish; drink water first.'},
+raghurajpur:{ic:'shop',out:1,best:'Mid-afternoon, after a rest.'},
+konark:{ic:'fort',out:1,best:'Leave Puri by 9 am, be there by 10, and give it 90 minutes before the midday sun.'},
+chandrabhaga:{ic:'park',out:1,beach:1,best:'Just before lunch, on the way back.'},
+stationback:{ic:'train',best:'Be at the station by 7:30 pm for the 8 pm train.'}};
 STAY.ic='home';Object.keys(META).forEach(k=>Object.assign(k==='stay'?STAY:PLACES[k],META[k]));
 const g=(m,t,c,n)=>({m,t,c,n:n||0});
 const DAYS=[
-{id:'d1',label:'Thu 3 Dec',slots:[
- {t:'5:55 am',tag:'sunrise',opts:[['marina',[g('Walk','15 min, about 1 km','Free')]],['elliots',[g('Auto or cab','25 min, about 7 km','~₹200',200)]],['nagpark',[g('MRTS Chepauk → Thirumayilai','10 min + 8 min walk','₹5–10',10)]]]},
- {t:'7:30 am',opts:[['ratna',[g('Walk','10 min','Free')]],['rayar',[g('Auto','12 min, about 3 km','~₹80',80)]],['murugan',[g('Auto','20 min','~₹180',180)]]]},
- {t:'8:30 am',home:true,opts:[['stay',[g('Walk','10 min','Free')]]]},
- {t:'10:00 am',opts:[['fort',[g('Auto','12 min, about 3 km','~₹80',80),g('MRTS Chepauk → Chennai Fort','8 min + 15 min walk','₹5–10',10)]],['egmore',[g('Auto','15 min, about 4 km','~₹105',105)]],['partha',[g('Walk','15 min','Free')]]]},
- {t:'1:00 pm',opts:[['mylmeals',[g('MRTS Chennai Fort → Thirumayilai','20 min + 5 min walk','₹5–10',10),g('Auto','25 min, about 7 km','~₹180',180)]],['tripmeals',[g('Auto','15 min','~₹100',100)]],['ea',[g('Auto','15 min','~₹110',110)]]]},
- {t:'2:30 pm',home:true,opts:[['stay',[g('MRTS Thirumayilai → Chepauk','10 min','₹5–10',10)]],['ea',[g('Auto','15 min','~₹110',110)]]]},
- {t:'3:30 pm',opts:[['santhome',[g('MRTS Chepauk → Light House','6 min + 12 min walk','₹5–10',10),g('Auto','12 min','~₹100',100)]],['light',[g('MRTS Chepauk → Light House','6 min + 5 min walk','₹5–10',10)]]]},
- {t:'4:00 pm',opts:[['kapali',[g('Walk','15 min','Free'),g('Auto','5 min','~₹50',50)]],['nagpark',[g('Walk','20 min','Free')]]]},
- {t:'4:30 pm',tag:'music',opts:[['c1',[g('Walk','2 min','Free')]],['c2',[g('Walk','2 min','Free')]],['c3',[g('Auto','12 min','~₹90',90)]],['sunset',[g('Auto','12 min','~₹100',100)]]]},
- {t:'7:00 pm',opts:[['myldinner',[g('Walk','5 min','Free')]],['tripdinner',[g('MRTS Thirumayilai → Chepauk','10 min','₹5–10',10)]]],back:[g('MRTS Thirumayilai → Chepauk','10 min, check late trains','₹5–10',10),g('Auto','15 min, about 4 km','~₹120',120)]}
+{id:'d1',label:'Sat 12 Dec',slots:[
+ {t:'7:00 am',opts:[['station',[g('Train','Tapaswini Express from Sambalpur, due 7:00 am','Your ticket')]]]},
+ {t:'7:45 am',home:true,opts:[['stay',[g('Auto or e-rickshaw','10 min, about 2 km','~₹80, agree first',80)]]]},
+ {t:'8:30 am',opts:[['bkstay',[g('Walk','2 min','Free')]],['vitthal',[g('Walk','5 min','Free')]]]},
+ {t:'10:00 am',opts:[['kit',[g('Auto or cab','15 min, about 4 km','~₹150, agree first',150)]]]},
+ {t:'12:00 pm',opts:[['jagannath',[g('Auto or e-rickshaw','20 min, about 4.5 km','~₹150, agree first',150)]]]},
+ {t:'1:30 pm',opts:[['anandabazar',[g('Walk','Inside the temple complex','Free')]],['dalma',[g('Auto','10 min, about 2 km','~₹80',80)]]]},
+ {t:'2:45 pm',home:true,opts:[['stay',[g('Auto or e-rickshaw','10 min, about 1.5 km','~₹70, agree first',70)]]]},
+ {t:'4:45 pm',opts:[['bluesunset',[g('Walk','12 min along the beach','Free')]],['swarga',[g('Walk','8 min','Free')]]]},
+ {t:'7:00 pm',opts:[['wildgrass',[g('Walk','10 min','Free')]],['seagull',[g('Auto','10 min','~₹80',80)]]],back:[g('Auto or e-rickshaw','10 min, about 1.5 km','~₹70, agree first',70)]}
 ]},
-{id:'d2',label:'Fri 4 Dec',slots:[
- {t:'5:45 am',tag:'sunrise',opts:[['elliots',[g('Auto or cab','25 min, about 7 km','~₹200',200)]],['marina',[g('Walk','15 min','Free')]],['nagpark',[g('MRTS Chepauk → Thirumayilai','10 min + 8 min walk','₹5–10',10)]]]},
- {t:'6:45 am',opts:[['ashta',[g('Walk','5 min','Free')]],['light',[g('Walk','25 min along the beach','Free')]]]},
- {t:'7:30 am',opts:[['murugan',[g('Walk','10 min','Free')]],['ratna',[g('Auto','25 min','~₹200',200)]]]},
- {t:'8:45 am',home:true,opts:[['stay',[g('Auto','25 min','~₹200',200)]]]},
- {t:'10:30 am',tag:'music',opts:[['c4',[g('MRTS Chepauk → Thirumayilai','10 min + 10 min walk','₹5–10',10),g('Auto','15 min','~₹120',120)]],['light',[g('MRTS Chepauk → Light House','6 min + 5 min walk','₹5–10',10)]],['chepalace',[g('Walk','5 min','Free')]]]},
- {t:'12:45 pm',opts:[['chlunch',[g('MRTS Thirumayilai → Chepauk','10 min','₹5–10',10)]],['mylmeals',[g('Walk','5 min','Free')]]]}
+{id:'d2',label:'Sun 13 Dec · race',slots:[
+ {t:'5:15 am',opts:[['race',[g('Auto or cab','15 min, about 4 km; fix it the night before','~₹150',150)]]]},
+ {t:'7:15 am',opts:[['postrace',[g('Walk','At the venue','Included')]]]},
+ {t:'9:00 am',home:true,opts:[['stay',[g('Auto or cab','15 min, about 4 km','~₹150',150)]]]},
+ {t:'1:00 pm',opts:[['dalma',[g('Auto','10 min, about 2 km','~₹80',80)]],['wildgrass',[g('Walk','12 min','Free')]],['amo',[g('Auto or cab','15 min, about 4.5 km; book a table','~₹150',150)]]]},
+ {t:'3:30 pm',tag:'crafts',opts:[['raghurajpur',[g('Cab','30 min, about 12 km','~₹400 one way',400)]]]},
+ {t:'5:15 pm',opts:[['swarga',[g('Cab back','35 min','~₹400',400)]],['bluesunset',[g('Cab back','35 min','~₹400',400)]]]},
+ {t:'7:30 pm',opts:[['seagull',[g('Walk','5 min','Free')]],['vitthal',[g('Walk','5 min','Free')]]],back:[g('Walk','10 min','Free')]}
+]},
+{id:'d3',label:'Mon 14 Dec',slots:[
+ {t:'5:50 am',tag:'sunrise',opts:[['bluesunrise',[g('Walk','12 min along the beach','Free')]],['swargarise',[g('Walk','8 min','Free')]]]},
+ {t:'7:30 am',opts:[['bkstay',[g('Walk','12 min','Free')]],['vitthal',[g('Walk','15 min','Free')]]]},
+ {t:'9:00 am',opts:[['konark',[g('Cab','About 1 hour, 35 km by Marine Drive','~₹840 one way (app price)',840),g('Bus','1 to 1.5 hours, from near Gundicha Temple','Small fare, check',60)]]]},
+ {t:'11:45 am',opts:[['chandrabhaga',[g('Cab or auto','10 min, about 3 km','~₹100',100)]]]},
+ {t:'1:30 pm',opts:[['dalma',[g('Cab back','About 1 hour','~₹840',840)]],['wildgrass',[g('Cab back','About 1 hour','~₹840',840)]]]},
+ {t:'3:00 pm',home:true,opts:[['stay',[g('Auto','10 min','~₹80',80)]]]},
+ {t:'6:15 pm',opts:[['seagull',[g('Walk','8 min','Free')]],['anandabazar',[g('Auto','10 min','~₹80',80)]]]},
+ {t:'7:20 pm',opts:[['stationback',[g('Auto','15 min, about 3 km','~₹100',100)]]],back:[g('Train','Tapaswini Express 8:00 pm, due Sambalpur 3:50 am','Your ticket')]}
 ]}];
 const EVENTS=[
-['Thu 3','4:30 pm','Shashank Subramanyam, flute','Bharatiya Vidya Bhavan, Mylapore',1],
-['Thu 3','4:30 pm','Gayathri Venkataraghavan, vocal','Narada Gana Sabha, Alwarpet',0],
-['Thu 3','6:45 pm','Dr. K. Gayathri, vocal','Bharatiya Vidya Bhavan, Mylapore',1],
-['Thu 3','6:45 pm','Sridevi Nrithyalaya, dance','Narada Gana Sabha, Alwarpet',0],
-['Fri 4','10:30 am','Kanyakumari A., violin','Bharatiya Vidya Bhavan, Mylapore',1],
-['Fri 4','4:30 pm','Rajhesh Vaidhya, veena','Bharatiya Vidya Bhavan, Mylapore',1],
-['Fri 4','4:45 pm','Ramana Balachandhran, veena','Youth Hostel, Indira Nagar, Adyar',1],
-['Fri 4','6:45 pm','Abhishek Raghuram, vocal','Narada Gana Sabha, Alwarpet',0]];
+['Fri 11 & Sat 12','9 am–5 pm','Race kit pickup','Venue not published: check your race message','Check'],
+['Sun 13','Start to confirm','Your 3 km run, OMC Puri Coastal Marathon','Taj Puri Resort & Spa (race-day venue, official site)','Registered'],
+['Sun 13','After the race','Post-race breakfast','At the venue','Included']];
 const CHECKS=[
-['Rain & heat',[['Compact umbrella','Showers likely both days'],['Light rain jacket or poncho'],['Quick-dry cotton clothes','31°C and humid'],['Floaters or sandals that handle puddles'],['Zip-lock bags for phone and cash'],['Small towel'],['Sunscreen, cap, sunglasses'],['Refillable water bottle']]],
-['Health kit (general)',[['ORS sachets','For heat and sweating'],['Your regular medicines'],['A fever or pain reliever you already use'],['Antacid for rich food'],['Anti-allergy tablet if you get allergies','Damp weather can set it off'],['Mosquito repellent','Rain brings mosquitoes'],['Plasters and antiseptic cream'],['Hand sanitiser and tissues']]],
-['Temples & concerts',[['Modest clothes covering shoulders and knees'],['Slip-on footwear','Shoes come off at temples'],['Light shawl for cold concert halls'],['A small notebook for shayari']]],
-['Money & phone',[['UPI app working, plus ₹500 in small notes','For autos and stalls'],['Power bank and cable'],['Photo ID'],['Your stay address saved, ideally in Tamil too'],['Offline map of Chennai downloaded']]]];
-const HABITS=[['sunrise','Early riser: sunrise walks and runs'],['music','Live music']];
+['Race day (3 km)',[['Running shoes you\'ve already run in'],['Race bib, safety pins and timing chip','From kit pickup'],['Registration message and photo ID'],['Light snack: banana or biscuits','90 minutes before the start'],['Water bottle'],['Light layer for the start','About 18°C at dawn'],['Cap and sunscreen'],['Dry T-shirt and small towel for after']]],
+['Sun & sea',[['Sunscreen, cap, sunglasses','Clear skies, about 31°C by afternoon'],['Light cotton clothes'],['Floaters for the beach'],['Zip-lock bags for phone and cash','Sand and spray'],['Refillable water bottle']]],
+['Health kit (general)',[['ORS sachets','For after the run and the heat'],['Your regular medicines'],['A pain reliever you already use'],['Antacid for rich food'],['Plasters and antiseptic cream','For blisters'],['Mosquito repellent'],['Hand sanitiser and tissues']]],
+['Temple & money',[['Clothes covering shoulders and knees','Jagannath temple'],['No phone, leather belt or wallet inside','Leave them at your stay'],['Cloth pouch with cash for the temple'],['UPI working, plus ₹500 in small notes','Autos and stalls'],['Power bank and cable'],['Train tickets saved on the phone'],['Your stay\'s address in Odia']]]];
+const HABITS=[['sunrise','Early riser: sunrise on the beach'],['crafts','Side trip: Raghurajpur crafts village']];
 
 /* ---------- state ---------- */
-const KEY='yatra.chennai.v1';
+const KEY='yatra.puri.v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
-const fresh=()=>({day:0,cur:0,habits:{sunrise:true,music:true},checks:{},spent:[],lang:'English',offSeen:0,
+const fresh=()=>({day:0,cur:0,habits:{sunrise:true,crafts:true},checks:{},spent:[],lang:'English',offSeen:0,
   plan:DAYS.map(d=>d.slots.map((s,i)=>({k:i,sel:0,done:false})))});
-let S=store.get()||window.__MS||fresh();S.taste=S.taste||{sunrise:{s:2,told:1},music:{s:2,told:1},museum:{s:2,told:1}};
+let S=store.get()||window.__MS||fresh();S.taste=S.taste||{run:{s:2,told:1}};
 S.mine=S.mine||{};for(const k in S.mine)PLACES[k]=S.mine[k];
 const save=()=>store.set(S);
 const place=k=>k==='stay'?STAY:PLACES[k];
@@ -538,35 +536,33 @@ const sel=x=>x.slot.opts[x.p.sel]||x.slot.opts[0];
 
 /* ---------- map ---------- */
 const svg=document.getElementById('map');const NS='http://www.w3.org/2000/svg';
-const X=lng=>(lng-80.18)*9740, Y=lat=>(13.12-lat)*10000;
+const X=lng=>(lng-85.70)*9410, Y=lat=>(19.95-lat)*10000;
 const pts=a=>a.map(([la,ln])=>X(ln).toFixed(1)+','+Y(la).toFixed(1)).join(' ');
-const COAST=[[13.12,80.302],[13.10,80.299],[13.085,80.2935],[13.078,80.2915],[13.070,80.2895],[13.06,80.2880],[13.05,80.2866],[13.04,80.2851],[13.032,80.2831],[13.025,80.2813],[13.016,80.2796],[13.010,80.2784],[13.0,80.2760],[12.99,80.2732],[12.97,80.2696],[12.95,80.266]];
-const COOUM=[[13.0703,80.2893],[13.0712,80.2840],[13.0725,80.2790],[13.0735,80.2740],[13.0745,80.2690],[13.0760,80.2630],[13.0770,80.2560],[13.0790,80.2480],[13.0800,80.2350],[13.0790,80.2200]];
-const ADYAR=[[13.0130,80.2789],[13.0138,80.2740],[13.0150,80.2690],[13.0158,80.2640],[13.0168,80.2580],[13.0190,80.2500],[13.0200,80.2400],[13.0170,80.2250],[13.0150,80.2100]];
-const ROADS=[[[13.0795,80.2866],[13.070,80.2850],[13.06,80.2838],[13.05,80.2825],[13.04,80.2810],[13.033,80.2793],[13.025,80.2780],[13.016,80.2772]],
-[[13.0800,80.2795],[13.0700,80.2730],[13.0620,80.2650],[13.0530,80.2560],[13.0420,80.2470],[13.0300,80.2400],[13.0150,80.2330]],
-[[13.0472,80.2818],[13.0445,80.2700],[13.0420,80.2580],[13.0400,80.2480]],
-[[13.0420,80.2580],[13.0300,80.2560],[13.0150,80.2530],[13.0050,80.2560],[13.0000,80.2650]]];
-const MRTS=[['Chennai Beach',13.0920,80.2905],['Chennai Fort',13.0840,80.2830],['Park Town',13.0780,80.2760],['Chintadripet',13.0705,80.2755],['Chepauk',13.0632,80.2808],['Triplicane',13.0545,80.2790],['Light House',13.0415,80.2788],['Mundagakanni Amman Koil',13.0357,80.2745],['Thirumayilai',13.0333,80.2678],['Mandaveli',13.0250,80.2640],['Greenways Road',13.0170,80.2590],['Kotturpuram',13.0080,80.2550]];
-const AREAS=[['TRIPLICANE',13.0555,80.2700],['MYLAPORE',13.0300,80.2620],['EGMORE',13.0760,80.2530],['BESANT NAGAR',12.9960,80.2620],['GEORGE TOWN',13.0930,80.2780],['ALWARPET',13.0360,80.2500]];
+const COAST=[[19.55,85.20],[19.65,85.42],[19.735,85.62],[19.755,85.70],[19.770,85.750],[19.7785,85.775],[19.7815,85.787],[19.785,85.800],[19.7885,85.810],[19.7910,85.818],[19.7930,85.826],[19.7948,85.833],[19.7985,85.845],[19.805,85.865],[19.814,85.890],[19.825,85.920],[19.837,85.960],[19.847,86.000],[19.855,86.040],[19.861,86.080],[19.8645,86.117],[19.872,86.160],[19.885,86.230],[19.95,86.40],[20.10,86.62]];
+const COOUM=[];
+const ADYAR=[];
+const ROADS=[[[19.7835,85.7860],[19.7880,85.7995],[19.7915,85.8115],[19.7945,85.8220],[19.7968,85.8315],[19.8000,85.8430]],
+[[19.8049,85.8179],[19.8075,85.8240],[19.8105,85.8300],[19.8124,85.8362]],
+[[19.8049,85.8179],[19.8010,85.8190],[19.7960,85.8195],[19.7930,85.8180]],
+[[19.8076,85.8379],[19.8040,85.8320],[19.8000,85.8300]],
+[[19.8030,85.8460],[19.8120,85.8700],[19.8230,85.9000],[19.8350,85.9400],[19.8460,85.9800],[19.8555,86.0300],[19.8640,86.0800],[19.8800,86.0960],[19.8877,86.1002]],
+[[19.8124,85.8362],[19.8350,85.8310],[19.8600,85.8270],[19.8855,85.8253],[19.9300,85.8200]]];
+const MRTS=[];
+const AREAS=[['PURI TOWN',19.8150,85.8200],['BALIAPANDA',19.7950,85.8000],['SIPASURUBILI',19.7930,85.7780],['KONARK',19.8960,86.0900],['RAGHURAJPUR',19.8930,85.8130],['MARINE DRIVE',19.8420,85.9550]];
 let vb={x:0,y:0,w:600,h:800};
 function base(){
-  const land=`${pts(COAST)} ${X(80.15)},${Y(12.95)} ${X(80.15)},${Y(13.12)}`;
-  const mrts=MRTS.map(([n,la,ln])=>[la,ln]);
-  let h=`<rect x="-3000" y="-3000" width="9000" height="9000" fill="var(--sea)"/>
+  const land=`${pts(COAST)} ${X(87.20)},${Y(21.20)} ${X(84.60)},${Y(21.20)}`;
+  let h=`<rect x="-30000" y="-30000" width="80000" height="80000" fill="var(--sea)"/>
   <defs><pattern id="wv" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 q15 -8 30 0 t30 0" fill="none" stroke="var(--sea2)" stroke-width="2"/></pattern></defs>
-  <rect x="-3000" y="-3000" width="9000" height="9000" fill="url(#wv)" opacity=".7"/>
+  <rect x="-30000" y="-30000" width="80000" height="80000" fill="url(#wv)" opacity=".7"/>
   <polygon points="${land}" fill="var(--land)"/>
-  <polyline points="${pts(COAST)}" fill="none" stroke="var(--sand)" stroke-width="34" stroke-linejoin="round" transform="translate(-14,0)"/>
+  <polyline points="${pts(COAST)}" fill="none" stroke="var(--sand)" stroke-width="34" stroke-linejoin="round" transform="translate(0,-14)"/>
   <polyline points="${pts(COOUM)}" fill="none" stroke="var(--sea2)" stroke-width="9" stroke-linecap="round"/>
-  <polyline points="${pts(ADYAR)}" fill="none" stroke="var(--sea2)" stroke-width="16" stroke-linecap="round"/>
+  <polyline points="${pts(ADYAR)}" fill="none" stroke="var(--sea2)" stroke-width="9" stroke-linecap="round"/>
   ${ROADS.map(r=>`<polyline points="${pts(r)}" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/>`).join('')}
-  <polyline points="${pts(mrts)}" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="10 6" opacity=".8"/>
-  ${MRTS.map(([n,la,ln])=>`<circle cx="${X(ln)}" cy="${Y(la)}" r="5" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>`).join('')}
   ${AREAS.map(([n,la,ln])=>`<text class="area" x="${X(ln)}" y="${Y(la)}" text-anchor="middle">${n}</text>`).join('')}
-  <text class="area" x="${X(80.297)}" y="${Y(13.03)}" fill="#cfe6ee" style="fill:#cfe6ee" transform="rotate(-80 ${X(80.297)} ${Y(13.03)})">BAY OF BENGAL</text>
-  <text class="area" x="${X(80.258)}" y="${Y(13.0815)}">Cooum</text><text class="area" x="${X(80.247)}" y="${Y(13.024)}">Adyar</text>
-  <g class="mrtsl">${MRTS.map(([n,la,ln])=>`<text class="lbl" data-st x="${X(ln)-8}" y="${Y(la)+4}" text-anchor="end" style="font-size:11px">${n}</text>`).join('')}</g>`;
+  <text class="area" x="${X(85.93)}" y="${Y(19.775)}" fill="#cfe6ee" style="fill:#cfe6ee" transform="rotate(-20 ${X(85.93)} ${Y(19.775)})">BAY OF BENGAL</text>
+  <g class="mrtsl"></g>`;
   return h;
 }
 const BASE=base();
@@ -582,7 +578,9 @@ church:'<path d="M10 2v5M8 4h4M5 18V11l5-4 5 4v7zM9 18v-3h2v3" fill="none" strok
 light:'<path d="M8 18l1-12h2l1 12zM7 6h6M9 3h2v3H9zM3 4l3 1M17 4l-3 1" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 home:'<path d="M3 10l7-6 7 6M5 9v8h10V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
 park:'<path d="M10 18v-6M10 3a5 5 0 0 1 4 8H6a5 5 0 0 1 4-8z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-shop:'<path d="M4 7h12l-1 11H5zM7 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/>'};
+shop:'<path d="M4 7h12l-1 11H5zM7 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+run:'<circle cx="12" cy="3.5" r="2" fill="currentColor"/><path d="M7 18l3-5 3 2v4M10 13l1-5 4 3 3-1M11 8L7 9l-2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+train:'<path d="M5 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 10h14M7 19l1-3M13 19l-1-3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="13" r="1" fill="currentColor"/>'};
 const icon=(k,sz=16)=>`<svg viewBox="0 0 20 20" width="${sz}" height="${sz}" aria-hidden="true" style="vertical-align:-3px">${ICON[k]||ICON.home}</svg>`;
 const tShort=t=>t.replace(' am','a').replace(' pm','p');
 let NODES=[];
@@ -746,7 +744,7 @@ document.getElementById('prev').onclick=()=>step(-1);document.getElementById('ne
 document.addEventListener('keydown',e=>{if(document.getElementById('v-plan').hidden||e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 /* ---------- checklist & events & habits ---------- */
-document.getElementById('events').innerHTML=EVENTS.map(e=>`<div class="evt"><span class="t">${e[0]} · ${e[1]}</span><span><b>${esc(e[2])}</b><br>${esc(e[3])} · ${e[4]?'<span class="free">Free</span>':'Ticketed'}</span></div>`).join('');
+document.getElementById('events').innerHTML=EVENTS.map(e=>`<div class="evt"><span class="t">${e[0]} · ${e[1]}</span><span><b>${esc(e[2])}</b><br>${esc(e[3])} · <span class="free">${esc(e[4])}</span></span></div>`).join('');
 function renderChecks(){document.getElementById('checks').innerHTML=CHECKS.map(([h,items],a)=>`<div class="panel"><h3>${h}</h3>${items.map(([t,s],b)=>{const id=`ck${a}_${b}`;return `<div class="ck"><input type="checkbox" id="${id}" ${S.checks[id]?'checked':''}><label for="${id}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</label></div>`}).join('')}</div>`).join('')}
 renderChecks();
 document.getElementById('checks').addEventListener('change',e=>{if(e.target.id){S.checks[e.target.id]=e.target.checked;save()}});
@@ -763,7 +761,7 @@ tabs.forEach(t=>t.onclick=()=>gotoTab(t.dataset.v));
 
 /* ---------- journal storage (IndexedDB, falls back to memory) ---------- */
 let mem=[];let idb=null;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('yatra-journal',1);r.onupgradeneeded=()=>r.result.createObjectStore('e',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('yatra-journal-puri',1);r.onupgradeneeded=()=>r.result.createObjectStore('e',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
 const tx=(mode,fn)=>new Promise((res,rej)=>{if(!idb)return res(null);try{const t=idb.transaction('e',mode);const r=fn(t.objectStore('e'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}catch(e){res(null)}});
 async function allEntries(){if(idb){const r=await tx('readonly',s=>s.getAll());if(r)return r}return mem}
 async function putEntry(e){if(idb){try{await tx('readwrite',s=>s.put(e));return}catch(err){}}mem=mem.filter(m=>m.id!==e.id).concat(e)}
@@ -794,7 +792,7 @@ let pages=[],pi=0;
 async function buildBook(){const ents=(await allEntries()).sort((a,b)=>a.at-b.at);
   const by={};ents.forEach(e=>{(by[e.stop||'']??=[]).push(e)});
   const photosAll=ents.flatMap(e=>e.photos||[]);
-  pages=[`<div class="page cover"><h2>Chennai</h2><p style="font-size:22px;margin:6px 0 0">3–4 December 2026</p><p style="margin:4px 0 0;opacity:.85">A day and a half by the Bay of Bengal</p></div>`];
+  pages=[`<div class="page cover"><h2>Puri</h2><p style="font-size:22px;margin:6px 0 0">12–14 December 2026</p><p style="margin:4px 0 0;opacity:.85">Three days by the sea, and a 3 km run</p></div>`];
   DAYS.forEach((d,di)=>{const list=stops(di);
     pages.push(`<div class="page"><h2>${d.label}</h2><p>${list.filter(x=>!x.slot.home).map((x,i)=>`${esc(x.slot.t)} — ${esc(place(sel(x)[0]).name)}${x.p.done?' ✓':''}`).join('<br>')}</p></div>`);
     list.forEach(x=>{const es=by[di+':'+x.p.k];if(!es&&!x.p.done)return;if(x.slot.home&&!es)return;
@@ -827,10 +825,10 @@ let closeDlg=function(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
 /* ---------- offline ---------- */
 function offlineDlg(where){const weak=[...new Set(DAYS.flatMap((d,di)=>stops(di).map(x=>place(sel(x)[0])).filter(p=>p.sig).map(p=>p.name.split(',')[0].split(' & ')[0])))];
 openDlg(`<h2 style="padding-right:44px">${where?'Ready for '+esc(where):'Mansooba works offline'}</h2>
-<p><b>Saved on this phone${S.offAt?' at '+hm(S.offAt):''}, both days:</b> the map, every stop card, written directions and fares for each leg, the checklist, weather (IMD forecast issued 1 Dec), SOS numbers with the nearest hospital and police for each stop, the Tamil phrasebook, and your journal and diary. It updates itself whenever you have signal; there's nothing to press.</p>
-${weak.length?`<p><b>Signal can be patchy at:</b> ${esc(weak.join(', '))}. Each of these cards has an offline kit ready: directions, a card to show the driver in Tamil, your stay's address in Tamil, and phrases for that place.</p>`:''}
+<p><b>Saved on this phone${S.offAt?' at '+hm(S.offAt):''}, all three days:</b> the map, every stop card, written directions and fares for each leg, the checklist, weather (meteoblue forecast read 6 Dec), SOS numbers with the nearest hospital and police for each stop, the Odia phrasebook, and your journal and diary. It updates itself whenever you have signal; there's nothing to press.</p>
+${weak.length?`<p><b>Signal can be patchy at:</b> ${esc(weak.join(', '))}. Each of these cards has an offline kit ready: directions, a card to show the driver in Odia, your stay's address in Odia, and phrases for that place.</p>`:''}
 <p><b>Still needs internet:</b> live translation, reading signs with the camera, understanding free-form voice (simple commands like "skip stop 3" still work offline), Google Maps links and the photos link.</p>
-<p><b>Installed app:</b> once Mansooba is installed and opened once with signal, it reopens with no signal too, from its icon. If it isn't installed yet, use Install in the header. For turn-by-turn navigation, Google Maps' own offline map of Chennai helps too.</p>
+<p><b>Installed app:</b> once Mansooba is installed and opened once with signal, it reopens with no signal too, from its icon. If it isn't installed yet, use Install in the header. For turn-by-turn navigation, Google Maps' own offline map of Puri helps too.</p>
 <div class="acts"><button class="pri" data-x>Got it</button></div>`)}
 const net=document.getElementById('net');
 const hm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).replace(' ',' ');
@@ -840,9 +838,9 @@ addEventListener('online',upd);addEventListener('offline',upd);upd();setInterval
 net.onclick=()=>offlineDlg('');
 
 /* ---------- SOS ---------- */
-const NUMS=[['112','All emergencies (police, fire, ambulance), anywhere in India'],['108','Ambulance'],['100','Police'],['101','Fire'],['1091','Women\'s helpline'],['1066','Apollo Hospitals ambulance']];
-const HOSP=[['Government Royapettah Hospital','Westcott Road, Royapettah · emergency department (also listed as 044-28483052)','044-28483051',13.0553,80.2647],['Rajiv Gandhi Government General Hospital','Park Town, next to Chennai Central','044-25305000',13.0808,80.2775]];
-const POL=[['Triplicane (D1)','Near your stay','044-23452655'],['Marina (D5)','Marina Beach','044-23452558'],['Fort (B3)','Fort St George area','044-23452460'],['Mylapore (E1)','Kapaleeshwarar, Bhavan, San Thome','044-23452562'],['Shastri Nagar (J5)','Besant Nagar, Elliot\'s Beach','044-23452598']];
+const NUMS=[['112','All emergencies (police, fire, ambulance), anywhere in India'],['108','Ambulance'],['100','Police'],['101','Fire'],['181','Women helpline'],['6370967100','Puri Police tourist helpline (launched Feb 2021)']];
+const HOSP=[['District Headquarters Hospital, Puri','Medical Square, open 24 hours · call 108 for an ambulance','108',19.81365,85.83112]];
+const POL=[['Sea Beach','Near your stay and the beaches','06752-222025'],['Town','Grand Road, near the temple','06752-222039'],['Konark','By the Sun Temple','06758-236825']];
 const tel=n=>`<a href="tel:${n.replace(/[^0-9+]/g,'')}">${n}</a>`;
 const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 document.getElementById('sosb').onclick=()=>{const x=stops(S.day)[S.cur];const here=x?place(sel(x)[0]):STAY;
@@ -857,8 +855,8 @@ document.getElementById('sosb').onclick=()=>{const x=stops(S.day)[S.cur];const h
 
 /* ---------- budget ---------- */
 S.spent??=[];
-function renderBudget(){const pl=[0,1].map(dayCost),sp=[0,1].map(d=>S.spent.filter(e=>+e.day===d).reduce((a,e)=>a+e.amt,0));
-  const P=pl[0]+pl[1],T=sp[0]+sp[1];document.getElementById('bplan').textContent='₹'+P.toLocaleString('en-IN');document.getElementById('bspent').textContent='₹'+T.toLocaleString('en-IN');
+function renderBudget(){const pl=DAYS.map((_,i)=>dayCost(i)),sp=DAYS.map((_,d)=>S.spent.filter(e=>+e.day===d).reduce((a,e)=>a+e.amt,0));
+  const P=pl.reduce((a,b)=>a+b,0),T=sp.reduce((a,b)=>a+b,0);document.getElementById('bplan').textContent='₹'+P.toLocaleString('en-IN');document.getElementById('bspent').textContent='₹'+T.toLocaleString('en-IN');
   document.getElementById('bbars').innerHTML=DAYS.map((d,i)=>{const pc=pl[i]?Math.min(100,sp[i]/pl[i]*100):0;return `<div class="bar"><span>${d.label}</span><span class="tr"><i class="${sp[i]>pl[i]?'over':''}" style="width:${pc}%"></i></span><span>₹${sp[i]} of ₹${pl[i]}</span></div>`}).join('')+
   (T>P?`<p class="warn">You're ₹${T-P} over the plan.</p>`:T?`<p class="note">₹${P-T} left in the plan.</p>`:'');
   document.getElementById('btab').innerHTML=S.spent.length?'<tr><th>Day</th><th>For</th><th class="n">₹</th><th></th></tr>'+S.spent.map((e,i)=>`<tr><td>${DAYS[e.day].label.split(' ')[0]}</td><td>${esc(e.cat)}${e.note?' · '+esc(e.note):''}</td><td class="n">${e.amt}</td><td class="n"><button class="sm" data-bd="${i}" aria-label="Remove">✕</button></td></tr>`).join(''):'<tr><td class="note">No spends logged yet.</td></tr>'}
@@ -870,9 +868,9 @@ const LANGS=['English','Hindi','Odia','Bengali','Telugu','Kannada','Malayalam','
 S.lang??='English';const langEl=document.getElementById('lang');langEl.innerHTML=LANGS.map(l=>`<option ${l===S.lang?'selected':''}>${l}</option>`).join('');langEl.onchange=()=>{S.lang=langEl.value;save()};
 
 /* ---------- phrasebook & etiquette ---------- */
-const PHR=[['வணக்கம்','Vanakkam','Hello / greetings','नमस्ते'],['நன்றி','Nandri','Thank you','धन्यवाद'],['மன்னிக்கவும்','Mannikkavum','Sorry / excuse me','माफ़ कीजिए'],['ஆமாம் / இல்லை','Aamaam / Illai','Yes / No','हाँ / नहीं'],['எனக்கு தமிழ் தெரியாது','Enakku Tamizh theriyaadhu','I don\'t know Tamil','मुझे तमिल नहीं आती'],['ஆங்கிலம் பேசுவீர்களா?','Aangilam pesuveengalaa?','Do you speak English?','क्या आप अंग्रेज़ी बोलते हैं?'],['இது எவ்வளவு?','Idhu evvalavu?','How much is this?','यह कितने का है?'],['ரொம்ப விலை அதிகம்','Romba vilai adhigam','Too expensive','बहुत महँगा है'],['மீட்டர் போடுங்க','Meter podunga','Please use the meter','मीटर लगाइए'],['இங்கே நிறுத்துங்க','Inge niruthunga','Stop here','यहाँ रोकिए'],['நேரா / வலது / இடது','Neraa / valadhu / idadhu','Straight / right / left','सीधा / दाएँ / बाएँ'],['___ எங்கே?','___ enge?','Where is ___?','___ कहाँ है?'],['கழிப்பறை எங்கே?','Kazhipparai enge?','Where is the toilet?','शौचालय कहाँ है?'],['தண்ணீர்','Thanneer','Water','पानी'],['காரம் வேண்டாம்','Kaaram vendaam','Not spicy, please','तीखा नहीं'],['ஒரு காபி குடுங்க','Oru kaapi kudunga','One coffee, please','एक कॉफ़ी दीजिए'],['ரொம்ப நல்லா இருக்கு','Romba nallaa irukku','It\'s really good','बहुत अच्छा है'],['உதவி!','Udhavi!','Help!','मदद!'],['மருத்துவமனை','Maruthuvamanai','Hospital','अस्पताल'],['காவல் நிலையம்','Kaaval nilaiyam','Police station','पुलिस थाना']];
-document.getElementById('phr').innerHTML='<tr><th>Tamil</th><th>Say it</th><th>Means</th></tr>'+PHR.map(r=>`<tr><td class="ta">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}<br><span class="note">${r[3]}</span></td></tr>`).join('');
-const ETQ=[['Temples','Leave footwear at the stand outside (a small fee or tip), dress covering shoulders and knees, and don\'t photograph inside the sanctum.'],['Concerts','Silence your phone, and enter or leave between pieces, not during one. Applause is welcome at the end of a piece.'],['Eating','Meals come on a banana leaf; eat with your right hand if you like. Folding the leaf toward you after eating says you enjoyed it.'],['Autos','Agree the fare or ask for the meter before you sit. App autos give a fixed price.'],['Beach','Swimming at Marina is unsafe; enjoy it from the sand. Keep valuables zipped in crowds.'],['Manners','A smile and “Vanakkam” go a long way. Pass money and food with the right hand.']];
+const PHR=[['ନମସ୍କାର','Namaskaara','Hello / greetings','नमस्ते'],['ଧନ୍ୟବାଦ','Dhanyabaada','Thank you','धन्यवाद'],['କ୍ଷମା କରିବେ','Kshyama karibe','Sorry / excuse me','माफ़ कीजिए'],['ହଁ / ନାହିଁ','Han / Naahin','Yes / No','हाँ / नहीं'],['ମୁଁ ଓଡ଼ିଆ ଜାଣେନି','Mun Odia jaane ni','I don\'t know Odia','मुझे ओड़िया नहीं आती'],['ଆପଣ ଇଂରାଜୀ କୁହନ୍ତି କି?','Aapana Ingraaji kuhanti ki?','Do you speak English?','क्या आप अंग्रेज़ी बोलते हैं?'],['ଏହା କେତେ?','Eha kete?','How much is this?','यह कितने का है?'],['ବହୁତ ଦାମ୍','Bahut daam','Too expensive','बहुत महँगा है'],['କେତେ ଭଡ଼ା ନେବେ?','Kete bhadaa nebe?','How much is the fare?','कितना किराया लेंगे?'],['ଏଠି ରଖନ୍ତୁ','Ethi rakhantu','Stop here','यहाँ रोकिए'],['ସିଧା / ଡାହାଣ / ବାମ','Sidhaa / daahaana / baama','Straight / right / left','सीधा / दाएँ / बाएँ'],['___ କେଉଁଠି?','___ keunthi?','Where is ___?','___ कहाँ है?'],['ଶୌଚାଳୟ କେଉଁଠି?','Shauchaalaya keunthi?','Where is the toilet?','शौचालय कहाँ है?'],['ପାଣି','Paani','Water','पानी'],['ରାଗ କମ୍ ଦେବେ','Raaga kam debe','Less spicy, please','तीखा कम'],['ଗୋଟେ ଚା ଦିଅନ୍ତୁ','Gote chaa diantu','One tea, please','एक चाय दीजिए'],['ବହୁତ ଭଲ ଲାଗିଲା','Bahut bhala laagila','It\'s really good','बहुत अच्छा है'],['ସାହାଯ୍ୟ କରନ୍ତୁ!','Saahaajya karantu!','Help!','मदद!'],['ଡାକ୍ତରଖାନା','Daaktarakhaanaa','Hospital','अस्पताल'],['ଥାନା','Thaanaa','Police station','पुलिस थाना']];
+document.getElementById('phr').innerHTML='<tr><th>Odia</th><th>Say it</th><th>Means</th></tr>'+PHR.map(r=>`<tr><td class="ta">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}<br><span class="note">${r[3]}</span></td></tr>`).join('');
+const ETQ=[['Jagannath temple','Phones, cameras, leather items and footwear aren\'t allowed inside; leave them at your stay or the counters outside. Entry is for Hindus only, per the temple\'s rule. Dress covering shoulders and knees.'],['Mahaprasad','The food at Ananda Bazar is the temple\'s blessed offering: eat with your right hand and don\'t waste it.'],['Temple guides','Pandas may offer to guide you for a fee. Agree any fee first, or politely say no.'],['Autos','Puri\'s autos and e-rickshaws don\'t use meters. Agree the fare before you sit; app cabs give a fixed price.'],['Beach','Swim only where lifeguards watch, between the flags, and never after dark: Puri\'s currents are strong. Keep valuables zipped.'],['Manners','A smile and “Namaskaara” go a long way. Pass money and food with the right hand.']];
 document.getElementById('etq').innerHTML=ETQ.map(([h,t])=>`<div class="ck"><span><b>${h}:</b> ${t}</span></div>`).join('');
 
 /* ---------- translate & scan (asks Claude, needs internet) ---------- */
@@ -886,13 +884,13 @@ cu('dictation').then(d=>{DICT=d;if(!d)return;const b=document.getElementById('tm
 document.getElementById('tmic').onclick=()=>{if(!DICT)return;const b=document.getElementById('tmic');if(b.textContent.includes('Stop')){DICT.stop().catch(()=>{});return}DICT.start().catch(()=>{b.hidden=true})};
 let lastTa='';const sayBtn=document.getElementById('tsay');
 const canSay=()=>{try{return 'speechSynthesis' in window}catch(e){return false}};
-sayBtn.onclick=()=>{try{const u=new SpeechSynthesisUtterance(lastTa);u.lang='ta-IN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
-function pickTa(t){const m=t.match(/Tamil:\s*(.+)/);lastTa=m?m[1].trim():'';sayBtn.hidden=!(lastTa&&canSay())}
+sayBtn.onclick=()=>{try{const u=new SpeechSynthesisUtterance(lastTa);u.lang='or-IN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+function pickTa(t){const m=t.match(/Odia:\s*(.+)/);lastTa=m?m[1].trim():'';sayBtn.hidden=!(lastTa&&canSay())}
 document.getElementById('tform').addEventListener('submit',async e=>{e.preventDefault();const txt=document.getElementById('tin').value.trim();if(!txt)return;
   if(!SAMPLE||navigator.onLine===false){tout.textContent='Live translation needs internet. Try the phrasebook below.';return}
   const to=document.getElementById('tdir').value==='to',L=S.lang||'English';
-  const prompt=to?`You help a traveller in Chennai speak to locals. Translate the traveller's words (in ${L} or English) into simple spoken Tamil. Reply in exactly three lines and nothing else:\nTamil: <Tamil script>\nSay it: <pronunciation in plain Latin letters>\nMeaning: <the meaning in ${L}>\n\nTraveller's words:\n${txt}`
-  :`You help a traveller in Chennai understand Tamil. The text below is Tamil (in Tamil script or Latin letters). Reply in exactly three lines and nothing else:\nMeaning: <natural translation in ${L}>\nTamil: <the text in Tamil script>\nSay it: <pronunciation in plain Latin letters>\n\nText:\n${txt}`;
+  const prompt=to?`You help a traveller in Puri, Odisha speak to locals. Translate the traveller's words (in ${L} or English) into simple spoken Odia. Reply in exactly three lines and nothing else:\nOdia: <Odia script>\nSay it: <pronunciation in plain Latin letters>\nMeaning: <the meaning in ${L}>\n\nTraveller's words:\n${txt}`
+  :`You help a traveller in Puri, Odisha understand Odia. The text below is Odia (in Odia script or Latin letters). Reply in exactly three lines and nothing else:\nMeaning: <natural translation in ${L}>\nOdia: <the text in Odia script>\nSay it: <pronunciation in plain Latin letters>\n\nText:\n${txt}`;
   tout.textContent='Translating…';const go=document.getElementById('tgo');go.disabled=true;
   try{const r=await SAMPLE(prompt,{modelTier:'quick',onText:({text})=>{tout.textContent=text}});tout.textContent=r.text;pickTa(r.text)}
   catch(err){tout.textContent=err&&err.code==='not_granted'?'Translation was not allowed in this view. The phrasebook still works.':'Couldn\'t translate just now. Check your connection and try again.'}
@@ -902,7 +900,7 @@ document.getElementById('scan').addEventListener('change',async e=>{const f=e.ta
   sout.textContent='Reading the sign…';
   try{const lim=SAMPLE.limits?await SAMPLE.limits():{images:false};if(!lim||!lim.images){sout.textContent='Reading photos isn\'t available in this view. Try the Google Translate camera link below.';return}
     const url=await shrink(f);if(!url)throw 0;const bin=atob(url.split(',')[1]);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const blob=new Blob([u8],{type:'image/jpeg'});const L=S.lang||'English';
-    const r=await SAMPLE(`This photo was taken by a traveller in Chennai. Read any Tamil (or other) text on the sign, board or menu. Reply in plain text:\nWhat it says: <translation in ${L}>\nTamil text: <the text as written>\nSay it: <pronunciation in Latin letters>\nTip: <one short practical note for the traveller, if useful>\nIf there is no readable text, say so in one line.`,{images:[blob],modelTier:'quick',onText:({text})=>{sout.textContent=text}});
+    const r=await SAMPLE(`This photo was taken by a traveller in Puri, Odisha. Read any Odia (or other) text on the sign, board or menu. Reply in plain text:\nWhat it says: <translation in ${L}>\nOdia text: <the text as written>\nSay it: <pronunciation in Latin letters>\nTip: <one short practical note for the traveller, if useful>\nIf there is no readable text, say so in one line.`,{images:[blob],modelTier:'quick',onText:({text})=>{sout.textContent=text}});
     sout.textContent=r.text}
   catch(err){sout.textContent=err&&err.code==='not_granted'?'Reading photos was not allowed in this view.':'Couldn\'t read that photo just now. Try again, or use the Google Translate camera.'}
   e.target.value=''});
@@ -910,17 +908,17 @@ document.getElementById('scan').addEventListener('change',async e=>{const f=e.ta
 
 /* ---------- routes between nodes ---------- */
 const km2=(a,b)=>km(a,b);
-function nearestSt(p){let best=null;MRTS.forEach(([n,la,ln],i)=>{const d=km(p,{lat:la,lng:ln});if(!best||d<best.d)best={n,i,d}});return best}
+function nearestSt(p){if(!MRTS.length)return null;let best=null;MRTS.forEach(([n,la,ln],i)=>{const d=km(p,{lat:la,lng:ln});if(!best||d<best.d)best={n,i,d}});return best}
 function routeOpts(a,b){const d=Math.max(.2,km(a,b)*1.3);const walk=Math.round(d/4.8*60);
   const sa=nearestSt(a),sb=nearestSt(b);let train=null;
-  if(sa.d<=1.3&&sb.d<=1.3&&sa.i!==sb.i){const n=Math.abs(sa.i-sb.i),w1=Math.round(sa.d*1.3/4.8*60),w2=Math.round(sb.d*1.3/4.8*60),ride=n*3+2;train={t:w1+ride+w2+5,how:`Walk ${w1} min to ${sa.n} station, take the MRTS ${n} stop${n>1?'s':''} to ${sb.n} (about ${ride} min), then walk ${w2} min.`,c:'₹5–10 (check at the counter)'}}
-  const auto=Math.round((50+25*Math.max(0,d-1.8))/10)*10,cabT=Math.round(d/18*60+4);
+  if(sa&&sb&&sa.d<=1.3&&sb.d<=1.3&&sa.i!==sb.i){const n=Math.abs(sa.i-sb.i),w1=Math.round(sa.d*1.3/4.8*60),w2=Math.round(sb.d*1.3/4.8*60),ride=n*3+2;train={t:w1+ride+w2+5,how:`Walk ${w1} min to ${sa.n} station, take the MRTS ${n} stop${n>1?'s':''} to ${sb.n} (about ${ride} min), then walk ${w2} min.`,c:'₹5–10 (check at the counter)'}}
+  const auto=d>12?Math.round(d*21.5/10)*10:Math.round((30+20*Math.max(0,d-1))/10)*10,cabT=Math.round(d>12?d/35*60+10:d/18*60+4);
   return {d,walk:{t:walk,ok:d<=4},train,bus:{t:Math.round(d/12*60+12),ok:d>1.5},cab:{t:cabT,auto}}}
 const autoMin=(a,b)=>{const r=routeOpts(a,b);return r.walk.t<=20?r.walk.t:r.train?Math.min(r.train.t,r.cab.t+5):r.cab.t+5};
 function autoGo(a,b){const r=routeOpts(a,b);const out=[];
   if(r.walk.t<=20)out.push(g('Walk',`${r.walk.t} min, about ${r.d.toFixed(1)} km`,'Free'));
   if(r.train)out.push(g('MRTS train',`about ${r.train.t} min door to door`,'₹5–10',10));
-  out.push(g('Auto (meter estimate)',`${r.cab.t} min, about ${r.d.toFixed(1)} km`,`~₹${r.cab.auto}`,r.walk.t<=20?0:r.cab.auto));
+  out.push(g(r.d>12?'Cab (rough estimate)':'Auto or e-rickshaw (agree first)',`${r.cab.t} min, about ${r.d.toFixed(1)} km`,`~₹${r.cab.auto}`,r.walk.t<=20?0:r.cab.auto));
   if(r.walk.t>20&&r.train){out.unshift(out.splice(1,1)[0])}else if(r.walk.t>20&&!r.train){/* auto first */}
   return out}
 function curatedOk(L,i){const x=L[i];if(x.slot.custom)return false;if(i===0)return x.p.k===0;const pv=L[i-1];return !pv.slot.custom&&pv.p.k===x.p.k-1}
@@ -952,17 +950,17 @@ function scene(ic){const W=520,H=190;const sky={sunrise:['#4a6fa5','#ffc27a'],su
   return h+'</svg>'}
 
 /* ---------- weather alert for a stop ---------- */
-function wxFor(di,p,when){const day=di?'Fri 4 Dec: mostly cloudy with light rain, 23–31°C (IMD forecast issued 1 Dec).':'Thu 3 Dec: partly cloudy, moderate rain or a thunderstorm possible, 23–31°C (IMD forecast issued 1 Dec).';
+function wxFor(di,p,when){const day=['Sat 12 Dec: clear and dry, about 18–31°C','Sun 13 Dec: clear and dry, about 18–31°C, cool at dawn','Mon 14 Dec: clear and dry, about 18–29°C'][di]+' (meteoblue forecast, read 6 Dec).';
   let t=`<b>Weather:</b> ${day}`;
-  if(p.out)t+=' This stop is outdoors: <b>take an umbrella</b> and a cap, and head indoors if you hear thunder.';else if(p===STAY)t+=' Good time to dry off and recharge.';else t+=' Mostly indoors, so it\'s a good place to wait out a shower. Keep the umbrella for the way there.';
-  if(p.beach)t+=' After rain the sea runs rough: stay on the sand, no swimming.';
+  if(p.out)t+=' This stop is outdoors: <b>cap, sunscreen and water</b>, and keep to the shade after 11 am.';else if(p===STAY)t+=' Good time to rest, drink water and recharge.';else t+=' Mostly in the shade, a good break from the sun.';
+  if(p.beach)t+=' Currents are strong: paddle only where lifeguards watch, never after dark.';
   if(p.out){const k=backupFor(di,p,when);if(k){const b=PLACES[k];t+=`<div style="margin-top:8px">If it pours: <b>${esc(b.name.split(',')[0])}</b> is indoors, about ${km(p,b).toFixed(1)} km away. <button class="sm" data-rain="${k}">Swap it in</button></div>`}}
   return t}
 
 /* ---------- stop detail page ---------- */
 async function openStop(i){const L=stops(S.day);const x=L[i];if(!x)return;const p=place(sel(x)[0]);
   const maps='https://www.google.com/maps/search/?api=1&query='+p.lat+'%2C'+p.lng;
-  const pics='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.name+' Chennai');
+  const pics='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.name+' Puri');
   const pos=L.map((y,j)=>`<option value="${j}" ${j===i?'selected':''}>Position ${j+1}</option>`).join('');
   pushView('stop');
   const body=openDlg(`<div class="hero" id="hero">${scene(p.ic)}</div>
@@ -995,10 +993,10 @@ function openRoute(e){const L=stops(S.day);const nodes=nodeList();const A=nodes[
   const fromN=A.home?'your stay':`stop ${A.i+1}, ${a.name}`,toN=B.home?'your stay':`stop ${B.i+1}, ${b.name}`;
   const gm=m=>`https://www.google.com/maps/dir/?api=1&origin=${a.lat}%2C${a.lng}&destination=${b.lat}%2C${b.lng}&travelmode=${m}`;
   const cur=toStop!=null&&curatedOk(L,toStop)?sel(L[toStop])[1]:null;
-  const tabs=[['walk','Walk',r.walk.ok?`<div class="rbig">${r.walk.t} min</div><p>About ${r.d.toFixed(1)} km on foot. Free.${r.walk.t>30?' A long walk in the heat; consider the train or an auto.':''}</p>`:`<div class="rbig">${r.walk.t} min</div><p>About ${r.d.toFixed(1)} km: too far to walk comfortably.</p>`,gm('walking')],
-   ['bus','Bus',r.bus.ok?`<div class="rbig">~${r.bus.t} min</div><p>MTC city buses run along Kamarajar Salai (the beach road), Santhome High Road and Anna Salai. Route numbers change, so check live buses in Google Maps. Fares are small; pay the conductor.</p>`:`<p>Too short a hop for a bus; walk it.</p>`,gm('transit')],
-   ['train','Train / metro',r.train?`<div class="rbig">~${r.train.t} min</div><p>${esc(r.train.how)}</p><p>Fare ${esc(r.train.c)}. Trains on this coastal MRTS line come every 10 to 20 minutes; check late-evening timings.</p>`:`<p>No MRTS or metro station sits close to both ends of this hop.</p>`,gm('transit')],
-   ['cab','Auto / cab',`<div class="rbig">${r.cab.t} min · ~₹${r.cab.auto}</div><p>Auto at the new meter rate (₹50 for the first 1.8 km, then ₹25/km, notified 27 Oct; check it's in force). App autos and cabs quote fixed fares, often a little higher. Ask for the meter or agree the price before you sit.</p>`,gm('driving')]];
+  const tabs=[['walk','Walk',r.walk.ok?`<div class="rbig">${r.walk.t} min</div><p>About ${r.d.toFixed(1)} km on foot. Free.${r.walk.t>30?' A long walk in the sun; consider an auto.':''}</p>`:`<div class="rbig">${r.walk.t} min</div><p>About ${r.d.toFixed(1)} km: too far to walk comfortably.</p>`,gm('walking')],
+   ['bus','Bus',r.bus.ok?`<div class="rbig">~${r.bus.t} min</div><p>Inside Puri, shared autos and e-rickshaws do the bus's job. For Konark, buses leave from near Gundicha Temple and run up Marine Drive. Check live options in Google Maps; fares are small.</p>`:`<p>Too short a hop for a bus; walk it.</p>`,gm('transit')],
+   ['train','Train / metro',r.train?`<div class="rbig">~${r.train.t} min</div><p>${esc(r.train.how)}</p><p>Fare ${esc(r.train.c)}. Trains on this coastal MRTS line come every 10 to 20 minutes; check late-evening timings.</p>`:`<p>No local train runs for hops around Puri.</p>`,gm('transit')],
+   ['cab','Auto / cab',`<div class="rbig">${r.cab.t} min · ~₹${r.cab.auto}</div><p>Puri's autos and e-rickshaws don't use meters, so this is my rough guide: agree the fare before you sit. App cabs quote a fixed fare; for long hops like Konark, Uber listed about ₹840 one way (read 6 Dec).</p>`,gm('driving')]];
   const best=r.walk.t<=15?'walk':r.train&&r.train.t<=r.cab.t+12?'train':'cab';
   const later=toStop!=null?L.slice(toStop+1).map((y,j)=>`<option value="${toStop+1+j}">Stop ${toStop+2+j}: ${esc(place(sel(y)[0]).name)}</option>`).join(''):'';
   pushView('route');
@@ -1029,12 +1027,12 @@ function renderEdit(){const el=document.getElementById('edit');const arr=S.plan[
 
 
 /* ---------- badges: one short fact per stop ---------- */
-const BADGE={fort:'Closes 5p',egmore:'Closes 5:30p',light:'₹10 ticket',c3:'Ticket',kapali:'Shut 12–4',c1:'Free',c2:'Free',c4:'Free',marina:'Free',elliots:'Free',sunset:'Free',nagpark:'Free',santhome:'Free',ashta:'Free',partha:'Free',chepalace:'Free'};
-const closedOn=(di,k)=>di===1&&(k==='fort'||k==='egmore');
-const badgeOf=(di,k)=>closedOn(di,k)?'Shut Fri':BADGE[k]||'';
+const BADGE={race:'Start TBC',kit:'Venue TBC',jagannath:'No phones in',konark:'₹40 ticket',bluesunset:'Small fee',bluesunrise:'Small fee',amo:'Book a table',postrace:'Included',swarga:'Free',swargarise:'Free',chandrabhaga:'Free',raghurajpur:'Free'};
+const closedOn=(di,k)=>false;
+const badgeOf=(di,k)=>closedOn(di,k)?'Shut today':BADGE[k]||'';
 
 /* ---------- taste learning (local only) ---------- */
-const TL={sunrise:'sunrise walks and runs',sunset:'sunsets',food:'local food spots',temple:'temples',music:'live music',museum:'art and museums',fort:'heritage sites',church:'churches',light:'viewpoints',park:'parks and green walks',shop:'malls'};
+const TL={sunrise:'sunrise walks and runs',sunset:'sunsets',food:'local food spots',temple:'temples',music:'live music',museum:'art and museums',fort:'heritage sites',church:'churches',light:'viewpoints',park:'parks and green walks',shop:'crafts and markets',run:'races and runs',train:'train journeys'};
 const tasteOf=ic=>S.taste[ic]?.s||0;
 function learn(ic,d,why){if(!ic||ic==='home'||ic==='mine')return;const t=S.taste[ic]||(S.taste[ic]={s:0});t.s=Math.max(-5,Math.min(5,Math.round((t.s+d)*10)/10));t.why=why;save();renderLearn()}
 function renderLearn(){const el=document.getElementById('learn');if(!el)return;const rows=Object.entries(S.taste).filter(([k,t])=>t.told||Math.abs(t.s)>=1.5).sort((a,b)=>b[1].s-a[1].s);
@@ -1043,7 +1041,7 @@ function renderLearn(){const el=document.getElementById('learn');if(!el)return;c
 
 /* ---------- rain backups ---------- */
 function backupFor(di,p,when){const used=new Set(stops(di).map(x=>sel(x)[0]));
-  const OW={egmore:[[570,1050]],fort:[[540,1020]],kapali:[[300,720],[960,1290]],ea:[[600,1320]],santhome:[[360,1200]],partha:[[360,720],[960,1260]]};const at=t=>t?tmin(t):600;
+  const OW={dalma:[[720,960],[1140,1320]],wildgrass:[[660,1380]],seagull:[[480,1350]],vitthal:[[420,1320]]};const at=t=>t?tmin(t):600;
   const c=Object.keys(OW).filter(k=>!used.has(k)&&!closedOn(di,k)&&OW[k].some(([a,b])=>(at(when)>=a-15&&at(when)<=b-45)));
   c.sort((a,b)=>(km(p,PLACES[a])-tasteOf(PLACES[a].ic)*.6)-(km(p,PLACES[b])-tasteOf(PLACES[b].ic)*.6));return c[0]}
 function replaceWith(x,k){const arr=S.plan[S.day];const j=x.slot.opts.findIndex(o=>o[0]===k);learn(place(sel(x)[0]).ic,-.5,'swap');learn(PLACES[k].ic,1,'swap');
@@ -1051,7 +1049,7 @@ function replaceWith(x,k){const arr=S.plan[S.day];const j=x.slot.opts.findIndex(
   save();render(false)}
 
 /* ---------- timeline strip ---------- */
-const TRIPDATE=['2026-12-03','2026-12-04'];
+const TRIPDATE=['2026-12-12','2026-12-13','2026-12-14'];
 function istNow(){const d=new Date(Date.now()+5.5*3600e3);return {date:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
 function renderTL(){const L=stops(S.day);const bar=document.getElementById('tlbar'),sum=document.getElementById('tlsum');if(!L.length){bar.innerHTML='';sum.textContent='Day by the hour';return}
   const t0=Math.min(300,Math.floor(tmin(L[0].slot.t)/60)*60),t1=Math.max(1260,tmin(L[L.length-1].slot.t)+90),span=t1-t0,pc=m=>((m-t0)/span*100).toFixed(2)+'%';
@@ -1140,7 +1138,7 @@ function youStart(quiet){if(!navigator.geolocation){if(!quiet)vtoast("This brows
   if(youW!==null){if(YOU){const L=stops(S.day);const x=L[S.cur];const ps=[YOU];if(x&&km(YOU,place(sel(x)[0]))<8)ps.push(place(sel(x)[0]));fit(ps,120)}return}
   locb.classList.add('on');locb.setAttribute('aria-pressed','true');let first=true;
   youW=navigator.geolocation.watchPosition(gp=>{const c=gp.coords;YOU={lat:c.latitude,lng:c.longitude,acc:c.accuracy,at:Date.now()};if(!S.youOn){S.youOn=1;save()}
-      if(first){first=false;drawMap();if(km(YOU,STAY)>40){if(!quiet)vtoast("You look far from Chennai, so the map stays on the plan.")}else focusCur()}else drawMap()},
+      if(first){first=false;drawMap();if(km(YOU,STAY)>40){if(!quiet)vtoast("You look far from Puri, so the map stays on the plan.")}else focusCur()}else drawMap()},
     err=>{youOff();if(err&&err.code===1){S.youOn=0;save()}if(!quiet)vtoast(err&&err.code===1?"Location is blocked for Mansooba. Allow it in the browser's site settings, then tap 📍 again.":"Couldn't find you just now. Try again in the open.")},
     {enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
 function youOff(){if(youW!==null)try{navigator.geolocation.clearWatch(youW)}catch(e){}youW=null;YOU=null;locb.classList.remove('on');locb.setAttribute('aria-pressed','false');drawMap()}
@@ -1249,7 +1247,7 @@ function norm(t){t=' '+String(t||'').toLowerCase().replace(/[“”"’]/g,"'").
   return t.replace(/\s+/g,' ').trim()}
 const STOPW=new Set(['the','and','after','before','stop','add','skip','swap','for','with','move','tonight','today','please','then','also','put','into','from','this','that','want','visit','some','there','want','place','more','one','instead','remove','drop','delete','replace','change','switch','show','open','route','plan','trip','have','let','our','your','its','near','time','day','me','my','go','to','a','an','of','in','at','on']);
 const words=s=>String(s).toLowerCase().split(/[^a-z0-9']+/).filter(x=>x.length>2&&!STOPW.has(x));
-const SYNW={sunrise:'beach sunrise sea marina morning run',sunset:'beach sunset sea evening',food:'food eat lunch dinner breakfast meal meals cafe coffee tea tiffin idli dosa snack restaurant',temple:'temple kovil',music:'concert music kutcheri flute show',museum:'museum art gallery',fort:'fort history heritage',church:'church basilica',light:'lighthouse view',park:'park garden walk',home:'home stay hotel room rest',shop:'mall shop shopping',mine:'my spot friends meet'};
+const SYNW={sunrise:'beach sunrise sea golden blue flag morning boats',sunset:'beach sunset sea evening walk',food:'food eat lunch dinner breakfast meal meals cafe coffee tea thali dalma mahaprasad prasad snack restaurant',temple:'temple mandir jagannath darshan',music:'concert music show',museum:'museum art gallery',fort:'heritage history sun konark',church:'church',light:'lighthouse view',park:'beach park garden walk',home:'home stay hotel room rest',shop:'crafts craft village painting pattachitra market shop shopping',run:'race run running marathon kit bib',train:'train station railway',mine:'my spot friends meet'};
 function scoreP(w,p){const own=words(p.name+' '+(p.kind||'')),syn=words(SYNW[p.ic]||'');let s=0;for(const a of w){if(own.includes(a))s+=3;else if(a.length>3&&own.some(h=>h.length>3&&(h.startsWith(a)||a.startsWith(h))))s+=2;else if(syn.includes(a))s+=1}return s}
 function findKey(q){const w=words(q);if(!w.length)return null;let best=null,bs=0.9;const used=new Set(stops(S.day).map(x=>sel(x)[0]));
   for(const k of Object.keys(PLACES)){if(closedOn(S.day,k))continue;const s=scoreP(w,PLACES[k])-(used.has(k)?0.5:0)+tasteOf(PLACES[k].ic)*0.05;if(s>bs){bs=s;best=k}}
@@ -1272,12 +1270,15 @@ function parseClause(c,L){let m;const no=x=>x?L.indexOf(x)+1:0;
   if(m=c.match(/\b(?:move|put|shift|push|bring|take)\s+(.+?)\s+(?:to\s+)?(?:the\s+)?(start|beginning|top|first|end|last|bottom)\b/)){const x=stopRef(L,m[1]);if(!x)return {op:'none',why:`I couldn't find “${m[1]}” in today's stops`};return {op:'move',stop:no(x),after:/start|beginning|top|first/.test(m[2])?0:L.length}}
   if(m=c.match(/\b(?:move|put|shift|push|bring|take)\s+(.+?)\s+(after|before)\s+(.+)$/)){const x=stopRef(L,m[1]),y=stopRef(L,m[3]);if(!x||!y)return {op:'none',why:`I couldn't find “${!x?m[1]:m[3]}” in today's stops`};return {op:'move',stop:no(x),after:m[2]==='after'?no(y):no(y)-1}}
   if(m=c.match(/^(?:go to |visit |do )?(.+?)\s+instead of\s+(.+)$/)){const x=stopRef(L,m[2]),k=findKey(m[1]);if(x&&k)return {op:'swap',stop:no(x),place:k}}
-  if(m=c.match(/\b(?:swap|replace|change|switch)\s+(.+?)\s+(?:for|with|to|into|by)\s+(.+)$/)){const x=stopRef(L,m[1]),k=findKey(m[2]);if(!x)return {op:'none',why:`I couldn't find “${m[1]}” in today's stops`};if(!k)return {op:'none',why:`I don't have “${m[2]}” in Mansooba's Chennai places yet`};return {op:'swap',stop:no(x),place:k}}
+  if(m=c.match(/\b(?:swap|replace|change|switch)\s+(.+?)\s+(?:for|with|to|into|by)\s+(.+)$/)){const x=stopRef(L,m[1]),k=findKey(m[2]);if(!x)return {op:'none',why:`I couldn't find “${m[1]}” in today's stops`};if(!k)return {op:'none',why:`I don't have “${m[2]}” in Mansooba's Puri places yet`};return {op:'swap',stop:no(x),place:k}}
   if(m=c.match(/\b(?:skip|remove|drop|delete|cancel|cut)\s+(.+)$/)||c.match(/\b(?:don't|dont|do not)\s+(?:want to\s+)?(?:go to|visit|do)\s+(.+)$/)){const x=stopRef(L,m[1]);return x?{op:'skip',stop:no(x)}:{op:'none',why:`I couldn't find “${m[1]}” in today's stops`}}
   if(m=c.match(/\b(?:add|include|insert|visit|go to|squeeze in|fit in)\s+(.+)$/)){let what=m[1],after=null;const t2=what.match(/^(.*?)\s+(after|before)\s+(.+)$/);if(t2){what=t2[1];const r=stopRef(L,t2[3]);if(r)after=t2[2]==='after'?no(r):no(r)-1}
-    const k=findKey(what);return k?{op:'add',place:k,after}:{op:'none',why:`I don't have “${what}” in Mansooba's Chennai places yet. To add a spot you're at, say “add my location as ${what}”`}}
-  if(/\b(friday|tomorrow|day 2|second day)\b/.test(c))return {op:'day',day:1};
-  if(/\b(thursday|today|day 1|first day)\b/.test(c))return {op:'day',day:0};
+    const k=findKey(what);return k?{op:'add',place:k,after}:{op:'none',why:`I don't have “${what}” in Mansooba's Puri places yet. To add a spot you're at, say “add my location as ${what}”`}}
+  if(/\b(sunday|race day|day 2|second day)\b/.test(c))return {op:'day',day:1};
+  if(/\b(monday|day 3|third day|last day)\b/.test(c))return {op:'day',day:2};
+  if(/\b(saturday|day 1|first day)\b/.test(c))return {op:'day',day:0};
+  if(/\btomorrow\b/.test(c))return {op:'day',day:Math.min(DAYS.length-1,S.day+1)};
+  if(/\btoday\b/.test(c)){const i=TRIPDATE.indexOf(istNow().date);return {op:'day',day:i<0?S.day:i}}
   if(m=c.match(/\b(?:open|show|details|tell me about)\s+(?:of\s+|for\s+)?(.+)$/)){const x=stopRef(L,m[1]);if(x)return {op:'open',stop:no(x)}}
   return null}
 function ruleParse(raw){const L=stops(S.day);const t=norm(raw);const parts=t.split(/\s*(?:,|;|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b)\s*/).filter(Boolean);
@@ -1303,7 +1304,7 @@ let LASTUNDO=null;
 function vtoast(msg,undo){let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.getElementById('mapwrap').appendChild(el)}
   el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button">Undo</button>':''}`;el.className='show';clearTimeout(el._t);
   if(undo){LASTUNDO={fn:undo,at:Date.now()};el.querySelector('button').onclick=()=>{LASTUNDO=null;undo();el.className=''}};el._t=setTimeout(()=>{el.className=''},7000)}
-const VEX=['play my journey','skip the fort','add my location as Friends meet','move lunch after the temple','swap the beach for the lighthouse','show Friday'];
+const VEX=['play my journey','skip Raghurajpur','add my location as Friends meet','move lunch after the temple','swap the beach for Swargadwar','show race day'];
 function vhelp(out,lead){out.innerHTML=`${esc(lead)}<div class="chips" style="margin-top:8px">${VEX.map(x=>`<button type="button" class="sm" data-vex="${esc(x)}">${esc(x)}</button>`).join(' ')}</div>`;
   out.querySelectorAll('[data-vex]').forEach(b=>b.onclick=()=>{const v=document.getElementById('vtx');if(v)v.value=b.dataset.vex;doVoice(b.dataset.vex)})}
 document.getElementById('vmic').onclick=()=>{micFor='plan';const can=!!DICT&&navigator.onLine!==false;let on=false;if(can){try{DICT.start().catch(()=>{});on=true}catch(e){}}
@@ -1318,13 +1319,13 @@ dlg.addEventListener('close',()=>{if(micFor==='plan'||micFor==='help'){try{DICT&
 let vBusy=false;
 async function doVoice(text){const out=document.getElementById('vout');text=(text||'').trim();if(!text||vBusy)return;vBusy=true;try{
   if(/^\s*(undo|undo (that|it|this|the last (one|change))|cancel (that|it)|go back|put it back|revert( that)?|bring it back)\s*[.!]?\s*$/i.test(text)){const u=LASTUNDO;if(u&&Date.now()-u.at<15*60000){LASTUNDO=null;u.fn();const t=document.getElementById('vtoast');if(t)t.className='';out.textContent='Undone.';speak('Undone.')}else{out.textContent='There is nothing to undo right now.';speak('There is nothing to undo right now.')}return}
-  if(/\b(replay|play ?back|play|show|relive)\b.*\b(day|days|trip|journey|memories|memory book|diary|story|route)\b/i.test(text)&&!/\b(add|take|save|record|capture|skip|remove|swap|move)\b/i.test(text)){vBusy=false;const fri=/\b(friday|fri|day 2|second day|tomorrow)\b/i.test(text),thu=/\b(thursday|thu|day 1|first day|today)\b/i.test(text);closeDlg();setTimeout(()=>startPlay(fri?{day:1}:thu?{day:0}:/\bday\b/i.test(text)?{day:S.day}:{}),350);return}
+  if(/\b(replay|play ?back|play|show|relive)\b.*\b(day|days|trip|journey|memories|memory book|diary|story|route)\b/i.test(text)&&!/\b(add|take|save|record|capture|skip|remove|swap|move)\b/i.test(text)){vBusy=false;const dd=/\b(monday|mon|day 3|third day|last day)\b/i.test(text)?2:/\b(sunday|race day|day 2|second day)\b/i.test(text)?1:/\b(saturday|sat|day 1|first day)\b/i.test(text)?0:-1;closeDlg();setTimeout(()=>startPlay(dd>=0?{day:dd}:/\bday\b/i.test(text)?{day:S.day}:{}),350);return}
   if(/\b(add|take|save|record|capture|click|keep|put)\b.*\b(memory|memories|diary|photo|photos|picture|pictures|pic|selfie|video|voice note)\b/i.test(text)){vBusy=false;quickMem();return}
   const rp=ruleParse(text);
   if(!rp.actions.length&&isQuestion(text)){const a=faqAnswer(text);out.innerHTML=a.html;speak(a.say);return}
   let r=null;
   if(!rp.complete&&SAMPLE&&navigator.onLine!==false){out.textContent='Working on it…';const L=stops(S.day);
-    const prompt=`You edit a one-and-a-half day Chennai trip plan. Today shown: ${DAYS[S.day].label}. Current stops:\n${L.map((x,i)=>`${i+1}. ${place(sel(x)[0]).name} (${x.slot.t})`).join('\n')}\nPlaces you may use (key: name, kind):\n${Object.keys(PLACES).filter(k=>!closedOn(S.day,k)).map(k=>`${k}: ${PLACES[k].name}, ${PLACES[k].kind}`).join('\n')}\nThe traveller likes: ${Object.entries(S.taste).filter(([k,t])=>t.s>=1.5).map(([k])=>TL[k]).join(', ')||'unknown'}.\nThe traveller said: "${text.replace(/"/g,"'")}"\nReply with JSON only: {"say":"one short spoken sentence saying what you changed","actions":[...]}. Actions: {"op":"skip","stop":N} | {"op":"add","place":"key","after":N} (after 0 = first) | {"op":"move","stop":N,"after":M} | {"op":"swap","stop":N,"place":"key"} | {"op":"here","name":"short name","after":N or null} (adds the traveller's current GPS location as a stop; use when they say here, my location, where I am) | {"op":"day","day":0 or 1} | {"op":"open","stop":N} | {"op":"route","stop":N}. Stop numbers are the current ones. Use only keys listed. If they ask for something not listed, pick the closest listed place and say so in "say". If they ask to plan another city or other dates, return no actions and say that a new city needs fresh research, which they can ask Claude for in the chat.`;
+    const prompt=`You edit a three-day Puri race-weekend trip plan (the traveller runs 3 km on Sunday 13 Dec; never drop the race). Today shown: ${DAYS[S.day].label}. Current stops:\n${L.map((x,i)=>`${i+1}. ${place(sel(x)[0]).name} (${x.slot.t})`).join('\n')}\nPlaces you may use (key: name, kind):\n${Object.keys(PLACES).filter(k=>!closedOn(S.day,k)).map(k=>`${k}: ${PLACES[k].name}, ${PLACES[k].kind}`).join('\n')}\nThe traveller likes: ${Object.entries(S.taste).filter(([k,t])=>t.s>=1.5).map(([k])=>TL[k]).join(', ')||'unknown'}.\nThe traveller said: "${text.replace(/"/g,"'")}"\nReply with JSON only: {"say":"one short spoken sentence saying what you changed","actions":[...]}. Actions: {"op":"skip","stop":N} | {"op":"add","place":"key","after":N} (after 0 = first) | {"op":"move","stop":N,"after":M} | {"op":"swap","stop":N,"place":"key"} | {"op":"here","name":"short name","after":N or null} (adds the traveller's current GPS location as a stop; use when they say here, my location, where I am) | {"op":"day","day":0, 1 or 2} | {"op":"open","stop":N} | {"op":"route","stop":N}. Stop numbers are the current ones. Use only keys listed. If they ask for something not listed, pick the closest listed place and say so in "say". If they ask to plan another city or other dates, return no actions and say that a new city needs fresh research, which they can ask Claude for in the chat.`;
     try{const res=await SAMPLE(prompt,{modelTier:'quick'});const j=res.text.slice(res.text.indexOf('{'),res.text.lastIndexOf('}')+1);r=JSON.parse(j);if(r&&Array.isArray(r.actions))r.actions=r.actions.map(a=>a.op==='route'&&a.to&&!a.stop?{...a,stop:a.to}:a)}catch(e){r=null}}
   if(!r||!Array.isArray(r.actions)||!r.actions.length)r=rp;
   if(!r.actions.length){const lead=(rp.why[0]?rp.why[0]+'. ':`I heard “${text}”, but couldn't match it to a change. `)+'Try one of these:';vhelp(out,lead);speak(rp.why[0]||'Sorry, I could not match that to a change.');return}
@@ -1332,7 +1333,7 @@ async function doVoice(text){const out=document.getElementById('vout');text=(tex
   const nm=x=>place(sel(x)[0]).name.split(',')[0];const msgs=[];let openAfter=null,flash=null,changed=false;
   const acts=r.actions.map(a=>({...a,x:ref(a.stop),af:ref(a.after)}));
   for(const a of acts){try{
-    if(a.op==='day'){S.day=a.day?1:0;S.cur=0;save();render(false);fitDay();msgs.push('Showing '+DAYS[S.day].label);changed=true}
+    if(a.op==='day'){S.day=Math.max(0,Math.min(DAYS.length-1,+a.day||0));S.cur=0;save();render(false);fitDay();msgs.push('Showing '+DAYS[S.day].label);changed=true}
     else if(a.op==='skip'&&a.x){msgs.push((a.x.slot.custom?'Removed ':'Skipped ')+nm(a.x));skipStop(a.x);changed=true}
     else if(a.op==='swap'&&a.x&&PLACES[a.place]){msgs.push(`Swapped ${nm(a.x)} for ${PLACES[a.place].name.split(',')[0]}`);replaceWith(a.x,a.place);changed=true}
     else if(a.op==='add'&&PLACES[a.place]){const pos=a.af?arr().indexOf(a.af.p)+1:+a.after===0&&a.after!=null?0:(L[S.cur]?arr().indexOf(L[S.cur].p)+1:arr().length);learn(PLACES[a.place].ic,1,'add');const p={k:'c'+Date.now()+Math.random().toString(36).slice(2,5),custom:1,place:a.place,sel:0,done:false};arr().splice(pos,0,p);save();render(false);flash=p;changed=true;msgs.push(`Added ${PLACES[a.place].name.split(',')[0]}`+(a.af?` after ${nm(a.af)}`:''))}
@@ -1462,49 +1463,54 @@ function stopPlay(quiet){if(!PB.on)return;PB.tok++;cancelAnimationFrame(PB.raf);
   const s=PB.saved;if(s){S.day=s.day;S.cur=s.cur;render(false);vb=s.vb;setVB();if(s.tl)setTL(true)}svg.querySelector('#pbtrav')?.remove()}
 
 /* ---------- offline kit per stop ---------- */
-const TA={marina:'மெரினா கடற்கரை',elliots:'எலியட்ஸ் கடற்கரை, பெசன்ட் நகர்',kapali:'கபாலீஸ்வரர் கோவில், மயிலாப்பூர்',partha:'பார்த்தசாரதி கோவில், திருவல்லிக்கேணி',fort:'புனித ஜார்ஜ் கோட்டை',egmore:'அரசு அருங்காட்சியகம், எழும்பூர்',santhome:'சாந்தோம் தேவாலயம்',light:'கலங்கரை விளக்கம், மெரினா',ashta:'அஷ்டலட்சுமி கோவில், பெசன்ட் நகர்',nagpark:'நாகேஸ்வர ராவ் பூங்கா, மயிலாப்பூர்',c1:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c2:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c4:'பாரதிய வித்யா பவன், மயிலாப்பூர்',c3:'நாரத கான சபா, டி.டி.கே சாலை',sunset:'மெரினா கடற்கரை'};
-const STAY_TA='சேப்பாக்கம் ரயில் நிலையம் அருகில், திருவல்லிக்கேணி, சென்னை';
-const POLXY=[[13.058,80.277],[13.050,80.281],[13.080,80.287],[13.034,80.270],[13.000,80.268]];
-const PHRFOR={temple:[0,11,12],food:[14,15,16],sunrise:[13,6,12],sunset:[13,6,12],park:[13,12,11],music:[0,1,12],museum:[6,5,12],fort:[6,5,12],church:[0,11,12],light:[6,13,12],shop:[6,7,12],home:[0,1,5]};
+const TA={station:'ପୁରୀ ରେଳ ଷ୍ଟେସନ',stationback:'ପୁରୀ ରେଳ ଷ୍ଟେସନ',kit:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',race:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',postrace:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',jagannath:'ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର',anandabazar:'ଆନନ୍ଦ ବଜାର, ଶ୍ରୀମନ୍ଦିର',bluesunset:'ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍ (ଗୋଲ୍ଡେନ ବିଚ୍)',bluesunrise:'ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍ (ଗୋଲ୍ଡେନ ବିଚ୍)',swarga:'ସ୍ୱର୍ଗଦ୍ୱାର',swargarise:'ସ୍ୱର୍ଗଦ୍ୱାର',konark:'କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର',chandrabhaga:'ଚନ୍ଦ୍ରଭାଗା ବେଳାଭୂମି, କୋଣାର୍କ',raghurajpur:'ରଘୁରାଜପୁର କଳାକାର ଗ୍ରାମ'};
+const STAY_TA='ସି ବିଚ୍ ରୋଡ୍, ସ୍ୱର୍ଗଦ୍ୱାର ପାଖରେ, ପୁରୀ';
+const POLXY=[[19.79697,85.82586],[19.80862,85.82283],[19.88909,86.09202]];
+const PHRFOR={temple:[0,11,12],food:[14,15,16],sunrise:[13,6,12],sunset:[13,6,12],park:[13,12,11],music:[0,1,12],museum:[6,5,12],fort:[6,5,12],church:[0,11,12],light:[6,13,12],shop:[6,7,12],home:[0,1,5],run:[13,12,17],train:[11,6,12]};
 function kitFor(i,x,p){const L=stops(S.day);const gl=goFor(S.day,L,i)[0];const from=i?place(sel(L[i-1])[0]).name.split(',')[0]:'your stay';
   const h=HOSP.map(r=>({r,d:km(p,{lat:r[3],lng:r[4]})})).sort((a,b)=>a.d-b.d)[0];const pi=POLXY.map((c,j)=>({j,d:km(p,{lat:c[0],lng:c[1]})})).sort((a,b)=>a.d-b.d)[0].j;
   const ph=[...(PHRFOR[p.ic]||[0,1,12]),8,9].map(n=>PHR[n]).filter(Boolean);
   return `<details class="kit" ${p.sig||navigator.onLine===false?'open':''}><summary><b>Offline kit</b>${p.sig?' · signal can be patchy here':''}</summary>
   <p><b>Getting here from ${esc(from)}:</b> ${gl?`${esc(gl.m)}, ${esc(gl.t)}, ${esc(gl.c)}.`:'see the route tabs.'}</p>
   <div class="best"><b>Show the driver</b><br><span class="ta" style="font-size:20px">${esc(TA[sel(x)[0]]||p.name)}</span><br><span class="note">${esc(p.name)}</span>
-  <hr style="border:0;border-top:1px solid var(--line)"><b>Back to your stay</b><br><span class="ta" style="font-size:18px">${STAY_TA}</span><br><span class="note">Near Chepauk railway station, Triplicane, Chennai</span></div>
+  <hr style="border:0;border-top:1px solid var(--line)"><b>Back to your stay</b><br><span class="ta" style="font-size:18px">${STAY_TA}</span><br><span class="note">Sea Beach Road, near Swargadwar, Puri. Swap in your hotel once you book.</span></div>
   <table class="phr" style="margin-top:8px">${ph.map(r=>`<tr><td class="ta">${r[0]}</td><td><b>${r[1]}</b><br><span class="note">${esc(r[2])}</span></td></tr>`).join('')}</table>
   <p><b>Nearest hospital:</b> ${esc(h.r[0])}, ${esc(h.r[1])}, ${tel(h.r[2])} (${h.d.toFixed(1)} km). <b>Police:</b> ${esc(POL[pi][0])}, ${tel(POL[pi][2])}. <b>Any emergency:</b> ${tel('112')}.</p>
-  <p class="note">Tamil names are my spelling; if someone looks unsure, show the English line too.</p></details>`}
+  <p class="note">Odia names are my spelling; if someone looks unsure, show the English line too.</p></details>`}
 let DL=null;cu('downloads').then(d=>{DL=d}).catch(()=>{});
 async function saveCopy(){const st=JSON.stringify(S).replace(/</g,'\\u003c');const html=SRC.replace('<script>\n{','<script>window.__MS='+st+'<\/script>\n<script>\n{');
-  if(!DL){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Mansooba-Chennai.html';document.body.appendChild(a);a.click();a.remove();return 'ok'}catch(e){return 'no'}}try{await DL.save({filename:'Mansooba-Chennai.html',data:html,mimeType:'text/html'});return 'ok'}catch(e){return 'no'}}
+  if(!DL){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Mansooba-Puri.html';document.body.appendChild(a);a.click();a.remove();return 'ok'}catch(e){return 'no'}}try{await DL.save({filename:'Mansooba-Puri.html',data:html,mimeType:'text/html'});return 'ok'}catch(e){return 'no'}}
 document.getElementById('offb').textContent='Save a spare copy as a file';
 document.getElementById('offb').insertAdjacentHTML('afterend','<p class="note" id="offn">Saves one file with your plan and changes. A spare copy as one file. The installed app already works with no signal. Your journal stays in the app.</p>');
-document.getElementById('offb').onclick=async()=>{const r=await saveCopy();document.getElementById('offn').textContent=r==='ok'?'Saved. Look for Mansooba-Chennai.html in your Downloads and open it when there\'s no signal.':r==='none'?'Saving a file isn\'t available here.':'It wasn\'t saved. Try again.'};
+document.getElementById('offb').onclick=async()=>{const r=await saveCopy();document.getElementById('offn').textContent=r==='ok'?'Saved. Look for Mansooba-Puri.html in your Downloads and open it when there\'s no signal.':r==='none'?'Saving a file isn\'t available here.':'It wasn\'t saved. Try again.'};
 
 
 /* ---------- Help: offline FAQ, answered from this phone ---------- */
-const CHK='checked 2 Dec 2026';
-const SRCS={dt:'DT Next, 22 Jun 2026 (Tamil Nadu Police: 1091 linked to the 112 system)',kt:'KareTrip guide to emergency services in Chennai',cm:'Citizen Matters guide to Chennai helplines',lc:'LiveChennai listings',imd:'IMD Chennai forecast issued 1 Dec 2026',tn:'Tamil Nadu auto fare notification, 27 Oct 2026 (whether it is in force yet is unclear)',pl:'opening hours and fees from public sources',me:'my own calculation for Chennai'};
-const TOPIC={hospital:'hospital doctor ambulance injured injury hurt sick ill accident bleeding medical clinic medicine pharmacy chemist fever',police:'police cop cops theft stolen robbed lost harass harassment complaint',emergency:'emergency sos help urgent danger 112',fire:'fire burning smoke',women:'woman women unsafe harassment',child:'child kid lost',open:'open opening close closing closed timing timings hours time when today',entry:'ticket fee fees entry price cost charge pay free',food:'food eat hungry lunch dinner breakfast snack restaurant coffee tea meal',back:'back home hotel stay return room chepauk address',toilet:'toilet restroom washroom bathroom loo',weather:'rain umbrella weather wet storm thunder hot heat temperature',auto:'auto rickshaw taxi cab fare meter uber ola rapido',dress:'dress wear clothes shoes footwear shorts cover',safety:'safe safety swim swimming sea waves beach water',sun:'sunrise sunset dawn dusk',lang:'tamil language speak say hello thanks phrase',signal:'signal network internet offline data',num:'number numbers call phone dial helpline',near:'nearest near nearby closest around'};
+const CHK='checked 6 Dec 2026';
+const SRCS={dt:'national emergency numbers (112, 108, 100, 101, 181)',kt:'Puri district police contact listing',cm:'national emergency numbers',lc:'Puri police contact listing',imd:'meteoblue forecast for Puri, read 6 Dec 2026',tn:'my rough guide; Puri autos are not metered',pl:'opening hours and fees from public sources',me:'my own calculation for Puri',race:'OMC Puri Coastal Marathon official site',tr:'railway timetable (erail), not booked'};
+const TOPIC={hospital:'hospital doctor ambulance injured injury hurt sick ill accident bleeding medical clinic medicine pharmacy chemist fever',police:'police cop cops theft stolen robbed lost harass harassment complaint',emergency:'emergency sos help urgent danger 112',fire:'fire burning smoke',women:'woman women unsafe harassment',child:'child kid lost',open:'open opening close closing closed timing timings hours time when today',entry:'ticket fee fees entry price cost charge pay free',food:'food eat hungry lunch dinner breakfast snack restaurant coffee tea meal',back:'back home hotel stay return room address',race:'race run running marathon start bib kit pickup 3k 3km breakfast',train:'train trains station railway tapaswini ticket sambalpur',toilet:'toilet restroom washroom bathroom loo',weather:'rain umbrella weather wet storm thunder hot heat temperature',auto:'auto rickshaw taxi cab fare meter uber ola rapido',dress:'dress wear clothes shoes footwear shorts cover',safety:'safe safety swim swimming sea waves beach water',sun:'sunrise sunset dawn dusk',lang:'odia oriya language speak say hello thanks phrase',signal:'signal network internet offline data',num:'number numbers call phone dial helpline',near:'nearest near nearby closest around'};
 const TOPW={};Object.entries(TOPIC).forEach(([t,w])=>w.split(' ').forEach(x=>(TOPW[x]=TOPW[x]||[]).push(t)));
 function buildFAQ(){const F=[];const add=(q,a,topics,src,k)=>F.push({q,a,topics:new Set(topics),src,k:k||null});
   add('What number do I call in an emergency?','Call 112 for any emergency: police, fire or ambulance. It works from any phone in India.',['emergency','police','hospital','fire','num'],SRCS.dt);
   add('What is the ambulance number?','Call 108 for an ambulance (102 is also listed). Or call 112.',['hospital','emergency','num'],SRCS.kt);
   add('What is the police number?','Call 100 for police, or 112.',['police','emergency','num'],SRCS.cm);
   add('What is the fire number?','Call 101 for fire, or 112.',['fire','emergency','num'],SRCS.kt);
-  add('Is there a helpline for women?','Call 1091, the Tamil Nadu Police women and children helpline. It is linked to 112.',['women','police','emergency','num'],SRCS.dt);
+  add('Is there a helpline for women?','Call 181, the women helpline, or 112.',['women','police','emergency','num'],SRCS.dt);
+  add('Is there a tourist helpline?','Puri Police set up a 24-hour tourist helpline, 6370967100 (news report, Feb 2021). For an emergency, call 112.',['police','num'],'Odisha Bytes, 4 Feb 2021');
   add('Is there a helpline for a lost child?','Call 1098, the child helpline.',['child','emergency','num'],SRCS.kt);
   add('Who do I call for trouble at the sea?','Call 1093, the coastal security helpline, or 112.',['safety','emergency','police','num'],SRCS.kt);
-  add('Which big hospitals are near me?','Government Royapettah Hospital, Westcott Road, 044-28483051, is about 2 km from your stay. Rajiv Gandhi Government General Hospital, next to Chennai Central, 044-25305000.',['hospital'],SRCS.kt+'; '+SRCS.lc);
-  add('What is the weather?','Thursday 3 Dec: 23 to 31°C, partly cloudy, moderate rain or a thunderstorm possible. Friday 4 Dec: mostly cloudy with light rain. Carry an umbrella and a cap, and go indoors if you hear thunder.',['weather'],SRCS.imd);
-  add('When are sunrise and sunset?','Sunrise is about 6:16 am on Thursday and 6:17 am on Friday; first light about 23 minutes earlier. Sunset is about 5:41 pm.',['sun'],SRCS.me);
-  add('How much should an auto cost?','By the meter: ₹50 for the first 1.8 km, then ₹25 a km. Ask for the meter, or agree the price before you sit. App autos quote a fixed fare.',['auto'],SRCS.tn);
-  add('How do I get back to my stay?','Show the driver: '+STAY_TA+' (near Chepauk railway station, Triplicane). The MRTS train to Chepauk station also works from Mylapore, Light House and Chennai Fort stations.',['back','auto'],SRCS.pl);
-  add('Where is a toilet?','I could not check toilets. Malls, museums and big temples usually have them. Ask: கழிப்பறை எங்கே? (Kazhipparai enge?)',['toilet'],'not checked');
-  add('How do I say hello and thank you?','Hello: வணக்கம் (Vanakkam). Thank you: நன்றி (Nandri). Please use the meter: மீட்டர் போடுங்க (Meter podunga).',['lang'],'Mansooba phrasebook');
-  add('What should I wear at a temple?','Cover shoulders and knees, leave footwear at the stand outside (a small fee or tip), and don\'t photograph inside the sanctum.',['dress'],'Mansooba etiquette notes');
+  add('Which big hospitals are near me?','District Headquarters Hospital, Puri, near Medical Square, is open 24 hours, about 2.5 km from your stay. For an ambulance call 108.',['hospital'],'hospital listing on Google Maps');
+  add('What is the weather?','Sat 12 to Mon 14 Dec look clear and dry: about 18°C at dawn and 29 to 31°C by afternoon. Mornings are cool, so take a light layer to the race start.',['weather'],SRCS.imd);
+  add('When are sunrise and sunset?','Sunrise is about 6:11 to 6:13 am; first light about 24 minutes earlier. Sunset is about 5:09 pm.',['sun'],SRCS.me);
+  add('How much should an auto cost?','Puri autos and e-rickshaws don\'t use meters. Agree the fare first: short hops in town are often ₹50 to ₹100. App cabs quote a fixed fare; Uber listed Puri to Konark at about ₹840 one way.',['auto'],SRCS.tn);
+  add('How do I get back to my stay?','Show the driver: '+STAY_TA+' (Sea Beach Road, near Swargadwar). Swap this for your hotel\'s name once you book.',['back','auto'],SRCS.pl);
+  add('When does my race start?','Your 3 km start time isn\'t published yet. Check your race message or SMS, or the official site. Be at the venue 45 minutes early with your bib on.',['race'],SRCS.race);
+  add('Where do I collect my race kit?','Kit pickup is Fri 11 and Sat 12 Dec, 9 am to 5 pm. The venue isn\'t published; check your race message. Race day itself is at Taj Puri Resort & Spa.',['race'],SRCS.race);
+  add('Is there breakfast after the race?','Yes, your entry includes a post-race breakfast at the venue.',['race','food'],SRCS.race);
+  add('When is the train home?','Tapaswini Express leaves Puri at 8:00 pm daily and is due in Sambalpur at 3:50 am. Train 18407 leaves at 7:00 am, due 1:20 pm. Neither is booked from here; check your ticket.',['train'],SRCS.tr);
+  add('Where is a toilet?','I could not check toilets. Restaurants, the station and Blue Flag Beach usually have them. Ask: ଶୌଚାଳୟ କେଉଁଠି? (Shauchaalaya keunthi?)',['toilet'],'not checked');
+  add('How do I say hello and thank you?','Hello: ନମସ୍କାର (Namaskaara). Thank you: ଧନ୍ୟବାଦ (Dhanyabaada). How much is the fare?: କେତେ ଭଡ଼ା ନେବେ? (Kete bhadaa nebe?)',['lang'],'Mansooba phrasebook');
+  add('What should I wear at a temple?','Cover shoulders and knees, leave footwear outside, and at Jagannath leave your phone, camera and anything leather behind. Entry there is for Hindus only, per the temple\'s rule.',['dress'],'Mansooba etiquette notes');
   add('Does Mansooba work without signal?','Yes: the map, cards, directions, this Help and SOS all work offline. Voice questions need signal; type instead and I will read the answer aloud.',['signal'],'');
   const seen=new Set();
   Object.keys(PLACES).forEach(k=>{const p=PLACES[k];if(seen.has(p.name))return;seen.add(p.name);const nm=p.name.split(',')[0];const src=SRCS.pl+(p.check?' (not confirmed: check on arrival)':'');
@@ -1512,18 +1518,18 @@ function buildFAQ(){const F=[];const add=(q,a,topics,src,k)=>F.push({q,a,topics:
     add(`Is there a ticket at ${nm}?`,p.entry?`Entry is about ₹${p.entry}.${p.tip?' '+p.tip:''}`:`No entry fee that I found.${p.tip?' '+p.tip:''}`,['entry'],src,k);
     const fd=Object.keys(PLACES).filter(j=>PLACES[j].ic==='food').map(j=>({j,d:km(p,PLACES[j])})).sort((a,b)=>a.d-b.d)[0];
     if(fd)add(`Where can I eat near ${nm}?`,`${PLACES[fd.j].name}, about ${fd.d.toFixed(1)} km away: ${PLACES[fd.j].what}`,['food','near'],SRCS.pl,k);
-    const r=routeOpts(p,STAY);add(`How do I get back from ${nm}?`,`It's about ${r.d.toFixed(1)} km. ${r.walk.t<=20?'Walk it in about '+r.walk.t+' minutes. ':''}${r.train?r.train.how+' ':''}An auto takes about ${r.cab.t} minutes, around ₹${r.cab.auto} by the meter. Show the driver: ${STAY_TA}.`,['back','auto'],SRCS.tn+'; distances '+SRCS.me,k);
+    const r=routeOpts(p,STAY);add(`How do I get back from ${nm}?`,`It's about ${r.d.toFixed(1)} km. ${r.walk.t<=20?'Walk it in about '+r.walk.t+' minutes. ':''}${r.train?r.train.how+' ':''}An auto or cab takes about ${r.cab.t} minutes, roughly ₹${r.cab.auto}; agree it first. Show the driver: ${STAY_TA}.`,['back','auto'],SRCS.tn+'; distances '+SRCS.me,k);
     const h=HOSP.map(x=>({x,d:km(p,{lat:x[3],lng:x[4]})})).sort((a,b)=>a.d-b.d)[0];const pi=POLXY.map((c,j)=>({j,d:km(p,{lat:c[0],lng:c[1]})})).sort((a,b)=>a.d-b.d)[0].j;
     add(`Nearest hospital and police to ${nm}?`,`Hospital: ${h.x[0]}, ${h.x[2]}, about ${h.d.toFixed(1)} km. Police: ${POL[pi][0]} station, ${POL[pi][2]}. Any emergency: 112.`,['hospital','police','near','num'],SRCS.kt+'; '+SRCS.lc,k);
-    if(p.ic==='temple')add(`What should I wear at ${nm}?`,'Cover shoulders and knees, leave footwear at the stand outside (a small fee or tip), and don\'t photograph inside the sanctum.',['dress'],'Mansooba etiquette notes',k);
+    if(p.ic==='temple')add(`What should I wear at ${nm}?`,'Cover shoulders and knees and leave footwear outside. No phones, cameras or leather inside Jagannath.',['dress'],'Mansooba etiquette notes',k);
     if(p.ic==='church')add(`What should I wear at ${nm}?`,'Dress modestly and keep quiet inside, especially during a service.',['dress'],'Mansooba etiquette notes',k);
-    if(p.beach)add(`Is it safe to swim at ${nm}?`,'No. The waves are rough and swimming is unsafe, more so after rain. Enjoy it from the sand and keep valuables zipped. Coastal helpline: 1093.',['safety'],SRCS.kt,k)});
+    if(p.beach)add(`Is it safe to swim at ${nm}?`,'Only where lifeguards watch, between the flags, and never after dark: Puri\'s currents are strong. Coastal helpline: 1093.',['safety'],SRCS.kt,k)});
   return F}
 let FAQ=null;
 const isQuestion=t=>/\?|^(what|where|when|how|is|are|can|which|who|do|does|should|will|nearest|number|call)\b/i.test(t.trim());
 function faqAnswer(text){FAQ=FAQ||buildFAQ();const w=text.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
   const topics=new Set(w.flatMap(x=>TOPW[x]||TOPW[x.replace(/s$/,'')]||[]));
-  const pk=Object.keys(PLACES).find(k=>{const n=PLACES[k].name.toLowerCase().split(/[^a-z']+/).filter(x=>x.length>3&&!['beach','temple','museum','park','street','streets','chennai','road'].includes(x));return n.some(x=>w.includes(x))})||(/beach|marina/.test(text.toLowerCase())?'marina':null);
+  const pk=Object.keys(PLACES).find(k=>{const n=PLACES[k].name.toLowerCase().split(/[^a-z']+/).filter(x=>x.length>3&&!['beach','temple','museum','park','street','streets','puri','road','golden','flag','race','your','train','home','station','sunrise','sunset'].includes(x));return n.some(x=>w.includes(x))})||(/beach|blue flag|golden/.test(text.toLowerCase())?'bluesunset':null);
   const cur=stops(S.day)[S.cur];const ck=cur?sel(cur)[0]:null;
   let best=null,bs=0;FAQ.forEach(f=>{let sc=0;f.topics.forEach(t=>{if(topics.has(t))sc+=3});
     if(f.k){if(pk&&PLACES[f.k].name===PLACES[pk].name)sc+=4;else if(pk)sc-=4;else if(!pk&&ck&&f.k===ck)sc+=.5;else sc-=1}else if(!pk)sc+=1;
@@ -1532,8 +1538,8 @@ function faqAnswer(text){FAQ=FAQ||buildFAQ();const w=text.toLowerCase().split(/[
     S.unans=(S.unans||[]).concat([{q:text.slice(0,200),at:Date.now()}]).slice(-30);save();
     const say=`I'm very sorry, I can't answer that yet because it isn't saved in Mansooba. Please ask a police officer or the staff nearby. For police call 100, for an ambulance 108, and for any emergency 112. The nearest police station is ${POL[pi][0]}, and the nearest big hospital is ${h.x[0]}.`;
     return {say,html:`<b>I'm very sorry, I can't answer that yet.</b> It isn't saved in Mansooba, and I've noted your question so it can be added.<br>Please ask a police officer or the staff nearby. If you need help now:<br>Emergency ${tel('112')} · Police ${tel('100')} · Ambulance ${tel('108')}<br>Nearest police: ${esc(POL[pi][0])} station, ${tel(POL[pi][2])}<br>Nearest big hospital: ${esc(h.x[0])}, ${tel(h.x[2])}<br><span class="note">Sources: ${esc(SRCS.dt)}; ${esc(SRCS.kt)}; ${esc(SRCS.lc)}, ${CHK}.</span>`}}
-  const say=best.a.replace(/[஀-௿]+[஀-௿\s,.?]*/g,'').replace(/\(\s*\)/g,'');
-  return {say,html:`<b>${esc(best.q)}</b><br>${esc(best.a).replace(/(\b0?\d{2,4}[- ]?\d{6,8}\b|\b1[0-9]{2,3}\b)/g,m=>/^(10[0-9]|11[0-9]|1066|1091|1093|1098)$|^0?44/.test(m.replace(/\D/g,''))?tel(m):m)}${best.src?`<br><span class="note">Source: ${esc(best.src)}${best.src==='not checked'?'':', '+CHK}.</span>`:''}`}}
+  const say=best.a.replace(/[଀-୿]+[଀-୿\s,.?]*/g,'').replace(/\(\s*\)/g,'');
+  return {say,html:`<b>${esc(best.q)}</b><br>${esc(best.a).replace(/(\b0?\d{2,4}[- ]?\d{6,8}\b|\b1[0-9]{2,3}\b)/g,m=>/^(10[0-9]|11[0-9]|181|1091|1093|1098)$|^0?675|^6370967100$/.test(m.replace(/\D/g,''))?tel(m):m)}${best.src?`<br><span class="note">Source: ${esc(best.src)}${best.src==='not checked'?'':', '+CHK}.</span>`:''}`}}
 function openHelp(){micFor='help';const body=openDlg(`<h2 style="padding-right:44px">Help</h2><p class="note">Answers come from this phone, so they work without signal. I read each answer aloud too.</p>
   <form id="hf" class="acts" style="flex-wrap:nowrap"><input id="hq" placeholder="Ask, like “nearest hospital?”" style="flex:1;min-width:0" aria-label="Your question"><button class="pri" type="submit">Ask</button>${DICT&&navigator.onLine!==false?'<button type="button" id="hmic">🎤 Ask</button>':''}</form>
   ${navigator.onLine===false?'<p class="note">Voice questions need signal on this phone, so type it. I\'ll still read the answer aloud.</p>':''}

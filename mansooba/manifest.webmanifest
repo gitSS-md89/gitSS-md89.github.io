@@ -1,7 +1,7 @@
 {
   "name": "Mansooba (beta)",
   "short_name": "Mansooba",
-  "description": "A map-first, voice-first trip planner that learns what you like. Beta test build with a Chennai plan inside.",
+  "description": "A map-first, voice-first trip planner that learns what you like. Beta test build with a Puri race-weekend plan inside, and Chennai as a past trip.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
