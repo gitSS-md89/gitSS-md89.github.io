@@ -682,6 +682,7 @@
       </div>
     </div>
 
+    <script src="weather/pins.js"></script>
     <script>
       let weatherLocation = {
         latitude: 12.97194,
@@ -1170,25 +1171,48 @@
         results.classList.add('open');
       }
 
+      // The India Post table is large, so it is fetched only the first time a PIN or village needs it.
+      let pinTablePromise = null;
+      function loadPinTable() {
+        if (!pinTablePromise) {
+          pinTablePromise = new Promise((resolve, reject) => {
+            if (self.VATAAVARAN_PIN_DATA) { resolve(self.VATAAVARAN_PIN_DATA); return; }
+            const script = document.createElement('script');
+            script.src = 'weather/pin-data.js';
+            script.async = true;
+            script.onload = () => {
+              script.onload = script.onerror = null;
+              self.VATAAVARAN_PIN_DATA ? resolve(self.VATAAVARAN_PIN_DATA) : reject(new Error('PIN data missing'));
+            };
+            script.onerror = () => {
+              script.onload = script.onerror = null;
+              script.remove();
+              reject(new Error('PIN data could not load'));
+            };
+            document.head.append(script);
+          }).then(data => VataavaranPins.createTable(data.d, data.t));
+          pinTablePromise.catch(() => { pinTablePromise = null; }); // a later search can try again
+        }
+        return pinTablePromise;
+      }
+
+      async function fetchJsonStatus(url) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch(url, { signal: controller.signal });
+          const body = response.ok ? await response.json() : {};
+          return { status: response.status, body };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function lookupLocations(query) {
         const normalized = query.trim();
         if (normalized.length < 2) return [];
-        if (/^\d{4,6}$/.test(normalized)) {
-          const response = await fetch(`https://api.zippopotam.us/IN/${encodeURIComponent(normalized)}`);
-          if (!response.ok) {
-            if (response.status === 404) return [];
-            throw new Error(`PIN lookup returned ${response.status}`);
-          }
-          const data = await response.json();
-          return data.places.map(place => ({
-            name: place['place name'],
-            detail: `${place.state}, India · PIN ${data['post code']}`,
-            label: `${place['place name']} · ${data['post code']}, ${place.state}, India`,
-            inputLabel: data['post code'],
-            latitude: place.latitude,
-            longitude: place.longitude,
-            timezone: 'Asia/Kolkata'
-          }));
+        if (VataavaranPins.isIndianPin(normalized)) {
+          return VataavaranPins.searchPin(normalized, { fetchJson: fetchJsonStatus, loadTable: loadPinTable });
         }
         const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
         url.search = new URLSearchParams({
@@ -1197,18 +1221,26 @@
           language: 'en',
           format: 'json'
         });
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`Location search returned ${response.status}`);
-        const data = await response.json();
-        return (data.results || []).map(place => ({
-          name: place.name,
-          detail: [place.admin1, place.country].filter(Boolean).join(', '),
-          label: [place.name, place.admin1, place.country].filter(Boolean).join(', '),
-          inputLabel: normalized,
-          latitude: place.latitude,
-          longitude: place.longitude,
-          timezone: place.timezone
-        }));
+        let world;
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`Location search returned ${response.status}`);
+          const data = await response.json();
+          world = (data.results || []).map(place => ({
+            name: place.name,
+            detail: [place.admin1, place.country].filter(Boolean).join(', '),
+            label: [place.name, place.admin1, place.country].filter(Boolean).join(', '),
+            inputLabel: normalized,
+            latitude: place.latitude,
+            longitude: place.longitude,
+            timezone: place.timezone
+          }));
+        } catch (error) {
+          const local = await VataavaranPins.withLocalNames(normalized, [], loadPinTable);
+          if (local.length) return local;
+          throw error;
+        }
+        return VataavaranPins.withLocalNames(normalized, world, loadPinTable);
       }
 
       async function searchLocations(query) {
@@ -1222,8 +1254,8 @@
         try {
           const places = await lookupLocations(normalized);
           if (searchId !== searchSequence) return;
-          if (!places.length && /^\d{4,6}$/.test(normalized)) {
-            showSearchMessage('PIN code not found. Try searching by city name.', true);
+          if (!places.length && VataavaranPins.isIndianPin(normalized)) {
+            showSearchMessage('No place has this PIN code. Check the six digits, or search by town or village name.', true);
             return;
           }
           renderLocationResults(places);
