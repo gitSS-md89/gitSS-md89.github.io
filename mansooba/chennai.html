@@ -203,6 +203,37 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 .pin.flash .fd{animation:fl 1.2s 2}
 @media (prefers-reduced-motion:reduce){.tld,.mapwrap.tlo .tld{transition:none}.you .ring,.pin .pulse,.tr.now .dot{animation:none}}
 .mapwrap.tlo .maplegend{display:none}
+/* progress panel: the whole trip on a winding path, a third of the map's width */
+.tld{width:34%;min-width:116px;max-width:440px}
+.tldh{flex-wrap:wrap;gap:4px;padding:6px 6px 6px 10px}.tldh #tldh{flex:1 1 100%;font-size:13px;line-height:1.3}
+.tldh button{width:38px;min-height:38px}
+.pgbar{flex:1 1 100%;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 4px}.pgbar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .5s}
+.tldl{position:relative;padding:4px 6px 28px 0;overflow-x:hidden}
+.mapwrap.swap #map .pp,.mapwrap.swap #map .ldr{display:none}
+.pgpath{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.pgpath .pd{fill:none;stroke:var(--leaf);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pgpath .pa{fill:none;stroke:var(--mari2);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round;opacity:.95}
+.tld .tr{position:relative;grid-template-columns:44px var(--dc,64px) minmax(0,1fr)}
+.tld .tr time{font-size:12px}
+.tld .tr .dot{justify-self:center;transform:translateX(var(--x,0px));position:relative}
+.tld .tr.cur{background:color-mix(in srgb,var(--mari) 16%,transparent)}
+.tld .tr.miss .dot{border-style:dashed;border-color:var(--mut);color:var(--mut)}
+.tld .leg{grid-template-columns:44px var(--dc,64px) minmax(0,1fr)}.tld .leg::before{display:none}
+.tld .nowl{grid-template-columns:44px 1fr}
+.chip.miss{background:var(--line);color:var(--ink)}
+.tday{display:flex;align-items:baseline;gap:8px;padding:12px 8px 4px 12px;font:700 14px 'Anek Latin',sans-serif;cursor:pointer;position:relative}
+.tday small{font-weight:600;color:var(--mut)}.tday.on span{text-decoration:underline;text-decoration-color:var(--mari);text-underline-offset:4px}
+.tt{display:none;font:600 11px 'Anek Latin',sans-serif;color:var(--mut)}
+.tld.nar .tr{grid-template-columns:var(--dc,44px) minmax(0,1fr);padding:4px 2px}
+.tld.nar .tr time{display:none}.tld.nar .tt{display:block}.tld.nar .tr .tb{padding-left:4px}
+.tld.nar .tn{font-size:13px;padding-top:0}.tld.nar .tk{font-size:11px}
+.tld.nar .leg{grid-template-columns:var(--dc,44px) minmax(0,1fr)}.tld.nar .leg span{grid-column:2;font-size:11px;padding-left:4px}
+.tld.nar .nowl{grid-template-columns:1fr}.tld.nar .nowl span{text-align:left;padding-left:8px}
+.tld.nar .ta .sm{padding:0 8px;font-size:12px;min-height:34px}.tld.nar .tday{font-size:13px;padding-left:8px}
+.mapwrap.swap #map{width:34%;min-width:116px}
+.mapwrap.swap .tld{left:auto;right:0;width:66%;max-width:none;min-width:0;transform:none;visibility:visible;box-shadow:none;border-right:0;border-left:1px solid var(--line)}
+.mapwrap.swap .mapbtns,.mapwrap.swap .maplegend,.mapwrap.swap .tlopen,.mapwrap.swap .tledge,.mapwrap.swap #tlclose{display:none}
+#pgswap[aria-pressed="true"]{background:var(--mari);color:#2a1a00}
 .emenu[hidden]{display:none}
 .altl{display:none}.editing .altl{display:inline}
 .maplegend{transition:opacity .6s}.maplegend.gone{opacity:0;pointer-events:none}
@@ -286,9 +317,9 @@ body.pbbody{overflow:hidden}
     <svg id="map" role="img" aria-label="Map of central Chennai with numbered stops"></svg>
     <div class="ebar" id="ebar"><span>Editing: tap a stop or a line to change it.</span><button class="sm pri" id="edone">Done</button></div>
     <div class="emenu" id="emenu" hidden></div>
-    <button class="tlopen" id="tlopen" aria-expanded="false" aria-controls="tld">☰ Day</button><div class="tledge" id="tledge" aria-hidden="true"></div>
-    <aside class="tld" id="tld" aria-label="The day, top to bottom" aria-hidden="true" inert><div class="tldh"><span id="tldh"></span><button id="tlplay" aria-label="Replay the day with your memories">▶ Replay</button><button id="tlclose" aria-label="Close the timeline">‹</button></div><ol class="tldl" id="tldl"></ol></aside>
-    <div class="mapbtns"><button id="vmic" aria-label="Say a change">🎤</button><button id="locb" aria-label="Show where I am" aria-pressed="false">📍</button><button id="memb" aria-label="Add a photo or memory here">📷</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stops">⤢</button></div>
+    <button class="tlopen" id="tlopen" aria-expanded="false" aria-controls="tld">☰ Trip</button><div class="tledge" id="tledge" aria-hidden="true"></div>
+    <aside class="tld" id="tld" aria-label="Your whole trip, top to bottom" aria-hidden="true" inert><div class="tldh"><span id="tldh"></span><div class="pgbar" aria-hidden="true"><i id="pgbar"></i></div><button id="pgswap" aria-pressed="false" aria-label="Swap map and progress">⇄</button><button id="tlplay" aria-label="Replay the day with your memories">▶</button><button id="tlclose" aria-label="Slide the progress panel away">‹</button></div><ol class="tldl" id="tldl"></ol></aside>
+    <div class="mapbtns"><button id="pgswap2" aria-label="Show progress in the big view">⇄</button><button id="vmic" aria-label="Say a change">🎤</button><button id="locb" aria-label="Show where I am" aria-pressed="false">📍</button><button id="memb" aria-label="Add a photo or memory here">📷</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all stops">⤢</button></div>
     <div class="maplegend" id="mlegend">Tap a dot to focus it. Hold to edit.</div>
   </div>
   <details class="tl" id="tl" open><summary id="tlsum">Day by the hour</summary><div class="tlbar" id="tlbar"></div><div class="tlticks" id="tlticks"></div></details>
@@ -638,7 +669,7 @@ function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   svg.querySelectorAll('.evis').forEach(el=>el.setAttribute('stroke-width',4*k));
   svg.querySelectorAll('.evis2').forEach(el=>el.setAttribute('stroke-width',6*k));
   svg.querySelectorAll('[data-st]').forEach(t=>t.style.display=vb.w<900?'':'none');layoutPins(k)}
-const tlLeft=W=>{const m=document.getElementById('mapwrap');return m&&m.classList.contains('tlo')&&W>=640?Math.min(330,W*.45):0};
+const tlLeft=W=>{const m=document.getElementById('mapwrap'),d=document.getElementById('tld');return m&&m.classList.contains('tlo')&&!m.classList.contains('swap')?((d&&d.offsetWidth)||Math.max(116,W*.34)):0};
 /* only the previous, current and next stops get a label; everything else is a small numbered dot */
 function layoutPins(k){const W=svg.clientWidth||380,H=svg.clientHeight||400;const all=[...svg.querySelectorAll('.pin')];if(!all.length)return;
   const pins=all.filter(el=>el.querySelector('.pp'));
@@ -1100,47 +1131,80 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&editing&&!dlg.open)exitEdit(
 const tld=document.getElementById('tld'),tldl=document.getElementById('tldl'),tlob=document.getElementById('tlopen');
 const tlIsOpen=()=>mapwrap.classList.contains('tlo');
 function setTL(open,user){mapwrap.classList.toggle('tlo',open);tlob.setAttribute('aria-expanded',String(open));tld.setAttribute('aria-hidden',String(!open));tld.inert=!open;
-  if(user){S.tlOpen=open?1:0;save()}
+  if(user){S.pgOpen=open?1:0;save()}
   if(open){renderTLD();const on=tldl.querySelector('.cur')||tldl.querySelector('.now');if(on)try{on.scrollIntoView({block:'center'})}catch(e){}}
-  if(svg.clientWidth>=640)setTimeout(focusCur,open?300:0);else setVB()}
+  setTimeout(()=>{setVB();focusCur();renderTLD()},open?300:0)}
 let MEMC={};
 async function countMem(){try{const es=await allEntries();const c={};es.forEach(e=>{if(!e.stop)return;c[e.stop]=(c[e.stop]||0)+((e.photos&&e.photos.length)||0)+(e.video||e.audio||e.file||e.link?1:0)+(e.text||e.people||e.rating?1:0)});MEMC=c}catch(e){}}
-function renderTLD(){if(!tld)return;const L=stops(S.day);const ni=nowIdx(L),n=istNow(),trip=n.date===TRIPDATE[S.day];
-  document.getElementById('tldh').innerHTML=`<b>${esc(DAYS[S.day].label)}</b>${L.length?` · ${esc(tShort(L[0].slot.t))} to ${esc(tShort(L[L.length-1].slot.t))}`:''}`;
-  if(!L.length){tldl.innerHTML='<li class="empty" style="padding:12px 16px">No stops for this day.</li>';return}
-  let h='',nowPut=!trip;const nowRow=`<li class="nowl" aria-label="Now, ${esc(tfmt(n.min))}"><span>Now ${esc(tShort(tfmt(n.min)))}</span></li>`;
-  L.forEach((x,i)=>{const p=place(sel(x)[0]);const s=tmin(x.slot.t);
-    if(!nowPut&&n.min<s){h+=nowRow;nowPut=true}
-    if(i>0){const g=goFor(S.day,L,i)[0];const gap=Math.max(0,s-tmin(L[i-1].slot.t));h+=`<li class="leg" style="min-height:${Math.round(Math.max(16,Math.min(72,gap*.32)))}px" aria-hidden="true"><span>${g?esc(g.m)+' · '+esc(g.t):''}</span></li>`}
-    const st=x.p.done?'done':i===ni?'now':(ni>=0&&i===ni+1)?'next':'';
-    const chip=st?`<span class="chip ${st}">${st==='done'?'DONE':st==='now'?'NOW':'NEXT'}</span>`:'';
-    const ref=S.day+':'+x.p.k,mc=MEMC[ref]||0,open=i===S.cur||st==='now';const bd=badgeOf(S.day,sel(x)[0]);
-    h+=`<li class="tr ${st}${i===S.cur?' cur':''}${x.slot.home?' home':''}" data-i="${i}" tabindex="0" aria-label="Stop ${i+1}, ${esc(p.name)}, ${esc(x.slot.t)}${st?', '+st:''}">
-      <time>${esc(tShort(x.slot.t))}</time><i class="dot">${x.p.done?'✓':i+1}</i>
-      <div class="tb"><div class="tn">${esc(p.name.split(',')[0])}</div><div class="tk">${chip}${esc(p.kind)}${mc?` · <span class="mc">📷 ${mc} in diary</span>`:''}</div>
-      ${open?`<div class="tx">${p.open&&p.open!=='—'?'Open '+esc(p.open):''}${bd?` · <b>${esc(bd)}</b>`:''}</div>
-      <div class="ta">${x.slot.home?'':`<button class="sm ${x.p.done?'':'pri'}" data-tdone>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-tmem>📷 Add memory</button>`}<button class="sm" data-topen>Details</button></div>`:''}</div></li>`});
-  if(!nowPut&&trip&&n.min>=tmin(L[L.length-1].slot.t))h+=nowRow;
-  tldl.innerHTML=h}
+function nowIdxD(di,L){const n=istNow();if(n.date!==TRIPDATE[di])return -1;for(let i=0;i<L.length;i++){const x=L[i];if(x.p.done||x.slot.home)continue;const e=i<L.length-1?tmin(L[i+1].slot.t):tmin(x.slot.t)+75;if(n.min<e)return i}return -1}
+function renderTLD(){if(!tld)return;const nar=tld.clientWidth>0&&tld.clientWidth<230;tld.classList.toggle('nar',nar);
+  const A=nar?7:16,dc=28+2*A+8;tld.style.setProperty('--dc',dc+'px');
+  const n=istNow();let h='',k=0,tot=0,dn=0;
+  DAYS.forEach((d,di)=>{const L=stops(di);const trip=n.date===TRIPDATE[di],past=!!TRIPDATE[di]&&n.date>TRIPDATE[di];const ni=trip?nowIdxD(di,L):-1;
+    const real=L.filter(x=>!x.slot.home),dd=real.filter(x=>x.p.done).length;tot+=real.length;dn+=dd;
+    h+=`<li class="tday${di===S.day?' on':''}" data-d="${di}" tabindex="0" aria-label="${esc(d.label)}, ${dd} of ${real.length} visited"><span>${esc(d.label)}</span><small>${dd}/${real.length}</small></li>`;
+    if(!L.length){h+='<li class="empty" style="padding:4px 12px;font-size:13px">No stops.</li>';return}
+    let nowPut=!trip;const nowRow=`<li class="nowl" aria-label="Now, ${esc(tfmt(n.min))}"><span>Now ${esc(tShort(tfmt(n.min)))}</span></li>`;
+    L.forEach((x,i)=>{const p=place(sel(x)[0]);const s=tmin(x.slot.t);
+      if(!nowPut&&n.min<s){h+=nowRow;nowPut=true}
+      if(i>0){const g=goFor(di,L,i)[0];const gap=Math.max(0,s-tmin(L[i-1].slot.t));h+=`<li class="leg" style="min-height:${Math.round(Math.max(14,Math.min(56,gap*.22)))}px" aria-hidden="true"><span>${g?esc(g.m)+' · '+esc(g.t):''}</span></li>`}
+      const st=x.p.done?'done':i===ni?'now':(ni>=0&&i===ni+1)?'next':(past&&!x.slot.home)?'miss':'';
+      const chip=st?`<span class="chip ${st}">${st==='done'?(x.p.auto?'VISITED 📍':'VISITED'):st==='now'?'NOW':st==='next'?'NEXT':'NOT VISITED'}</span>`:'';
+      const xo=Math.round(A*Math.sin(k*0.95));k++;
+      const ref=di+':'+x.p.k,mc=MEMC[ref]||0,isCur=di===S.day&&i===S.cur,open=isCur||st==='now';const bd=badgeOf(di,sel(x)[0]);
+      h+=`<li class="tr ${st}${isCur?' cur':''}${x.slot.home?' home':''}" data-d="${di}" data-i="${i}" style="--x:${xo}px" tabindex="0" aria-label="${esc(d.label)}, stop ${i+1}, ${esc(p.name)}, ${esc(x.slot.t)}${st==='miss'?', not visited':st?', '+(st==='done'?'visited':st):''}">
+        <time>${esc(tShort(x.slot.t))}</time><i class="dot">${x.p.done?'✓':i+1}</i>
+        <div class="tb"><div class="tt">${esc(tShort(x.slot.t))}</div><div class="tn">${esc(p.name.split(',')[0])}</div><div class="tk">${chip}${nar?'':esc(p.kind)}${mc?` · <span class="mc">📷 ${mc}</span>`:''}</div>
+        ${open?`<div class="tx">${p.open&&p.open!=='—'&&!nar?(/^(open|due|leaves|listed)/i.test(p.open)?'':'Open ')+esc(p.open):''}${bd?` · <b>${esc(bd)}</b>`:''}</div>
+        <div class="ta">${x.slot.home?'':`<button class="sm ${x.p.done?'':'pri'}" data-tdone>${x.p.done?'Undo':'Done ✓'}</button><button class="sm" data-tmem aria-label="Add a memory">📷</button>`}<button class="sm" data-topen>Details</button></div>`:''}</div></li>`});
+    if(!nowPut&&trip&&n.min>=tmin(L[L.length-1].slot.t))h+=nowRow});
+  document.getElementById('tldh').innerHTML=`<b>Your trip</b> · ${dn} of ${tot} visited`;
+  const pb=document.getElementById('pgbar');if(pb)pb.style.width=(tot?Math.round(dn/tot*100):0)+'%';
+  tldl.innerHTML=h;requestAnimationFrame(drawPgPath)}
+/* the path between stops bends like a real route: covered part solid, the rest dotted */
+function drawPgPath(){const ol=tldl;const old=ol.querySelector('.pgpath');if(old)old.remove();
+  const dots=[...ol.querySelectorAll('.tr .dot')];if(dots.length<2)return;
+  const ob=ol.getBoundingClientRect();const P=dots.map(d=>{const r=d.getBoundingClientRect();return {x:r.left+r.width/2-ob.left+ol.scrollLeft,y:r.top+r.height/2-ob.top+ol.scrollTop,done:d.closest('.tr').classList.contains('done')}});
+  if(P.every(p=>!p.y))return;
+  let last=-1;P.forEach((p,i)=>{if(p.done)last=i});
+  const seg=(a,b,sg)=>{const dy=Math.max(1,b.y-a.y),bend=sg*Math.min(30,10+dy*.18);return ` C${(a.x+bend).toFixed(1)},${(a.y+dy*.38).toFixed(1)} ${(b.x+bend*.6).toFixed(1)},${(b.y-dy*.38).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`};
+  let dD='',dA='';for(let i=1;i<P.length;i++){const c=seg(P[i-1],P[i],i%2?1:-1),m=`M${P[i-1].x.toFixed(1)},${P[i-1].y.toFixed(1)}`;if(i<=last)dD+=m+c;else dA+=m+c}
+  const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','pgpath');sv.setAttribute('width',ol.scrollWidth);sv.setAttribute('height',ol.scrollHeight);sv.setAttribute('aria-hidden','true');
+  sv.innerHTML=`<path class="pa" d="${dA}"/><path class="pd" d="${dD}"/>`;ol.prepend(sv)}
+/* map and progress swap places */
+function setSwap(on,user){mapwrap.classList.toggle('swap',on);if(on&&!tlIsOpen())setTL(true,false);
+  const b=document.getElementById('pgswap');if(b){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Put the map back in the big view':'Show progress in the big view')}
+  if(user){S.swap=on?1:0;save()}setTimeout(()=>{setVB();focusCur();renderTLD()},80)}
+document.getElementById('pgswap').onclick=()=>setSwap(!mapwrap.classList.contains('swap'),true);
+document.getElementById('pgswap2').onclick=()=>setSwap(true,true);
+/* visited from your location: within about 150 m for 5 minutes */
+const NEAR={};
+function autoVisit(){if(!YOU||Date.now()-YOU.at>180000||(YOU.acc||0)>150)return;const di=TRIPDATE.indexOf(istNow().date);if(di<0)return;
+  stops(di).forEach(x=>{if(x.p.done||x.slot.home)return;const p=place(sel(x)[0]);if(!p||p.lat==null)return;const ref=di+':'+x.p.k;
+    if(km(YOU,p)<=0.15){NEAR[ref]=NEAR[ref]||Date.now();if(Date.now()-NEAR[ref]>=300000){delete NEAR[ref];x.p.done=true;x.p.auto=1;learn(p.ic,.5,'done');save();render(false);
+      vtoast(`Marked ${p.name.split(',')[0]} visited from your location.`,()=>{x.p.done=false;delete x.p.auto;save();render(false)})}}else delete NEAR[ref]})}
+try{new ResizeObserver(()=>{if(tlIsOpen())renderTLD()}).observe(tld)}catch(e){}
 tlob.onclick=()=>setTL(true,true);document.getElementById('tlclose').onclick=()=>setTL(false,true);document.getElementById('tlplay').onclick=()=>startPlay({day:S.day});
-tldl.addEventListener('click',e=>{const li=e.target.closest('.tr');if(!li)return;const i=+li.dataset.i;const L=stops(S.day),x=L[i];if(!x)return;
-  if(e.target.closest('[data-tmem]')){quickMem(S.day+':'+x.p.k);return}
-  if(e.target.closest('[data-topen]')){S.cur=i;save();render(false);openStop(i);return}
-  if(e.target.closest('[data-tdone]')){S.cur=i;x.p.done=!x.p.done;if(x.p.done)learn(place(sel(x)[0]).ic,.5,'done');save();render(false);if(x.p.done)askVisit(i);return}
-  S.cur=i;save();render(true);if(svg.clientWidth<640)setTL(false)});
-tldl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('tr'))e.target.click()});
+tldl.addEventListener('click',e=>{const dh=e.target.closest('.tday');if(dh){S.day=+dh.dataset.d;S.cur=0;save();render(true);return}
+  const li=e.target.closest('.tr');if(!li)return;const di=+li.dataset.d,i=+li.dataset.i;const L=stops(di),x=L[i];if(!x)return;
+  if(e.target.closest('[data-tmem]')){quickMem(di+':'+x.p.k);return}
+  S.day=di;S.cur=i;
+  if(e.target.closest('[data-topen]')){save();render(false);openStop(i);return}
+  if(e.target.closest('[data-tdone]')){x.p.done=!x.p.done;if(x.p.done)learn(place(sel(x)[0]).ic,.5,'done');else delete x.p.auto;save();render(false);if(x.p.done)askVisit(i);return}
+  save();render(true)});
+tldl.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.classList.contains('tr')||e.target.classList.contains('tday')))e.target.click()});
 // swipe the drawer left to close it, or swipe in from the left edge to open it
 (()=>{let sx=null;tld.addEventListener('pointerdown',e=>{sx=e.clientX});tld.addEventListener('pointerup',e=>{if(sx!==null&&e.clientX-sx<-60)setTL(false,true);sx=null});
   const ed=document.getElementById('tledge');let ex=null;ed.addEventListener('pointerdown',e=>{ex=e.clientX;try{ed.setPointerCapture(e.pointerId)}catch(_){}});
   ed.addEventListener('pointerup',e=>{if(ex!==null&&(e.clientX-ex>30||Math.abs(e.clientX-ex)<6))setTL(true,true);ex=null})})();
-let lastNi=null;setInterval(()=>{if(document.hidden||window.__pbOn)return;renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni},60000);
+let lastNi=null;setInterval(()=>{if(document.hidden||window.__pbOn)return;autoVisit();renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni},60000);
 
 /* ---------- where am I: a live "You" dot ---------- */
 const locb=document.getElementById('locb');let youW=null;
 function youStart(quiet){if(!navigator.geolocation){if(!quiet)vtoast("This browser can't share your location with Mansooba.");return}
   if(youW!==null){if(YOU){const L=stops(S.day);const x=L[S.cur];const ps=[YOU];if(x&&km(YOU,place(sel(x)[0]))<8)ps.push(place(sel(x)[0]));fit(ps,120)}return}
   locb.classList.add('on');locb.setAttribute('aria-pressed','true');let first=true;
-  youW=navigator.geolocation.watchPosition(gp=>{const c=gp.coords;YOU={lat:c.latitude,lng:c.longitude,acc:c.accuracy,at:Date.now()};if(!S.youOn){S.youOn=1;save()}
+  youW=navigator.geolocation.watchPosition(gp=>{const c=gp.coords;YOU={lat:c.latitude,lng:c.longitude,acc:c.accuracy,at:Date.now()};autoVisit();if(!S.youOn){S.youOn=1;save()}
       if(first){first=false;drawMap();if(km(YOU,STAY)>40){if(!quiet)vtoast("You look far from Chennai, so the map stays on the plan.")}else focusCur()}else drawMap()},
     err=>{youOff();if(err&&err.code===1){S.youOn=0;save()}if(!quiet)vtoast(err&&err.code===1?"Location is blocked for Mansooba. Allow it in the browser's site settings, then tap 📍 again.":"Couldn't find you just now. Try again in the open.")},
     {enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
@@ -1556,7 +1620,7 @@ render(false);
 const start=(location.hash||'').slice(1);if(start==='stop'||start==='route'){try{history.replaceState(null,'','#plan')}catch(e){}}
 if(!S.offSeen){setTimeout(()=>{if(!dlg.open){offlineDlg('');S.offSeen=1;save()}},1500)}
 setTimeout(()=>{const m=document.getElementById('mlegend');if(m)m.classList.add('gone')},9000);
-requestAnimationFrame(()=>{setTL(S.tlOpen!=null?!!S.tlOpen:mapwrap.clientWidth>=900,false);(TRIPDATE.includes(istNow().date)?focusCur:fitDay)();if(['check','journal','diary','trip','budget','talk'].includes(start))gotoTab(start)});
+requestAnimationFrame(()=>{setTL(S.pgOpen!=null?!!S.pgOpen:true,false);if(S.swap)setSwap(true,false);(TRIPDATE.includes(istNow().date)?focusCur:fitDay)();if(['check','journal','diary','trip','budget','talk'].includes(start))gotoTab(start)});
 new ResizeObserver(()=>{if(!document.getElementById('v-plan').hidden)focusCur()}).observe(document.getElementById('mapwrap'));
 }
 </script>
