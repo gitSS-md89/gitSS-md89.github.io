@@ -1,5 +1,5 @@
 // Mansooba beta: keeps the whole app on the device so it opens with no signal.
-const V='mansooba-beta-7';
+const V='mansooba-beta-8';
 const FILES=['./','index.html','chennai.html','manifest.webmanifest','icons/logo.svg','icons/icon-32.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-192.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
