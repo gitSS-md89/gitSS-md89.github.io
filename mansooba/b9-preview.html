@@ -208,7 +208,8 @@ dialog{max-height:92vh}.dlg{max-height:92vh;overflow:auto}
 .tldh{flex-wrap:wrap;gap:4px;padding:6px 6px 6px 10px}.tldh #tldh{flex:1 1 100%;font-size:13px;line-height:1.3}
 .tldh button{width:38px;min-height:38px}
 .pgbar{flex:1 1 100%;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 4px}.pgbar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .5s}
-.tldl{position:relative;padding:4px 6px 28px 0}
+.tldl{position:relative;padding:4px 6px 28px 0;overflow-x:hidden}
+.mapwrap.swap #map .pp,.mapwrap.swap #map .ldr{display:none}
 .pgpath{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .pgpath .pd{fill:none;stroke:var(--leaf);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .pgpath .pa{fill:none;stroke:var(--mari2);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round;opacity:.95}
@@ -1151,7 +1152,7 @@ function renderTLD(){if(!tld)return;const nar=tld.clientWidth>0&&tld.clientWidth
       h+=`<li class="tr ${st}${isCur?' cur':''}${x.slot.home?' home':''}" data-d="${di}" data-i="${i}" style="--x:${xo}px" tabindex="0" aria-label="${esc(d.label)}, stop ${i+1}, ${esc(p.name)}, ${esc(x.slot.t)}${st==='miss'?', not visited':st?', '+(st==='done'?'visited':st):''}">
         <time>${esc(tShort(x.slot.t))}</time><i class="dot">${x.p.done?'✓':i+1}</i>
         <div class="tb"><div class="tt">${esc(tShort(x.slot.t))}</div><div class="tn">${esc(p.name.split(',')[0])}</div><div class="tk">${chip}${nar?'':esc(p.kind)}${mc?` · <span class="mc">📷 ${mc}</span>`:''}</div>
-        ${open?`<div class="tx">${p.open&&p.open!=='—'&&!nar?'Open '+esc(p.open):''}${bd?` · <b>${esc(bd)}</b>`:''}</div>
+        ${open?`<div class="tx">${p.open&&p.open!=='—'&&!nar?(/^(open|due|leaves|listed)/i.test(p.open)?'':'Open ')+esc(p.open):''}${bd?` · <b>${esc(bd)}</b>`:''}</div>
         <div class="ta">${x.slot.home?'':`<button class="sm ${x.p.done?'':'pri'}" data-tdone>${x.p.done?'Undo':'Done ✓'}</button><button class="sm" data-tmem aria-label="Add a memory">📷</button>`}<button class="sm" data-topen>Details</button></div>`:''}</div></li>`});
     if(!nowPut&&trip&&n.min>=tmin(L[L.length-1].slot.t))h+=nowRow});
   document.getElementById('tldh').innerHTML=`<b>Your trip</b> · ${dn} of ${tot} visited`;
