@@ -258,7 +258,7 @@ body.pbbody{overflow:hidden}
     <div>
       <div class="brand" style="font:600 13px/1 'Anek Latin';letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px"><img src="icons/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;margin-right:6px;border-radius:5px">Mansooba <b style="background:var(--mari);color:#2a1a00;border-radius:6px;padding:2px 6px;letter-spacing:.08em;font-size:11px">BETA</b> · <span lang="ur">منصوبہ</span> · <span lang="hi">मंसूबा</span></div>
       <h1>Puri for your 3 km run</h1>
-      <p>Sat 12 Dec, 7 am to Mon 14 Dec, 8 pm · race on Sun 13 Dec · stay near Sea Beach Road (not booked yet)</p>
+      <p>Sat 12 Dec, noon to Mon 14 Dec, 5 pm · race on Sun 13 Dec · then by bus to Chandbali · stay near Sea Beach Road (not booked yet)</p>
     </div>
     <div class="wx" aria-label="Weather">
       <span class="chip">Sat <b>18–31°</b> clear</span>
@@ -299,12 +299,13 @@ body.pbbody{overflow:hidden}
   <div class="edit panel" id="edit"></div>
   <p class="note">Your changes stay in this browser.</p>
   <div class="grid2">
-    <div class="panel"><h3>If plans shift</h3><p>The forecast for 12–14 Dec is clear and dry (meteoblue, read 6 Dec). Saturday's 2:45 pm rest and Sunday's 9 am rest are your buffers. Race morning is cool, about 18°C, so wear a light layer to the start and drop it before you run. Your start time and kit pickup venue aren't published yet: check your race message and move those two stops if needed.</p></div>
+    <div class="panel"><h3>If plans shift</h3><p>The forecast for 12–14 Dec is clear and dry (meteoblue, read 6 Dec). Sunday's 9 am rest and Monday's 3 pm stop at your stay are your buffers. Race morning is cool, about 18°C, so wear a light layer to the start and drop it before you run. Your start time and kit pickup venue aren't published yet: check your race message and move those two stops if needed.</p></div>
     <div class="panel"><h3>Getting around</h3>
       <div class="facts"><dt>Auto & e-rickshaw</dt><dd>Puri's autos and e-rickshaws don't run on meters: agree the fare before you sit. Short hops in town are often ₹50–100 (my rough guide, not an official rate).</dd>
       <dt>App cab</dt><dd>Uber lists Puri to Konark at about ₹840 one way (read 6 Dec). For the Konark morning you can also hire a cab for a few hours; agree the price first.</dd>
       <dt>Bus</dt><dd>Buses to Konark leave from near Gundicha Temple and take about 1 to 1.5 hours along Marine Drive. Fares are small; I couldn't confirm them.</dd>
-      <dt>Trains home</dt><dd>Tapaswini Express, 8:00 pm daily, due Sambalpur 3:50 am; or 18407 at 7:00 am, due 1:20 pm (timetables, not booked).</dd></div></div>
+      <dt>Train in</dt><dd>Sat 12 Dec: train 18401 leaves Bhubaneswar 10:05 am, due Puri 11:45 am, about ₹55 second class (ixigo, read 7 Dec; not booked).</dd>
+      <dt>Bus to Chandbali</dt><dd>Mon 14 Dec: OSRTC Shree Jagannath Express, Volvo AC semi-sleeper, Puri Bus Stand 5:00 pm, due Chandbali 9:25 pm, from ₹544 (redBus, read 7 Dec; not booked).</dd></div></div>
   </div>
 </section>
 
@@ -384,7 +385,7 @@ body.pbbody{overflow:hidden}
 <section class="view" id="v-trip" hidden>
   <div class="grid2" style="margin-top:0">
     <div class="panel"><h3>Trip</h3>
-      <div class="facts"><dt>Place</dt><dd>Puri, Odisha</dd><dt>When</dt><dd>Sat 12 Dec 2026, about 7 am, to Mon 14 Dec, 8 pm</dd><dt>Why</dt><dd>Your 3 km run at the OMC Puri Coastal Marathon, Sun 13 Dec</dd><dt>Staying</dt><dd>Not booked yet; planned near Sea Beach Road, between Swargadwar and Blue Flag Beach</dd><dt>Style</dt><dd>Race weekend: the run, the temple, the beach and Odia food</dd><dt>Other trips</dt><dd><a href="chennai.html">Chennai, 3–4 Dec (past)</a></dd><dt>Other trips</dt><dd><a href="./">Puri, 12–14 Dec (next)</a></dd></div>
+      <div class="facts"><dt>Place</dt><dd>Puri, Odisha</dd><dt>When</dt><dd>Sat 12 Dec 2026, about noon, to Mon 14 Dec, 5 pm, then by bus to Chandbali</dd><dt>Why</dt><dd>Your 3 km run at the OMC Puri Coastal Marathon, Sun 13 Dec</dd><dt>Staying</dt><dd>Not booked yet; planned near Sea Beach Road, between Swargadwar and Blue Flag Beach</dd><dt>Style</dt><dd>Race weekend: the run, the temple, the beach and Odia food</dd><dt>Other trips</dt><dd><a href="chennai.html">Chennai, 3–4 Dec (past)</a></dd><dt>Other trips</dt><dd><a href="./">Puri, 12–14 Dec (next)</a></dd></div>
       <p class="note">To plan another city, give Claude the place, dates, how long and where you're staying; it researches weather, events, places and fares and loads a new plan in this same layout.</p></div>
     <div class="panel"><h3>Your habits shape the plan</h3>
       <div class="toggles" id="habits"></div>
@@ -424,10 +425,10 @@ if(!window.claude){(function(){
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /* ---------- data ---------- */
-const STAY={id:'stay',name:'Your stay in Puri',lat:19.7950,lng:85.8240,kind:'Home base (not booked yet)',what:'Planned near Sea Beach Road, between Swargadwar and Blue Flag Beach: walk to both beaches and to food. Swap in your hotel\'s name once you book.',food:0,entry:0};
+const STAY={id:'stay',name:'Your stay in Puri',lat:19.7950,lng:85.8240,kind:'Home base (not booked yet)',what:'Planned near Sea Beach Road, between Swargadwar and Blue Flag Beach: walk to both beaches and to food. Budget stays near Golden Beach were about ₹800 a night (OYO, read 7 Dec). Swap in your hotel\'s name once you book.',food:0,entry:0};
 const P=(o)=>o;
 const PLACES={
-station:P({name:'Puri railway station',lat:19.80763,lng:85.83786,kind:'Arrive by train',what:'The Tapaswini Express from Sambalpur is due at 7:00 am (the Sonepur–Puri train at 6:45 am). Autos and e-rickshaws wait outside; agree the fare first.',open:'Trains arrive early morning',entry:0,food:0,tip:'Not booked from here: these are timetable times, so check your ticket.'}),
+station:P({name:'Puri railway station',lat:19.80763,lng:85.83786,kind:'Arrive by train from Bhubaneswar',what:'Train 18401 leaves Bhubaneswar at 10:05 am and is due in Puri at 11:45 am; a second-class seat was about ₹55 (ixigo, read 7 Dec). Autos and e-rickshaws wait outside; agree the fare first.',open:'Due 11:45 am',entry:0,food:0,tip:'Not booked from here. Earlier trains leave Bhubaneswar at 6:45 am and around 11:30 am if you change plans.'}),
 bkstay:P({name:'Breakfast near your stay',lat:19.7946,lng:85.8226,kind:'Breakfast',what:'Tea, puri-sabzi or idli at a stall or café on Sea Beach Road.',open:'Early morning',entry:0,food:150}),
 vitthal:P({name:'Vitthal Kamat',lat:19.79413,lng:85.82091,kind:'Breakfast · pure veg',what:'A pure-veg restaurant on the road behind the beach: dosa, idli and thalis.',open:'Check hours',entry:0,food:250,check:true}),
 kit:P({name:'Race kit pickup',lat:19.78451,lng:85.78609,kind:'Race · collect your bib',what:'Collect your bib and timing chip for the 3 km run. Pickup runs Fri 11 and Sat 12 Dec, 9 am to 5 pm (official site). The venue isn\'t published, so check your race message; it\'s pinned at Taj Puri, the race-day venue, as my guess.',open:'Fri 11 and Sat 12 Dec, 9 am–5 pm',entry:0,food:0,check:true,tip:'Carry your registration confirmation and a photo ID.'}),
@@ -446,16 +447,16 @@ postrace:P({name:'Post-race breakfast',lat:19.78451,lng:85.78609,kind:'Breakfast
 raghurajpur:P({name:'Raghurajpur crafts village',lat:19.88553,lng:85.82529,kind:'Crafts village',what:'A heritage village of painters: pattachitra, palm-leaf etching and masks, painted on the house walls.',open:'Daytime; artists work from home',entry:0,food:0,tip:'Buy straight from the artists if you like; prices vary.'}),
 konark:P({name:'Konark Sun Temple',lat:19.88765,lng:86.10017,kind:'Heritage · UNESCO site',what:'The 13th-century temple built as the Sun god\'s chariot, with 24 carved stone wheels. About 35 km up Marine Drive.',open:'Sunrise to sunset',entry:40,food:50,tip:'Tickets ₹40 at the counter, ₹35 online (ASI).'}),
 chandrabhaga:P({name:'Chandrabhaga Beach',lat:19.86617,lng:86.11545,kind:'Beach stop',what:'A wide, quiet beach 3 km from the temple.',open:'Open all day',entry:0,food:50}),
-stationback:P({name:'Puri station: train home',lat:19.80763,lng:85.83786,kind:'Leave by train',what:'The Tapaswini Express leaves at 8:00 pm daily and is due in Sambalpur at 3:50 am (timetable). Not booked from here.',open:'Leaves 8:00 pm',entry:0,food:0,tip:'Morning option: train 18407 leaves 7:00 am, due 1:20 pm.'})
+stationback:P({name:'Puri Bus Stand: bus to Chandbali',lat:19.81486,lng:85.83916,kind:'Leave by bus',what:'OSRTC\'s Shree Jagannath Express, a Volvo AC semi-sleeper, leaves Puri Bus Stand at 5:00 pm and is due in Chandbali at 9:25 pm, about 4.5 hours via Bhubaneswar and Kendrapada. Seats were from ₹544, the only bus listed (redBus, read 7 Dec). Not booked from here.',open:'Leaves 5:00 pm',entry:0,food:0,check:true,tip:'No rest stop on the way, so carry dinner and water.'})
 };
 const META={
 stay:{ic:'home',best:'Back here to shower, rest and charge your phone.'},
-station:{ic:'train',best:'Due 7:00 am. Ask your hotel about early check-in, or leave bags there.'},
+station:{ic:'train',best:'Due 11:45 am. Ask your hotel about early check-in, or leave bags there.'},
 bkstay:{ic:'food',best:'Straight after you drop your bags.'},
 vitthal:{ic:'food',best:'8 to 9 am.'},
-kit:{ic:'run',best:'Go by 10 am Saturday, before the midday heat. Check your race message for the venue first.'},
-jagannath:{ic:'temple',best:'Late morning, after kit pickup. Leave phone, belt and wallet at your stay; carry cash in a cloth pouch.'},
-anandabazar:{ic:'food',best:'Right after darshan, around 1:30 pm.'},
+kit:{ic:'run',best:'Go around 2:30 pm Saturday; pickup closes at 5 pm. Check your race message for the venue first.'},
+jagannath:{ic:'temple',best:'Around 4 pm, after kit pickup. Leave phone, belt and wallet at your stay; carry cash in a cloth pouch.'},
+anandabazar:{ic:'food',best:'Right after darshan.'},
 dalma:{ic:'food',best:'Lunch from noon; 1 pm is a good time.'},
 wildgrass:{ic:'food',best:'Any time; early dinner suits race eve.'},
 amo:{ic:'food',best:'Book a table, then lunch from 12:30 pm.'},
@@ -469,20 +470,18 @@ postrace:{ic:'food',best:'Straight after you finish; drink water first.'},
 raghurajpur:{ic:'shop',out:1,best:'Mid-afternoon, after a rest.'},
 konark:{ic:'fort',out:1,best:'Leave Puri by 9 am, be there by 10, and give it 90 minutes before the midday sun.'},
 chandrabhaga:{ic:'park',out:1,beach:1,best:'Just before lunch, on the way back.'},
-stationback:{ic:'train',best:'Be at the station by 7:30 pm for the 8 pm train.'}};
+stationback:{ic:'bus',best:'Be at the bus stand by 4:30 pm for the 5 pm bus.'}};
 STAY.ic='home';Object.keys(META).forEach(k=>Object.assign(k==='stay'?STAY:PLACES[k],META[k]));
 const g=(m,t,c,n)=>({m,t,c,n:n||0});
 const DAYS=[
 {id:'d1',label:'Sat 12 Dec',slots:[
- {t:'7:00 am',opts:[['station',[g('Train','Tapaswini Express from Sambalpur, due 7:00 am','Your ticket')]]]},
- {t:'7:45 am',home:true,opts:[['stay',[g('Auto or e-rickshaw','10 min, about 2 km','~₹80, agree first',80)]]]},
- {t:'8:30 am',opts:[['bkstay',[g('Walk','2 min','Free')]],['vitthal',[g('Walk','5 min','Free')]]]},
- {t:'10:00 am',opts:[['kit',[g('Auto or cab','15 min, about 4 km','~₹150, agree first',150)]]]},
- {t:'12:00 pm',opts:[['jagannath',[g('Auto or e-rickshaw','20 min, about 4.5 km','~₹150, agree first',150)]]]},
- {t:'1:30 pm',opts:[['anandabazar',[g('Walk','Inside the temple complex','Free')]],['dalma',[g('Auto','10 min, about 2 km','~₹80',80)]]]},
- {t:'2:45 pm',home:true,opts:[['stay',[g('Auto or e-rickshaw','10 min, about 1.5 km','~₹70, agree first',70)]]]},
- {t:'4:45 pm',opts:[['bluesunset',[g('Walk','12 min along the beach','Free')]],['swarga',[g('Walk','8 min','Free')]]]},
- {t:'7:00 pm',opts:[['wildgrass',[g('Walk','10 min','Free')]],['seagull',[g('Auto','10 min','~₹80',80)]]],back:[g('Auto or e-rickshaw','10 min, about 1.5 km','~₹70, agree first',70)]}
+ {t:'11:45 am',opts:[['station',[g('Train','18401 from Bhubaneswar, 10:05 am, due 11:45 am','~₹55 second class',55)]]]},
+ {t:'12:15 pm',home:true,opts:[['stay',[g('Auto or e-rickshaw','10 min, about 2 km','~₹80, agree first',80)]]]},
+ {t:'1:00 pm',opts:[['dalma',[g('Auto','10 min, about 2 km','~₹80',80)]],['wildgrass',[g('Walk','10 min','Free')]],['seagull',[g('Walk','5 min','Free')]]]},
+ {t:'2:30 pm',opts:[['kit',[g('Auto or cab','15 min, about 4 km','~₹150, agree first',150)]]]},
+ {t:'4:00 pm',opts:[['jagannath',[g('Auto or e-rickshaw','20 min, about 4.5 km','~₹150, agree first',150)]]]},
+ {t:'5:30 pm',opts:[['swarga',[g('Walk','15 min down Grand Road to the beach','Free')]],['anandabazar',[g('Walk','Inside the temple complex','Free')]]]},
+ {t:'7:00 pm',opts:[['wildgrass',[g('Auto','10 min','~₹80',80)]],['seagull',[g('Walk','8 min','Free')]]],back:[g('Auto or e-rickshaw','10 min, about 1.5 km','~₹70, agree first',70)]}
 ]},
 {id:'d2',label:'Sun 13 Dec · race',slots:[
  {t:'5:15 am',opts:[['race',[g('Auto or cab','15 min, about 4 km; fix it the night before','~₹150',150)]]]},
@@ -500,8 +499,7 @@ const DAYS=[
  {t:'11:45 am',opts:[['chandrabhaga',[g('Cab or auto','10 min, about 3 km','~₹100',100)]]]},
  {t:'1:30 pm',opts:[['dalma',[g('Cab back','About 1 hour','~₹840',840)]],['wildgrass',[g('Cab back','About 1 hour','~₹840',840)]]]},
  {t:'3:00 pm',home:true,opts:[['stay',[g('Auto','10 min','~₹80',80)]]]},
- {t:'6:15 pm',opts:[['seagull',[g('Walk','8 min','Free')]],['anandabazar',[g('Auto','10 min','~₹80',80)]]]},
- {t:'7:20 pm',opts:[['stationback',[g('Auto','15 min, about 3 km','~₹100',100)]]],back:[g('Train','Tapaswini Express 8:00 pm, due Sambalpur 3:50 am','Your ticket')]}
+ {t:'4:30 pm',opts:[['stationback',[g('Auto','15 min, about 3 km, with your bags','~₹100',100)]]],back:[g('Bus','OSRTC Volvo AC, 5:00 pm, due Chandbali 9:25 pm','~₹544',544)]}
 ]}];
 const EVENTS=[
 ['Fri 11 & Sat 12','9 am–5 pm','Race kit pickup','Venue not published: check your race message','Check'],
@@ -509,9 +507,10 @@ const EVENTS=[
 ['Sun 13','After the race','Post-race breakfast','At the venue','Included']];
 const CHECKS=[
 ['Race day (3 km)',[['Running shoes you\'ve already run in'],['Race bib, safety pins and timing chip','From kit pickup'],['Registration message and photo ID'],['Light snack: banana or biscuits','90 minutes before the start'],['Water bottle'],['Light layer for the start','About 18°C at dawn'],['Cap and sunscreen'],['Dry T-shirt and small towel for after']]],
+['Bus to Chandbali',[['Dinner and water for the bus','No rest stop on the way'],['Light layer','The bus is AC'],['Phone charged','The bus has charging points (redBus listing)']]],
 ['Sun & sea',[['Sunscreen, cap, sunglasses','Clear skies, about 31°C by afternoon'],['Light cotton clothes'],['Floaters for the beach'],['Zip-lock bags for phone and cash','Sand and spray'],['Refillable water bottle']]],
 ['Health kit (general)',[['ORS sachets','For after the run and the heat'],['Your regular medicines'],['A pain reliever you already use'],['Antacid for rich food'],['Plasters and antiseptic cream','For blisters'],['Mosquito repellent'],['Hand sanitiser and tissues']]],
-['Temple & money',[['Clothes covering shoulders and knees','Jagannath temple'],['No phone, leather belt or wallet inside','Leave them at your stay'],['Cloth pouch with cash for the temple'],['UPI working, plus ₹500 in small notes','Autos and stalls'],['Power bank and cable'],['Train tickets saved on the phone'],['Your stay\'s address in Odia']]]];
+['Temple & money',[['Clothes covering shoulders and knees','Jagannath temple'],['No phone, leather belt or wallet inside','Leave them at your stay'],['Cloth pouch with cash for the temple'],['UPI working, plus ₹500 in small notes','Autos and stalls'],['Power bank and cable'],['Train and bus tickets saved on the phone','Bhubaneswar to Puri train, Puri to Chandbali bus'],['Your stay\'s address in Odia']]]];
 const HABITS=[['sunrise','Early riser: sunrise on the beach'],['crafts','Side trip: Raghurajpur crafts village']];
 
 /* ---------- state ---------- */
@@ -580,7 +579,8 @@ home:'<path d="M3 10l7-6 7 6M5 9v8h10V9" fill="none" stroke="currentColor" strok
 park:'<path d="M10 18v-6M10 3a5 5 0 0 1 4 8H6a5 5 0 0 1 4-8z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 shop:'<path d="M4 7h12l-1 11H5zM7 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 run:'<circle cx="12" cy="3.5" r="2" fill="currentColor"/><path d="M7 18l3-5 3 2v4M10 13l1-5 4 3 3-1M11 8L7 9l-2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-train:'<path d="M5 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 10h14M7 19l1-3M13 19l-1-3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="13" r="1" fill="currentColor"/>'};
+train:'<path d="M5 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 10h14M7 19l1-3M13 19l-1-3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="13" r="1" fill="currentColor"/>',
+bus:'<path d="M4 4h12a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1zM3 11h14M6 19v-3M14 19v-3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="13.5" r="1" fill="currentColor"/><circle cx="13.5" cy="13.5" r="1" fill="currentColor"/>'};
 const icon=(k,sz=16)=>`<svg viewBox="0 0 20 20" width="${sz}" height="${sz}" aria-hidden="true" style="vertical-align:-3px">${ICON[k]||ICON.home}</svg>`;
 const tShort=t=>t.replace(' am','a').replace(' pm','p');
 let NODES=[];
@@ -1032,7 +1032,7 @@ const closedOn=(di,k)=>false;
 const badgeOf=(di,k)=>closedOn(di,k)?'Shut today':BADGE[k]||'';
 
 /* ---------- taste learning (local only) ---------- */
-const TL={sunrise:'sunrise walks and runs',sunset:'sunsets',food:'local food spots',temple:'temples',music:'live music',museum:'art and museums',fort:'heritage sites',church:'churches',light:'viewpoints',park:'parks and green walks',shop:'crafts and markets',run:'races and runs',train:'train journeys'};
+const TL={sunrise:'sunrise walks and runs',sunset:'sunsets',food:'local food spots',temple:'temples',music:'live music',museum:'art and museums',fort:'heritage sites',church:'churches',light:'viewpoints',park:'parks and green walks',shop:'crafts and markets',run:'races and runs',train:'train journeys',bus:'bus journeys'};
 const tasteOf=ic=>S.taste[ic]?.s||0;
 function learn(ic,d,why){if(!ic||ic==='home'||ic==='mine')return;const t=S.taste[ic]||(S.taste[ic]={s:0});t.s=Math.max(-5,Math.min(5,Math.round((t.s+d)*10)/10));t.why=why;save();renderLearn()}
 function renderLearn(){const el=document.getElementById('learn');if(!el)return;const rows=Object.entries(S.taste).filter(([k,t])=>t.told||Math.abs(t.s)>=1.5).sort((a,b)=>b[1].s-a[1].s);
@@ -1247,7 +1247,7 @@ function norm(t){t=' '+String(t||'').toLowerCase().replace(/[“”"’]/g,"'").
   return t.replace(/\s+/g,' ').trim()}
 const STOPW=new Set(['the','and','after','before','stop','add','skip','swap','for','with','move','tonight','today','please','then','also','put','into','from','this','that','want','visit','some','there','want','place','more','one','instead','remove','drop','delete','replace','change','switch','show','open','route','plan','trip','have','let','our','your','its','near','time','day','me','my','go','to','a','an','of','in','at','on']);
 const words=s=>String(s).toLowerCase().split(/[^a-z0-9']+/).filter(x=>x.length>2&&!STOPW.has(x));
-const SYNW={sunrise:'beach sunrise sea golden blue flag morning boats',sunset:'beach sunset sea evening walk',food:'food eat lunch dinner breakfast meal meals cafe coffee tea thali dalma mahaprasad prasad snack restaurant',temple:'temple mandir jagannath darshan',music:'concert music show',museum:'museum art gallery',fort:'heritage history sun konark',church:'church',light:'lighthouse view',park:'beach park garden walk',home:'home stay hotel room rest',shop:'crafts craft village painting pattachitra market shop shopping',run:'race run running marathon kit bib',train:'train station railway',mine:'my spot friends meet'};
+const SYNW={sunrise:'beach sunrise sea golden blue flag morning boats',sunset:'beach sunset sea evening walk',food:'food eat lunch dinner breakfast meal meals cafe coffee tea thali dalma mahaprasad prasad snack restaurant',temple:'temple mandir jagannath darshan',music:'concert music show',museum:'museum art gallery',fort:'heritage history sun konark',church:'church',light:'lighthouse view',park:'beach park garden walk',home:'home stay hotel room rest',shop:'crafts craft village painting pattachitra market shop shopping',run:'race run running marathon kit bib',train:'train station railway',bus:'bus stand buses chandbali',mine:'my spot friends meet'};
 function scoreP(w,p){const own=words(p.name+' '+(p.kind||'')),syn=words(SYNW[p.ic]||'');let s=0;for(const a of w){if(own.includes(a))s+=3;else if(a.length>3&&own.some(h=>h.length>3&&(h.startsWith(a)||a.startsWith(h))))s+=2;else if(syn.includes(a))s+=1}return s}
 function findKey(q){const w=words(q);if(!w.length)return null;let best=null,bs=0.9;const used=new Set(stops(S.day).map(x=>sel(x)[0]));
   for(const k of Object.keys(PLACES)){if(closedOn(S.day,k))continue;const s=scoreP(w,PLACES[k])-(used.has(k)?0.5:0)+tasteOf(PLACES[k].ic)*0.05;if(s>bs){bs=s;best=k}}
@@ -1466,7 +1466,7 @@ function stopPlay(quiet){if(!PB.on)return;PB.tok++;cancelAnimationFrame(PB.raf);
 const TA={station:'ପୁରୀ ରେଳ ଷ୍ଟେସନ',stationback:'ପୁରୀ ରେଳ ଷ୍ଟେସନ',kit:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',race:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',postrace:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',jagannath:'ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର',anandabazar:'ଆନନ୍ଦ ବଜାର, ଶ୍ରୀମନ୍ଦିର',bluesunset:'ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍ (ଗୋଲ୍ଡେନ ବିଚ୍)',bluesunrise:'ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍ (ଗୋଲ୍ଡେନ ବିଚ୍)',swarga:'ସ୍ୱର୍ଗଦ୍ୱାର',swargarise:'ସ୍ୱର୍ଗଦ୍ୱାର',konark:'କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର',chandrabhaga:'ଚନ୍ଦ୍ରଭାଗା ବେଳାଭୂମି, କୋଣାର୍କ',raghurajpur:'ରଘୁରାଜପୁର କଳାକାର ଗ୍ରାମ'};
 const STAY_TA='ସି ବିଚ୍ ରୋଡ୍, ସ୍ୱର୍ଗଦ୍ୱାର ପାଖରେ, ପୁରୀ';
 const POLXY=[[19.79697,85.82586],[19.80862,85.82283],[19.88909,86.09202]];
-const PHRFOR={temple:[0,11,12],food:[14,15,16],sunrise:[13,6,12],sunset:[13,6,12],park:[13,12,11],music:[0,1,12],museum:[6,5,12],fort:[6,5,12],church:[0,11,12],light:[6,13,12],shop:[6,7,12],home:[0,1,5],run:[13,12,17],train:[11,6,12]};
+const PHRFOR={temple:[0,11,12],food:[14,15,16],sunrise:[13,6,12],sunset:[13,6,12],park:[13,12,11],music:[0,1,12],museum:[6,5,12],fort:[6,5,12],church:[0,11,12],light:[6,13,12],shop:[6,7,12],home:[0,1,5],run:[13,12,17],train:[11,6,12],bus:[11,6,12]};
 function kitFor(i,x,p){const L=stops(S.day);const gl=goFor(S.day,L,i)[0];const from=i?place(sel(L[i-1])[0]).name.split(',')[0]:'your stay';
   const h=HOSP.map(r=>({r,d:km(p,{lat:r[3],lng:r[4]})})).sort((a,b)=>a.d-b.d)[0];const pi=POLXY.map((c,j)=>({j,d:km(p,{lat:c[0],lng:c[1]})})).sort((a,b)=>a.d-b.d)[0].j;
   const ph=[...(PHRFOR[p.ic]||[0,1,12]),8,9].map(n=>PHR[n]).filter(Boolean);
@@ -1486,9 +1486,9 @@ document.getElementById('offb').onclick=async()=>{const r=await saveCopy();docum
 
 
 /* ---------- Help: offline FAQ, answered from this phone ---------- */
-const CHK='checked 6 Dec 2026';
-const SRCS={dt:'national emergency numbers (112, 108, 100, 101, 181)',kt:'Puri district police contact listing',cm:'national emergency numbers',lc:'Puri police contact listing',imd:'meteoblue forecast for Puri, read 6 Dec 2026',tn:'my rough guide; Puri autos are not metered',pl:'opening hours and fees from public sources',me:'my own calculation for Puri',race:'OMC Puri Coastal Marathon official site',tr:'railway timetable (erail), not booked'};
-const TOPIC={hospital:'hospital doctor ambulance injured injury hurt sick ill accident bleeding medical clinic medicine pharmacy chemist fever',police:'police cop cops theft stolen robbed lost harass harassment complaint',emergency:'emergency sos help urgent danger 112',fire:'fire burning smoke',women:'woman women unsafe harassment',child:'child kid lost',open:'open opening close closing closed timing timings hours time when today',entry:'ticket fee fees entry price cost charge pay free',food:'food eat hungry lunch dinner breakfast snack restaurant coffee tea meal',back:'back home hotel stay return room address',race:'race run running marathon start bib kit pickup 3k 3km breakfast',train:'train trains station railway tapaswini ticket sambalpur',toilet:'toilet restroom washroom bathroom loo',weather:'rain umbrella weather wet storm thunder hot heat temperature',auto:'auto rickshaw taxi cab fare meter uber ola rapido',dress:'dress wear clothes shoes footwear shorts cover',safety:'safe safety swim swimming sea waves beach water',sun:'sunrise sunset dawn dusk',lang:'odia oriya language speak say hello thanks phrase',signal:'signal network internet offline data',num:'number numbers call phone dial helpline',near:'nearest near nearby closest around'};
+const CHK='checked 7 Dec 2026';
+const SRCS={dt:'national emergency numbers (112, 108, 100, 101, 181)',kt:'Puri district police contact listing',cm:'national emergency numbers',lc:'Puri police contact listing',imd:'meteoblue forecast for Puri, read 6 Dec 2026',tn:'my rough guide; Puri autos are not metered',pl:'opening hours and fees from public sources',me:'my own calculation for Puri',race:'OMC Puri Coastal Marathon official site',tr:'ixigo train search, read 7 Dec 2026; not booked',bus:'redBus listing for Puri to Chandbali, read 7 Dec 2026; not booked'};
+const TOPIC={hospital:'hospital doctor ambulance injured injury hurt sick ill accident bleeding medical clinic medicine pharmacy chemist fever',police:'police cop cops theft stolen robbed lost harass harassment complaint',emergency:'emergency sos help urgent danger 112',fire:'fire burning smoke',women:'woman women unsafe harassment',child:'child kid lost',open:'open opening close closing closed timing timings hours time when today',entry:'ticket fee fees entry price cost charge pay free',food:'food eat hungry lunch dinner breakfast snack restaurant coffee tea meal',back:'back home hotel stay return room address',race:'race run running marathon start bib kit pickup 3k 3km breakfast',train:'train trains station railway 18401 bhubaneswar ticket bus buses chandbali osrtc volvo native leave',toilet:'toilet restroom washroom bathroom loo',weather:'rain umbrella weather wet storm thunder hot heat temperature',auto:'auto rickshaw taxi cab fare meter uber ola rapido',dress:'dress wear clothes shoes footwear shorts cover',safety:'safe safety swim swimming sea waves beach water',sun:'sunrise sunset dawn dusk',lang:'odia oriya language speak say hello thanks phrase',signal:'signal network internet offline data',num:'number numbers call phone dial helpline',near:'nearest near nearby closest around'};
 const TOPW={};Object.entries(TOPIC).forEach(([t,w])=>w.split(' ').forEach(x=>(TOPW[x]=TOPW[x]||[]).push(t)));
 function buildFAQ(){const F=[];const add=(q,a,topics,src,k)=>F.push({q,a,topics:new Set(topics),src,k:k||null});
   add('What number do I call in an emergency?','Call 112 for any emergency: police, fire or ambulance. It works from any phone in India.',['emergency','police','hospital','fire','num'],SRCS.dt);
@@ -1507,7 +1507,8 @@ function buildFAQ(){const F=[];const add=(q,a,topics,src,k)=>F.push({q,a,topics:
   add('When does my race start?','Your 3 km start time isn\'t published yet. Check your race message or SMS, or the official site. Be at the venue 45 minutes early with your bib on.',['race'],SRCS.race);
   add('Where do I collect my race kit?','Kit pickup is Fri 11 and Sat 12 Dec, 9 am to 5 pm. The venue isn\'t published; check your race message. Race day itself is at Taj Puri Resort & Spa.',['race'],SRCS.race);
   add('Is there breakfast after the race?','Yes, your entry includes a post-race breakfast at the venue.',['race','food'],SRCS.race);
-  add('When is the train home?','Tapaswini Express leaves Puri at 8:00 pm daily and is due in Sambalpur at 3:50 am. Train 18407 leaves at 7:00 am, due 1:20 pm. Neither is booked from here; check your ticket.',['train'],SRCS.tr);
+  add('How do I get to Chandbali?','On Mon 14 Dec, OSRTC\'s Shree Jagannath Express, a Volvo AC semi-sleeper, leaves Puri Bus Stand at 5:00 pm and is due in Chandbali at 9:25 pm. Seats were from ₹544. It has no rest stop, so carry dinner. Not booked from here.',['train'],SRCS.bus);
+  add('Which train do I take to Puri?','On Sat 12 Dec, train 18401 leaves Bhubaneswar at 10:05 am and is due in Puri at 11:45 am; second class was about ₹55. Not booked from here.',['train'],SRCS.tr);
   add('Where is a toilet?','I could not check toilets. Restaurants, the station and Blue Flag Beach usually have them. Ask: ଶୌଚାଳୟ କେଉଁଠି? (Shauchaalaya keunthi?)',['toilet'],'not checked');
   add('How do I say hello and thank you?','Hello: ନମସ୍କାର (Namaskaara). Thank you: ଧନ୍ୟବାଦ (Dhanyabaada). How much is the fare?: କେତେ ଭଡ଼ା ନେବେ? (Kete bhadaa nebe?)',['lang'],'Mansooba phrasebook');
   add('What should I wear at a temple?','Cover shoulders and knees, leave footwear outside, and at Jagannath leave your phone, camera and anything leather behind. Entry there is for Hindus only, per the temple\'s rule.',['dress'],'Mansooba etiquette notes');
