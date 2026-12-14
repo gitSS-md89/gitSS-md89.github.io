@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-26DgqGz3PTjQqnmxzBOBmTF750Bv1O5XmuUFrHG9qwI=' 'sha256-JP0hNcI1Sc70MuJ9RCT3AOIRUWFwbdgLU6esmQUU77g=' 'sha256-XPl3JieWUlGzZYxfwPXZC7MJUuPuiRMKEIXcXNu7DoY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-26DgqGz3PTjQqnmxzBOBmTF750Bv1O5XmuUFrHG9qwI=' 'sha256-D9BOzZQKC9YwET4fGCHKVrjK7cg8zL2vsq4HxBvt/Ag=' 'sha256-XPl3JieWUlGzZYxfwPXZC7MJUuPuiRMKEIXcXNu7DoY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e5a78">
-<meta name="description" content="Mansooba: a map-first, voice-first trip planner that learns what you like. Beta test build with a Chennai plan inside.">
+<meta name="description" content="Mansooba: a map-first, voice-first trip planner that learns what you like. Your Chennai plan is inside.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mansooba">
 
-<title>Mansooba (beta)</title>
+<title>Mansooba</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;650&family=Hind+Madurai:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -288,7 +288,7 @@ body.pbbody{overflow:hidden}
 <header class="top">
   <div class="row">
     <div>
-      <div class="brand" style="font:600 13px/1 'Anek Latin';letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px"><img src="icons/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;margin-right:6px;border-radius:5px">Mansooba <b style="background:var(--mari);color:#2a1a00;border-radius:6px;padding:2px 6px;letter-spacing:.08em;font-size:11px">BETA</b> · <span lang="ur">منصوبہ</span> · <span lang="hi">मंसूबा</span></div>
+      <div class="brand" style="font:600 13px/1 'Anek Latin';letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px"><img src="icons/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;margin-right:6px;border-radius:5px">Mansooba · <span lang="ur">منصوبہ</span> · <span lang="hi">मंसूबा</span></div>
       <h1>Chennai in a day and a half</h1>
       <p>Thu 3 Dec, 6 am to Fri 4 Dec, about 2 pm · staying near Chepauk station</p>
     </div>
@@ -493,7 +493,7 @@ function Scope(){let dead=false;const D=new Set();
   return api}
 
 /* ---------- controller: boot (one app scope owns every long-lived listener, timer and observer) ---------- */
-const VER='beta-10';
+const VER='1.0';
 const APP=Scope();Errors.install(window);
 
 /* ---------- model: schema (Sakshi: a saved trip is checked and repaired before the app trusts it) ---------- */

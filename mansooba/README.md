@@ -1,9 +1,20 @@
-# Mansooba (beta)
+# Mansooba
 
-Mansooba is a map-first, voice-first trip planner that learns what you like. This is a test build. The trip inside is Puri, 12 to 14 December 2026, for a 3 km run at the OMC Puri Coastal Marathon on 13 Dec. Chennai (3 to 4 December) stays as a past trip at `chennai.html`, with its diary untouched.
+Mansooba is a map-first, voice-first trip planner that learns what you like.  The trip inside is Puri, 12 to 14 December 2026, for a 3 km run at the OMC Puri Coastal Marathon on 13 Dec. Chennai (3 to 4 December) stays as a past trip at `chennai.html`, with its diary untouched.
 
 ## Install
 Open the site in Chrome on a phone or computer, then press **Install** in the header (or Chrome's menu, then "Install app" / "Add to Home screen"). Open it once with signal; after that it opens with no signal too.
+
+## Version 1.0 (14 Dec): full release
+
+The beta label is gone from the title, header, install name and store text. Same app as beta 10.
+
+## New in beta 10 (7 Dec)
+- Rebuilt as model, views and controller (see ARCHITECTURE.md), with tests written first.
+- Switching between the map and your progress is handled in one place, so quick taps can't pile up or crash it.
+- If one part of the app fails, the rest keeps working, and Settings shows a short problem report you can copy.
+- Your saved plan is checked when the app opens; a damaged save falls back to the last good copy.
+- A strict security policy: only Mansooba's own code can run on the page.
 
 ## New in beta 6 (6 Dec)
 - Puri race weekend: three days (Sat 12 to Mon 14 Dec), race morning with the start time to confirm, kit pickup, Jagannath temple and Mahaprasad, Blue Flag Beach, Raghurajpur, Konark and Chandrabhaga, trains home.
@@ -24,7 +35,7 @@ Open the site in Chrome on a phone or computer, then press **Install** in the he
 - Only inside Claude: live translation, reading signs with the camera, and free-form voice changes. Simple voice commands like "skip stop 3" work here too.
 
 ## Files
-`index.html` the Puri trip · `chennai.html` the Chennai trip (past) · `build/` the script that makes the Puri page from the Chennai one · `manifest.webmanifest` install details · `sw.js` offline cache · `icons/` logo and app icons.
+`src/` the app, split into model, views and controller · `trips/` what differs per trip · `tests/` the tests · `build.mjs` makes `dist/` (index.html for Puri, chennai.html, sw.js, manifest, icons) · `legacy/` the beta 9 files and build script.
 
 ---
 An initiative of Samanvay Bhaarat Parivaar · © 2026 samanvaybhaarat.co
