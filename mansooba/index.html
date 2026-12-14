@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-26DgqGz3PTjQqnmxzBOBmTF750Bv1O5XmuUFrHG9qwI=' 'sha256-KahixsFBCvH6QL/xpOTcDNh9QTqAXH7n3EjRzeI9TEg=' 'sha256-XPl3JieWUlGzZYxfwPXZC7MJUuPuiRMKEIXcXNu7DoY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e5a78">
 <meta name="description" content="Mansooba: a map-first, voice-first trip planner that learns what you like. Beta test build with a Puri race-weekend plan inside, and Chennai as a past trip.">
@@ -427,6 +428,9 @@ body.pbbody{overflow:hidden}
     <div class="panel"><h3>Settings</h3>
       <label>My language (for translation and signs)<select id="lang"></select></label>
       <button id="offb" class="sm" style="margin-top:12px">Get ready for offline</button></div>
+    <div class="panel"><h3>If something goes wrong</h3><p class="note" id="errn">No problems noted on this phone.</p>
+      <button id="errcopy" class="sm" hidden>Copy problem report</button> <button id="errclear" class="sm" hidden>Clear</button>
+      <p class="note">The report holds only what went wrong, where and when. Nothing leaves this phone unless you share it.</p></div>
   </div>
 </section>
 <p class="foot">Opening hours, fares and race details were checked on 6 Dec 2026 from public sources; items marked “check” I couldn't confirm. Map is a schematic drawing, so use the Google Maps link on each stop to navigate.</p>
@@ -455,6 +459,98 @@ if(!window.claude){(function(){
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+/* ---------- core: errors (error boundary per view + a short local log you can copy from Settings) ---------- */
+const Errors=(()=>{const K='mansooba.errors.v1',MAX=30;const subs=new Set();
+  const read=()=>{try{const a=JSON.parse(localStorage.getItem(K));return Array.isArray(a)?a:[]}catch(e){return[]}};
+  const write=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-MAX)))}catch(e){}};
+  const short=(s,n)=>String(s==null?'':s).slice(0,n);
+  return {
+    log(where,err){const e={at:Date.now(),where:short(where,40),msg:short(err&&err.message||err,300),stack:short(err&&err.stack,600).split('\n').slice(0,4).join('\n')};
+      const a=read();a.push(e);write(a);subs.forEach(f=>{try{f(e)}catch(_){}});return e},
+    guard(where,fn,fallback){try{return fn()}catch(err){Errors.log(where,err);return typeof fallback==='function'?fallback(err):fallback}},
+    wrap(where,fn){return function(...a){return Errors.guard(where,()=>fn.apply(this,a))}},
+    list:read,clear(){write([])},onError(f){subs.add(f);return()=>subs.delete(f)},
+    report(ver){const a=read().slice(-8);return short(`Mansooba ${ver} · ${a.length} recent error(s)\n`+a.map(e=>`${new Date(e.at).toISOString()} [${e.where}] ${short(e.msg,160)}`).join('\n'),1800)},
+    install(w){w.addEventListener('error',ev=>Errors.log('window',ev.error||ev.message));w.addEventListener('unhandledrejection',ev=>Errors.log('promise',ev.reason))}}})();
+
+/* ---------- core: emitter (observer pattern; one bad listener never stops the rest) ---------- */
+const Emitter=()=>{const L=new Map();
+  return {on(t,f){if(!L.has(t))L.set(t,new Set());L.get(t).add(f);return()=>{const s=L.get(t);if(s)s.delete(f)}},
+    emit(t,v){const errs=[];for(const f of [...(L.get(t)||[])]){try{f(v)}catch(e){errs.push(e);if(typeof Errors!=='undefined')Errors.log('listener:'+t,e)}}return errs},
+    count(t){return (L.get(t)||new Set()).size},clear(){L.clear()}}};
+
+/* ---------- core: lifecycle scope (every listener, timer, frame and observer is released on dispose) ---------- */
+function Scope(){let dead=false;const D=new Set();
+  const own=fn=>{if(dead)throw new Error('Scope is disposed');D.add(fn);return()=>{if(D.delete(fn))fn()}};
+  const api={
+    add:fn=>own(fn),
+    on(t,type,fn,opts){t.addEventListener(type,fn,opts);return own(()=>t.removeEventListener(type,fn,opts))},
+    every(fn,ms){const id=setInterval(fn,ms);return own(()=>clearInterval(id))},
+    later(fn,ms){let rel=null;const id=setTimeout(()=>{if(rel){D.delete(rel)}fn()},ms);rel=()=>clearTimeout(id);own(rel);return()=>{if(D.delete(rel))rel()}},
+    frame(fn){let rel=null;const id=requestAnimationFrame(t=>{if(rel)D.delete(rel);fn(t)});rel=()=>cancelAnimationFrame(id);own(rel);return()=>{if(D.delete(rel))rel()}},
+    observe(Ctor,el,cb,opts){const o=new Ctor(cb);o.observe(el,opts);return own(()=>o.disconnect())},
+    child(){const c=Scope();own(()=>c.dispose());return c},
+    size:()=>D.size,
+    dispose(){if(dead)return;dead=true;for(const fn of [...D].reverse()){try{fn()}catch(e){}}D.clear()},
+    get disposed(){return dead}};
+  return api}
+
+/* ---------- controller: boot (one app scope owns every long-lived listener, timer and observer) ---------- */
+const VER='beta-10';
+const APP=Scope();Errors.install(window);
+
+/* ---------- model: schema (Sakshi: a saved trip is checked and repaired before the app trusts it) ---------- */
+function repairState(raw,DAYS,PLACES){const issues=[];const say=m=>issues.push(m);
+  const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  if(!isObj(raw)||(raw.plan!==undefined&&!Array.isArray(raw.plan)))return {state:null,issues:['not a saved trip']};
+  const s=JSON.parse(JSON.stringify(raw));const ND=DAYS.length;
+  const int=v=>Number.isInteger(v)?v:(typeof v==='string'&&/^\d+$/.test(v)?+v:null);
+  const d=int(s.day);if(d===null||d<0||d>=ND){if(s.day!==undefined)say('day out of range');s.day=Math.max(0,Math.min(ND-1,d||0))}
+  const c=int(s.cur);if(c===null||c<0){if(s.cur!==undefined)say('cur out of range');s.cur=0}
+  const mine=isObj(s.mine)?s.mine:{};if(s.mine!==undefined&&!isObj(s.mine)){say('mine reset');s.mine={}}
+  const known=k=>typeof k==='string'&&(k==='stay'||Object.prototype.hasOwnProperty.call(PLACES,k)||(isObj(mine[k])&&typeof mine[k].name==='string'));
+  const plan=Array.isArray(s.plan)?s.plan:[];s.plan=DAYS.map((day,di)=>{const NS=day.slots.length;
+    let row=Array.isArray(plan[di])?plan[di]:null;if(!row){say(`day ${di+1} rebuilt`);row=[]}
+    const out=[],seen=new Set();
+    for(const p of row){if(!isObj(p)){say('bad stop dropped');continue}
+      if(p.custom){if(!known(p.place)){say(`unknown place ${String(p.place).slice(0,20)} dropped`);continue}
+        if(typeof p.done!=='boolean')p.done=!!p.done;if(int(p.sel)!==0)p.sel=0;out.push(p);continue}
+      const k=int(p.k);if(k===null||k<0||k>=NS||seen.has(k)){say(`stale slot ${p.k} dropped`);continue}
+      seen.add(k);p.k=k;const n=day.slots[k].opts.length;const sl=int(p.sel);if(sl===null||sl<0||sl>=n){if(p.sel!==undefined)say(`choice reset on slot ${k}`);p.sel=0}
+      if(typeof p.done!=='boolean')p.done=!!p.done;out.push(p)}
+    for(let k=0;k<NS;k++)if(!seen.has(k)){if(row.length)say(`slot ${k} added`);out.push({k,sel:0,done:false})}
+    return out});
+  for(const f of ['habits','checks','taste'])if(s[f]===undefined)s[f]={};else if(!isObj(s[f])){say(f+' reset');s[f]={}}
+  if(!Array.isArray(s.spent)){if(s.spent!==undefined)say('spent reset');s.spent=[]}
+  else{const ok=s.spent.filter(e=>isObj(e)&&Number.isFinite(+e.amt)&&e.amt!==''&&typeof e.amt!=='boolean'&&!isNaN(parseFloat(e.amt)));if(ok.length!==s.spent.length)say('bad spends dropped');s.spent=ok}
+  for(const f of ['swap','pgOpen'])if(s[f]!==undefined&&s[f]!==0&&s[f]!==1){s[f]=s[f]?1:0;say(f+' fixed')}
+  return {state:s,issues}}
+
+/* ---------- model: store (Agni: damaged saves are set aside, the last good copy is used) ---------- */
+function makeStore(key,storage,repair){const GOOD=key+'.good',BAD=key+'.bad';
+  const rd=k=>{try{return storage.getItem(k)}catch(e){return null}};
+  const wr=(k,v)=>{try{storage.setItem(k,v);return true}catch(e){return false}};
+  const parse=txt=>{if(txt==null)return null;try{return repair(JSON.parse(txt))}catch(e){return {state:null,issues:['unreadable']}}};
+  return {
+    get(){const raw=rd(key),r=parse(raw);
+      if(r&&r.state){if(!r.issues.length)wr(GOOD,raw);return {state:r.state,from:'main',issues:r.issues}}
+      if(raw!=null)wr(BAD,raw);
+      const g=parse(rd(GOOD));if(g&&g.state)return {state:g.state,from:'good',issues:['main save damaged',...g.issues]};
+      return {state:null,from:null,issues:raw!=null?['main save damaged']:[]}},
+    set(v){let txt;try{txt=JSON.stringify(v)}catch(e){return false}return wr(key,txt)}}}
+
+/* ---------- model: trip model (one owner of the state; changes are announced, saves are batched, undo is kept) ---------- */
+function TripModel(state,store,delay=150){const ev=Emitter();let t=null,dead=false;const undo=[];const MAXU=20;
+  const persist=()=>{if(t){clearTimeout(t);t=null}return store.set(state)};
+  const put=snap=>{for(const k of Object.keys(state))delete state[k];Object.assign(state,JSON.parse(snap))};
+  return {state,on:ev.on,
+    commit(why){ev.emit('change',why);if(dead){persist();return}if(t)clearTimeout(t);t=setTimeout(()=>{t=null;store.set(state)},delay)},
+    flush:persist,
+    checkpoint(label){undo.push([label,JSON.stringify(state)]);if(undo.length>MAXU)undo.shift()},
+    undoLabel:()=>undo.length?undo[undo.length-1][0]:null,
+    undo(){const u=undo.pop();if(!u)return false;put(u[1]);ev.emit('change','undo');persist();return true},
+    dispose(){if(t)persist();dead=true}}}
+
 /* ---------- data ---------- */
 const STAY={id:'stay',name:'Your stay in Puri',lat:19.7950,lng:85.8240,kind:'Home base (not booked yet)',what:'Planned near Sea Beach Road, between Swargadwar and Blue Flag Beach: walk to both beaches and to food. Budget stays near Golden Beach were about ₹800 a night (OYO, read 7 Dec). Swap in your hotel\'s name once you book.',food:0,entry:0};
 const P=(o)=>o;
@@ -547,12 +643,16 @@ const HABITS=[['sunrise','Early riser: sunrise on the beach'],['crafts','Side tr
 /* ---------- state ---------- */
 const KEY='yatra.puri.v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const repair=raw=>repairState(raw,DAYS,PLACES);
+const store=(()=>{const st=makeStore(KEY,localStorage,repair);
+  return {get(){const r=st.get();if(r.issues.length)Errors.log('load',new Error(r.from+': '+r.issues.slice(0,6).join('; ')));return r.state},set:st.set}})();
+const savedCopy=()=>{try{const el=document.getElementById('ms-state');const raw=el?JSON.parse(el.textContent):window.__MS;return raw?repair(raw).state:null}catch(e){Errors.log('saved-copy',e);return null}};
 const fresh=()=>({day:0,cur:0,habits:{sunrise:true,crafts:true},checks:{},spent:[],lang:'English',offSeen:0,
   plan:DAYS.map(d=>d.slots.map((s,i)=>({k:i,sel:0,done:false})))});
-let S=store.get()||window.__MS||fresh();S.taste=S.taste||{run:{s:2,told:1}};
+let S=store.get()||savedCopy()||fresh();S.taste=S.taste||{run:{s:2,told:1}};
 S.mine=S.mine||{};for(const k in S.mine)PLACES[k]=S.mine[k];
-const save=()=>store.set(S);
+const MODEL=TripModel(S,store,150);
+const save=()=>MODEL.commit();
 const place=k=>k==='stay'?STAY:PLACES[k];
 const tmin=t=>{const m=String(t).match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m[1]%12;if(m[3].toLowerCase()==='pm')h+=12;return h*60+ +m[2]};
 const tfmt=n=>{n=((n%1440)+1440)%1440;let h=Math.floor(n/60),m=n%60;const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
@@ -563,6 +663,18 @@ function stops(di){const out=[];let prev=null;
     const x={p,slot};out.push(x);prev=x}
   return out}
 const sel=x=>x.slot.opts[x.p.sel]||x.slot.opts[0];
+
+/* ---------- view: viewport maths (pure; a narrow or hidden map can never produce a broken view) ---------- */
+function fitBox(list,SW,SH,lp){const P=(list||[]).filter(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y));if(!P.length)return null;
+  SW=Math.max(1,+SW||0);SH=Math.max(1,+SH||0);lp=Math.max(0,+lp||0);if(SW-lp<120)lp=0;
+  const AW=SW-lp,wide=AW>=300;const px=wide?Math.min(120,AW*.26):AW*.12,side=wide?56:AW*.12,py=Math.min(90,SH*.2);
+  const UW=Math.max(1,AW-2*px-side),UH=Math.max(1,SH-2*py);
+  let x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x)),y0=Math.min(...P.map(p=>p.y)),y1=Math.max(...P.map(p=>p.y));
+  const bw=Math.max(x1-x0,200),bh=Math.max(y1-y0,200);const kk=Math.max(bw/UW,bh/UH);
+  x0-=px*kk;x1+=px*kk+side*kk;y0-=py*kk;y1+=py*kk;let w=x1-x0,h=y1-y0;const r=AW/SH;
+  if(w/h<r){const nw=h*r;x0-=(nw-w)/2;w=nw}else{const nh=w/r;y0-=(nh-h)/2;h=nh}
+  const k2=w/AW;const vb={x:x0-lp*k2,y:y0,w:SW*k2,h};
+  return [vb.x,vb.y,vb.w,vb.h].every(Number.isFinite)&&vb.w>0&&vb.h>0?vb:null}
 
 /* ---------- map ---------- */
 const svg=document.getElementById('map');const NS='http://www.w3.org/2000/svg';
@@ -659,7 +771,7 @@ function drawMap(){
   if(YOU&&km(YOU,STAY)<40){const acc=Math.min(400,YOU.acc||0);h+=`<g class="sc you" data-x="${X(YOU.lng)}" data-y="${Y(YOU.lat)}" aria-label="You are here"><circle class="ring" r="22" fill="#1a73e8"/><circle r="9" fill="#1a73e8" stroke="#fff" stroke-width="3"/><g transform="translate(14,-26)"><rect width="38" height="22" rx="11" fill="#1a73e8"/><text x="19" y="15" text-anchor="middle" style="font:700 12px 'Anek Latin',sans-serif;fill:#fff">You</text></g></g>`}
   svg.innerHTML=h;setVB();
 }
-function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+function setVB(){if(![vb.x,vb.y,vb.w,vb.h].every(Number.isFinite)||vb.w<=0||vb.h<=0){Errors.log('map',new Error('bad view '+JSON.stringify(vb)));vb={x:0,y:0,w:600,h:800}}svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const k=vb.w/Math.max(1,svg.clientWidth);
   svg.querySelectorAll('.sc').forEach(el=>el.setAttribute('transform',`translate(${el.dataset.x},${el.dataset.y}) scale(${k})`));
   svg.querySelectorAll('.edge').forEach(el=>el.setAttribute('stroke-width',30*k));
@@ -702,13 +814,7 @@ function layoutPins(k){const W=svg.clientWidth||380,H=svg.clientHeight||400;cons
   // labelled stops draw on top, the current one last
   [...order].reverse().forEach(el=>el.parentNode.appendChild(el));
   svg.querySelectorAll('.edgeb').forEach(el=>{const x=sx(el),y=sy(el);el.style.display=boxes.slice(nObs).some(b=>x>b.x-12&&x<b.x+b.w+12&&y>b.y-12&&y<b.y+b.h+12)?'none':''})}
-function fit(list,pad=90){if(!list.length)return;const xs=list.map(p=>X(p.lng)),ys=list.map(p=>Y(p.lat));
-  const SW=Math.max(1,svg.clientWidth),SH=Math.max(1,svg.clientHeight),lp=tlLeft(SW),AW=Math.max(120,SW-lp),px=Math.min(120,AW*.26),py=Math.min(90,SH*.2);
-  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const bw=Math.max(x1-x0,200),bh=Math.max(y1-y0,200);
-  const kk=Math.max(bw/(AW-2*px-56),bh/(SH-2*py));x0-=px*kk;x1+=px*kk+56*kk;y0-=py*kk;y1+=py*kk;
-  let w=x1-x0,h=y1-y0;const r=AW/SH;
-  if(w/h<r){const nw=h*r;x0-=(nw-w)/2;w=nw}else{const nh=w/r;y0-=(nh-h)/2;h=nh}
-  const k2=w/AW;vb={x:x0-lp*k2,y:y0,w:SW*k2,h};setVB()}
+function fit(list){const v=fitBox(list.map(p=>({x:X(p.lng),y:Y(p.lat)})),svg.clientWidth,svg.clientHeight,tlLeft(svg.clientWidth));if(v){vb=v;setVB()}}
 const fitDay=()=>fit(stops(S.day).map(x=>place(sel(x)[0])),110);
 function focusCur(){const L=stops(S.day);const x=L[S.cur];if(!x)return;const here=place(sel(x)[0]);const ps=[here];
   x.slot.opts.forEach(o=>{const q=place(o[0]);if(km(q,here)<3)ps.push(q)});
@@ -731,7 +837,7 @@ svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClien
 const slider=document.getElementById('slider');
 const num=s=>{const m=String(s).match(/\d+/g);return m?+m[m.length-1]:0};
 function dayCost(di){let t=0;const L=stops(di);L.forEach((x,i)=>{const p=place(sel(x)[0]);t+=(p.entry||0)+(p.food||0)+(goFor(di,L,i)[0]?.n||0)});if(L.length)t+=homeGo(di,L).n;return t}
-function render(focus){
+function renderPlan(){
   document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===S.day}">${d.label}</button>`).join('')+
    `<span class="spend">Rough spend for the day: <b>₹${dayCost(S.day).toLocaleString('en-IN')}</b> per person</span>`;
   const list=stops(S.day);if(S.cur>=list.length)S.cur=Math.max(0,list.length-1);
@@ -752,9 +858,6 @@ function render(focus){
     <div class="acts"><button class="sm ${x.p.done?'':'pri'}" data-done>${x.p.done?'Undo done':'Done ✓'}</button><button class="sm" data-up aria-label="Move earlier">↑</button><button class="sm" data-dn aria-label="Move later">↓</button><button class="sm" data-open>Details</button><button class="sm" data-skip>${x.slot.custom?'Remove':'Skip'}</button><button class="sm" data-jr>📷 Add memory</button><a class="sm" style="align-self:center;font-size:14px" href="${maps}" target="_blank" rel="noopener">Google Maps</a></div>
     </article>`}).join('')||'<p class="empty">No stops for this day. Turn your habits back on in Your trip.</p>';
   document.getElementById('pos').textContent=list.length?`Stop ${S.cur+1} of ${list.length}`:'';
-  drawMap();
-  if(focus){focusCur();const el=slider.children[S.cur];if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})}
-  fillStopSelect();renderEdit();renderTL();renderTLD();renderLearn();
 }
 function chooseAlt(j){const x=stops(S.day)[S.cur];if(!x)return;learn(place(sel(x)[0]).ic,-.5,'swap');x.p.sel=j;learn(place(sel(x)[0]).ic,1,'swap');save();render(true)}
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.day=+b.dataset.d;S.cur=0;save();render(false);fitDay()});
@@ -865,7 +968,7 @@ const net=document.getElementById('net');
 const hm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).replace(' ',' ');
 function upd(){const on=navigator.onLine!==false;if(on){S.offAt=Date.now();try{store.set(S)}catch(e){}}
   net.textContent=on?`Ready offline · saved ${hm(S.offAt)}`:`Offline · plan, map, cards and SOS still work`;net.style.background=on?'':'var(--mari)';net.style.color=on?'':'#2a1a00'}
-addEventListener('online',upd);addEventListener('offline',upd);upd();setInterval(()=>{if(navigator.onLine!==false&&!document.hidden)upd()},300000);
+APP.on(window,'online',upd);APP.on(window,'offline',upd);upd();APP.every(()=>{if(navigator.onLine!==false&&!document.hidden)upd()},300000);
 net.onclick=()=>offlineDlg('');
 
 /* ---------- SOS ---------- */
@@ -897,6 +1000,15 @@ document.getElementById('btab').addEventListener('click',e=>{const b=e.target.cl
 /* ---------- settings ---------- */
 const LANGS=['English','Hindi','Odia','Bengali','Telugu','Kannada','Malayalam','Marathi','Gujarati','Urdu','Punjabi'];
 S.lang??='English';const langEl=document.getElementById('lang');langEl.innerHTML=LANGS.map(l=>`<option ${l===S.lang?'selected':''}>${l}</option>`).join('');langEl.onchange=()=>{S.lang=langEl.value;save()};
+
+/* problem report: what went wrong, where and when; stays on this phone until you share it */
+function renderErr(){const n=Errors.list().length,el=document.getElementById('errn');if(!el)return;
+  el.textContent=n?`${n} problem${n>1?'s':''} noted on this phone. Copy the report and send it to Claude to fix.`:'No problems noted on this phone.';
+  document.getElementById('errcopy').hidden=!n;document.getElementById('errclear').hidden=!n}
+document.getElementById('errcopy').onclick=async()=>{const r=Errors.report(VER);
+  try{await navigator.clipboard.writeText(r);vtoast('Problem report copied.')}catch(e){openDlg(`<h2>Problem report</h2><textarea readonly rows="8" style="width:100%">${esc(r)}</textarea><button class="sm" data-x>Close</button>`)}};
+document.getElementById('errclear').onclick=()=>{Errors.clear();renderErr()};
+renderErr();
 
 /* ---------- phrasebook & etiquette ---------- */
 const PHR=[['ନମସ୍କାର','Namaskaara','Hello / greetings','नमस्ते'],['ଧନ୍ୟବାଦ','Dhanyabaada','Thank you','धन्यवाद'],['କ୍ଷମା କରିବେ','Kshyama karibe','Sorry / excuse me','माफ़ कीजिए'],['ହଁ / ନାହିଁ','Han / Naahin','Yes / No','हाँ / नहीं'],['ମୁଁ ଓଡ଼ିଆ ଜାଣେନି','Mun Odia jaane ni','I don\'t know Odia','मुझे ओड़िया नहीं आती'],['ଆପଣ ଇଂରାଜୀ କୁହନ୍ତି କି?','Aapana Ingraaji kuhanti ki?','Do you speak English?','क्या आप अंग्रेज़ी बोलते हैं?'],['ଏହା କେତେ?','Eha kete?','How much is this?','यह कितने का है?'],['ବହୁତ ଦାମ୍','Bahut daam','Too expensive','बहुत महँगा है'],['କେତେ ଭଡ଼ା ନେବେ?','Kete bhadaa nebe?','How much is the fare?','कितना किराया लेंगे?'],['ଏଠି ରଖନ୍ତୁ','Ethi rakhantu','Stop here','यहाँ रोकिए'],['ସିଧା / ଡାହାଣ / ବାମ','Sidhaa / daahaana / baama','Straight / right / left','सीधा / दाएँ / बाएँ'],['___ କେଉଁଠି?','___ keunthi?','Where is ___?','___ कहाँ है?'],['ଶୌଚାଳୟ କେଉଁଠି?','Shauchaalaya keunthi?','Where is the toilet?','शौचालय कहाँ है?'],['ପାଣି','Paani','Water','पानी'],['ରାଗ କମ୍ ଦେବେ','Raaga kam debe','Less spicy, please','तीखा कम'],['ଗୋଟେ ଚା ଦିଅନ୍ତୁ','Gote chaa diantu','One tea, please','एक चाय दीजिए'],['ବହୁତ ଭଲ ଲାଗିଲା','Bahut bhala laagila','It\'s really good','बहुत अच्छा है'],['ସାହାଯ୍ୟ କରନ୍ତୁ!','Saahaajya karantu!','Help!','मदद!'],['ଡାକ୍ତରଖାନା','Daaktarakhaanaa','Hospital','अस्पताल'],['ଥାନା','Thaanaa','Police station','पुलिस थाना']];
@@ -1095,7 +1207,7 @@ function renderTL(){const L=stops(S.day);const bar=document.getElementById('tlba
   document.getElementById('tlticks').innerHTML=Array.from({length:Math.floor(span/180)+1},(_,j)=>t0+j*180).map(m=>`<span style="left:${pc(m)}">${tShort(tfmt(m)).replace(':00','')}</span>`).join('');
   sum.innerHTML=`<b>Day by the hour</b> · ${esc(L[0].slot.t)} to ${esc(L[L.length-1].slot.t)}${late?` · <span class="late">running about ${late} min late</span>`:tight?` · <span class="late">${tight} tight gap${tight>1?'s':''}</span>`:''}`;
   bar.onclick=e=>{const b=e.target.closest('[data-tl]');if(!b)return;S.cur=+b.dataset.tl;save();render(false);openStop(S.cur)}}
-setInterval(()=>{if(!document.hidden)renderTL()},60000);
+APP.every(()=>{if(!document.hidden)Errors.guard('hour-strip',renderTL)},60000);
 
 /* ---------- edit mode: press and hold ---------- */
 let editing=false;const mapwrap=document.getElementById('mapwrap'),emenu=document.getElementById('emenu');
@@ -1124,13 +1236,40 @@ function menuFor(el,cx,cy){const L=stops(S.day);let h='';
   const mh=emenu.offsetHeight,top=Math.max(54,Math.min(cy-r.top+8,r.height-mh-10));emenu.style.top=top+'px'}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&editing&&!dlg.open)exitEdit()});
 
+/* ---------- controller: layout (the one owner of "which view is big"; switches never stack up or loop) ---------- */
+function Layout({wrap,panel,scope,relayout,renderPanel,save}){
+  const st={open:wrap.classList.contains('tlo'),swap:wrap.classList.contains('swap')};
+  let cancelT=null,cancelF=null,busy=false,last=null,lastPW=null,panelF=null,resizeF=null;
+  const sz=el=>{const r=el.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)};
+  const run=()=>{cancelF=null;busy=true;try{Errors.guard('layout',relayout)}finally{last=sz(wrap);busy=false}};
+  const schedule=ms=>{if(cancelT)cancelT();if(cancelF){cancelF();cancelF=null}
+    if(!ms){cancelF=scope.frame(run);return}
+    cancelT=scope.later(()=>{cancelT=null;cancelF=scope.frame(run)},ms)};
+  const apply=()=>{wrap.classList.toggle('tlo',st.open);wrap.classList.toggle('swap',st.swap);
+    if(panel){panel.setAttribute('aria-hidden',String(!st.open));panel.inert=!st.open}
+    const b=wrap.ownerDocument.getElementById('pgswap');if(b){b.setAttribute('aria-pressed',String(st.swap));b.setAttribute('aria-label',st.swap?'Put the map back in the big view':'Show progress in the big view')}};
+  const api={
+    get:()=>({...st}),
+    set(next,user){const was={...st};
+      if('open' in next)st.open=!!next.open;if('swap' in next)st.swap=!!next.swap;
+      if('open' in next&&!next.open)st.swap=false;if(st.swap)st.open=true;
+      if(was.open===st.open&&was.swap===st.swap){return false}
+      apply();if(user)Errors.guard('layout-save',()=>save({...st}));
+      if(st.open&&!was.open)Errors.guard('panel',renderPanel);
+      schedule(st.open!==was.open?300:80);return true},
+    toggleSwap(user){return api.set({swap:!st.swap},user)},
+    relayoutSoon:()=>schedule(0),
+    dispose(){if(cancelT)cancelT();if(cancelF)cancelF()}};
+  last=sz(wrap);
+  scope.observe(ResizeObserver,wrap,()=>{if(busy||resizeF)return;resizeF=scope.frame(()=>{resizeF=null;if(busy)return;const s=sz(wrap);if(s===last)return;last=s;schedule(0)})});
+  if(panel)scope.observe(ResizeObserver,panel,()=>{if(panelF||!st.open)return;panelF=scope.frame(()=>{panelF=null;const w=Math.round(panel.getBoundingClientRect().width);if(w===lastPW)return;lastPW=w;Errors.guard('panel',renderPanel)})});
+  apply();return api}
+
 /* ---------- day timeline: top to bottom, slides in from the left ---------- */
 const tld=document.getElementById('tld'),tldl=document.getElementById('tldl'),tlob=document.getElementById('tlopen');
 const tlIsOpen=()=>mapwrap.classList.contains('tlo');
-function setTL(open,user){mapwrap.classList.toggle('tlo',open);tlob.setAttribute('aria-expanded',String(open));tld.setAttribute('aria-hidden',String(!open));tld.inert=!open;
-  if(user){S.pgOpen=open?1:0;save()}
-  if(open){renderTLD();const on=tldl.querySelector('.cur')||tldl.querySelector('.now');if(on)try{on.scrollIntoView({block:'center'})}catch(e){}}
-  setTimeout(()=>{setVB();focusCur();renderTLD()},open?300:0)}
+function setTL(open,user){tlob.setAttribute('aria-expanded',String(open));LAYOUT.set({open},user);
+  if(open){const on=tldl.querySelector('.cur')||tldl.querySelector('.now');if(on)tldl.scrollTop=Math.max(0,on.offsetTop-tldl.clientHeight/2)}}
 let MEMC={};
 async function countMem(){try{const es=await allEntries();const c={};es.forEach(e=>{if(!e.stop)return;c[e.stop]=(c[e.stop]||0)+((e.photos&&e.photos.length)||0)+(e.video||e.audio||e.file||e.link?1:0)+(e.text||e.people||e.rating?1:0)});MEMC=c}catch(e){}}
 function nowIdxD(di,L){const n=istNow();if(n.date!==TRIPDATE[di])return -1;for(let i=0;i<L.length;i++){const x=L[i];if(x.p.done||x.slot.home)continue;const e=i<L.length-1?tmin(L[i+1].slot.t):tmin(x.slot.t)+75;if(n.min<e)return i}return -1}
@@ -1168,11 +1307,13 @@ function drawPgPath(){const ol=tldl;const old=ol.querySelector('.pgpath');if(old
   let dD='',dA='';for(let i=1;i<P.length;i++){const c=seg(P[i-1],P[i],i%2?1:-1),m=`M${P[i-1].x.toFixed(1)},${P[i-1].y.toFixed(1)}`;if(i<=last)dD+=m+c;else dA+=m+c}
   const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','pgpath');sv.setAttribute('width',ol.scrollWidth);sv.setAttribute('height',ol.scrollHeight);sv.setAttribute('aria-hidden','true');
   sv.innerHTML=`<path class="pa" d="${dA}"/><path class="pd" d="${dD}"/>`;ol.prepend(sv)}
-/* map and progress swap places */
-function setSwap(on,user){mapwrap.classList.toggle('swap',on);if(on&&!tlIsOpen())setTL(true,false);
-  const b=document.getElementById('pgswap');if(b){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Put the map back in the big view':'Show progress in the big view')}
-  if(user){S.swap=on?1:0;save()}setTimeout(()=>{setVB();focusCur();renderTLD()},80)}
-document.getElementById('pgswap').onclick=()=>setSwap(!mapwrap.classList.contains('swap'),true);
+/* map and progress swap places: the layout controller owns the switch */
+function setSwap(on,user){LAYOUT.set({swap:on},user)}
+const LAYOUT=Layout({wrap:mapwrap,panel:tld,scope:APP,
+  relayout(){if(!mapwrap.offsetWidth)return;setVB();focusCur();renderTLD()},
+  renderPanel:renderTLD,
+  save(st){S.pgOpen=st.open?1:0;S.swap=st.swap?1:0;save()}});
+document.getElementById('pgswap').onclick=()=>LAYOUT.toggleSwap(true);
 document.getElementById('pgswap2').onclick=()=>setSwap(true,true);
 /* visited from your location: within about 150 m for 5 minutes */
 const NEAR={};
@@ -1180,7 +1321,6 @@ function autoVisit(){if(!YOU||Date.now()-YOU.at>180000||(YOU.acc||0)>150)return;
   stops(di).forEach(x=>{if(x.p.done||x.slot.home)return;const p=place(sel(x)[0]);if(!p||p.lat==null)return;const ref=di+':'+x.p.k;
     if(km(YOU,p)<=0.15){NEAR[ref]=NEAR[ref]||Date.now();if(Date.now()-NEAR[ref]>=300000){delete NEAR[ref];x.p.done=true;x.p.auto=1;learn(p.ic,.5,'done');save();render(false);
       vtoast(`Marked ${p.name.split(',')[0]} visited from your location.`,()=>{x.p.done=false;delete x.p.auto;save();render(false)})}}else delete NEAR[ref]})}
-try{new ResizeObserver(()=>{if(tlIsOpen())renderTLD()}).observe(tld)}catch(e){}
 tlob.onclick=()=>setTL(true,true);document.getElementById('tlclose').onclick=()=>setTL(false,true);document.getElementById('tlplay').onclick=()=>startPlay({day:S.day});
 tldl.addEventListener('click',e=>{const dh=e.target.closest('.tday');if(dh){S.day=+dh.dataset.d;S.cur=0;save();render(true);return}
   const li=e.target.closest('.tr');if(!li)return;const di=+li.dataset.d,i=+li.dataset.i;const L=stops(di),x=L[i];if(!x)return;
@@ -1194,7 +1334,7 @@ tldl.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.classList.cont
 (()=>{let sx=null;tld.addEventListener('pointerdown',e=>{sx=e.clientX});tld.addEventListener('pointerup',e=>{if(sx!==null&&e.clientX-sx<-60)setTL(false,true);sx=null});
   const ed=document.getElementById('tledge');let ex=null;ed.addEventListener('pointerdown',e=>{ex=e.clientX;try{ed.setPointerCapture(e.pointerId)}catch(_){}});
   ed.addEventListener('pointerup',e=>{if(ex!==null&&(e.clientX-ex>30||Math.abs(e.clientX-ex)<6))setTL(true,true);ex=null})})();
-let lastNi=null;setInterval(()=>{if(document.hidden||window.__pbOn)return;autoVisit();renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni},60000);
+let lastNi=null;APP.every(()=>Errors.guard('minute',()=>{if(document.hidden||window.__pbOn)return;autoVisit();renderTLD();const ni=nowIdx(stops(S.day));if(lastNi!==null&&ni!==lastNi)drawMap();lastNi=ni}),60000);
 
 /* ---------- where am I: a live "You" dot ---------- */
 const locb=document.getElementById('locb');let youW=null;
@@ -1513,8 +1653,8 @@ async function startPlay(opt={}){if(PB.on)stopPlay(true);
   if(document.getElementById('v-plan')?.hidden){document.querySelector('[data-v="plan"]')?.click()}
   try{if(dlg.open)closeDlg()}catch(e){}
   PB.items=pbItems();if(!PB.items.length){vtoast('There are no stops to play yet.');return}
-  PB.saved={day:S.day,cur:S.cur,vb:{...vb},tl:mapwrap.classList.contains('tlo')};PB.on=true;window.__pbOn=true;PB.paused=false;PB.speed=1;
-  if(PB.saved.tl)setTL(false);if(typeof exitEdit==='function'&&editing)exitEdit();
+  PB.saved={day:S.day,cur:S.cur,vb:{...vb},lay:LAYOUT.get()};PB.on=true;window.__pbOn=true;PB.paused=false;PB.speed=1;
+  if(PB.saved.lay.open)LAYOUT.set({open:false});if(typeof exitEdit==='function'&&editing)exitEdit();
   mapwrap.classList.add('playing');document.body.classList.add('pbbody');const el=pbUI();el.hidden=false;
   document.getElementById('pbspd').textContent='1×';const pp=document.getElementById('pbpp');pp.onclick=()=>pbPause(!PB.paused);
   const r=document.getElementById('pbr');r.max=PB.items.length-1;
@@ -1524,7 +1664,7 @@ async function startPlay(opt={}){if(PB.on)stopPlay(true);
   pp.focus({preventScroll:true});PB.tok++;pbRun(start,PB.tok,true)}
 function stopPlay(quiet){if(!PB.on)return;PB.tok++;cancelAnimationFrame(PB.raf);pbStopMedia();PB.on=false;window.__pbOn=false;
   mapwrap.classList.remove('playing');document.body.classList.remove('pbbody');const el=document.getElementById('pb');if(el)el.hidden=true;
-  const s=PB.saved;if(s){S.day=s.day;S.cur=s.cur;render(false);vb=s.vb;setVB();if(s.tl)setTL(true)}svg.querySelector('#pbtrav')?.remove()}
+  const s=PB.saved;if(s){S.day=s.day;S.cur=s.cur;render(false);vb=s.vb;setVB();if(s.lay&&s.lay.open)LAYOUT.set(s.lay)}svg.querySelector('#pbtrav')?.remove()}
 
 /* ---------- offline kit per stop ---------- */
 const TA={station:'ପୁରୀ ରେଳ ଷ୍ଟେସନ',stationback:'ପୁରୀ ରେଳ ଷ୍ଟେସନ',kit:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',race:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',postrace:'ତାଜ ପୁରୀ ରିସର୍ଟ, ସିପାସୁରୁବିଲି',jagannath:'ଶ୍ରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର',anandabazar:'ଆନନ୍ଦ ବଜାର, ଶ୍ରୀମନ୍ଦିର',bluesunset:'ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍ (ଗୋଲ୍ଡେନ ବିଚ୍)',bluesunrise:'ବ୍ଲୁ ଫ୍ଲାଗ ବିଚ୍ (ଗୋଲ୍ଡେନ ବିଚ୍)',swarga:'ସ୍ୱର୍ଗଦ୍ୱାର',swargarise:'ସ୍ୱର୍ଗଦ୍ୱାର',konark:'କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର',chandrabhaga:'ଚନ୍ଦ୍ରଭାଗା ବେଳାଭୂମି, କୋଣାର୍କ',raghurajpur:'ରଘୁରାଜପୁର କଳାକାର ଗ୍ରାମ'};
@@ -1542,7 +1682,7 @@ function kitFor(i,x,p){const L=stops(S.day);const gl=goFor(S.day,L,i)[0];const f
   <p><b>Nearest hospital:</b> ${esc(h.r[0])}, ${esc(h.r[1])}, ${tel(h.r[2])} (${h.d.toFixed(1)} km). <b>Police:</b> ${esc(POL[pi][0])}, ${tel(POL[pi][2])}. <b>Any emergency:</b> ${tel('112')}.</p>
   <p class="note">Odia names are my spelling; if someone looks unsure, show the English line too.</p></details>`}
 let DL=null;cu('downloads').then(d=>{DL=d}).catch(()=>{});
-async function saveCopy(){const st=JSON.stringify(S).replace(/</g,'\\u003c');const html=SRC.replace('<script>\n{','<script>window.__MS='+st+'<\/script>\n<script>\n{');
+async function saveCopy(){const st=JSON.stringify(S).replace(/</g,'\\u003c');const html=SRC.replace(/<script type="application\/json" id="ms-state">[\s\S]*?<\/script>\n?/,'').replace('<script>\n{','<script type="application/json" id="ms-state">'+st+'<\/script>\n<script>\n{');
   if(!DL){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Mansooba-Puri.html';document.body.appendChild(a);a.click();a.remove();return 'ok'}catch(e){return 'no'}}try{await DL.save({filename:'Mansooba-Puri.html',data:html,mimeType:'text/html'});return 'ok'}catch(e){return 'no'}}
 document.getElementById('offb').textContent='Save a spare copy as a file';
 document.getElementById('offb').insertAdjacentHTML('afterend','<p class="note" id="offn">Saves one file with your plan and changes. A spare copy as one file. The installed app already works with no signal. Your journal stays in the app.</p>');
@@ -1619,6 +1759,17 @@ function openHelp(){micFor='help';const body=openDlg(`<h2 style="padding-right:4
 function helpAsk(t){t=(t||'').trim();if(!t)return;const map={'emergency numbers':'emergency number','nearest hospital':'nearest hospital','is it open now?':'when open','auto fare':'auto fare','is there a ticket?':'ticket fee'};const a=faqAnswer(map[t.toLowerCase()]||t);const el=document.getElementById('ha');el.hidden=false;el.innerHTML=a.html;speak(a.say)}
 document.getElementById('helpb').onclick=openHelp;
 
+/* ---------- controller: render (each view draws inside its own boundary; one failing view never blanks the rest) ---------- */
+function render(focus){const G=Errors.guard;
+  G('plan',renderPlan);G('map',drawMap);
+  if(focus)G('focus',()=>{focusCur();const el=slider.children[S.cur];if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})});
+  G('stop-select',fillStopSelect);G('edit',renderEdit);G('hour-strip',renderTL);G('progress',renderTLD);G('taste',renderLearn)}
+/* every view's draw is its own boundary, wherever it is called from */
+renderPlan=Errors.wrap('plan',renderPlan);drawMap=Errors.wrap('map',drawMap);layoutPins=Errors.wrap('map-labels',layoutPins);
+renderTLD=Errors.wrap('progress',renderTLD);drawPgPath=Errors.wrap('progress-path',drawPgPath);renderTL=Errors.wrap('hour-strip',renderTL);
+renderEdit=Errors.wrap('edit',renderEdit);fillStopSelect=Errors.wrap('stop-select',fillStopSelect);renderLearn=Errors.wrap('taste',renderLearn);
+renderChecks=Errors.wrap('checklist',renderChecks);renderHabits=Errors.wrap('habits',renderHabits);renderErr=Errors.wrap('problem-report',renderErr);showPage=Errors.wrap('diary',showPage);
+
 /* ---------- start ---------- */
 openDB().then(d=>{idb=d;countMem().then(renderTLD);takeShared()});
 {const _n=istNow();const _d=TRIPDATE.indexOf(_n.date);if(_d>=0&&DAYS[_d]){S.day=_d;const _i=nowIdx(stops(_d));if(_i>=0)S.cur=_i;save()}}
@@ -1627,7 +1778,9 @@ const start=(location.hash||'').slice(1);if(start==='stop'||start==='route'){try
 if(!S.offSeen){setTimeout(()=>{if(!dlg.open){offlineDlg('');S.offSeen=1;save()}},1500)}
 setTimeout(()=>{const m=document.getElementById('mlegend');if(m)m.classList.add('gone')},9000);
 requestAnimationFrame(()=>{setTL(S.pgOpen!=null?!!S.pgOpen:true,false);if(S.swap)setSwap(true,false);(TRIPDATE.includes(istNow().date)?focusCur:fitDay)();if(['check','journal','diary','trip','budget','talk'].includes(start))gotoTab(start)});
-new ResizeObserver(()=>{if(!document.getElementById('v-plan').hidden)focusCur()}).observe(document.getElementById('mapwrap'));
+let errToast=0;APP.add(Errors.onError(e=>{renderErr();if(e.where==='load'||Date.now()-errToast<30000)return;errToast=Date.now();
+  try{vtoast('Something went wrong in one part of the app. The rest still works, and Settings has a problem report.')}catch(_){}}));
+APP.on(window,'pagehide',()=>MODEL.flush());APP.on(document,'visibilitychange',()=>{if(document.hidden)MODEL.flush()});
 }
 </script>
 <script>
