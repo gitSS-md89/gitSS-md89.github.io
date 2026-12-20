@@ -13,7 +13,7 @@
     lang: LANGS.includes(store.get("lang", "en")) ? store.get("lang", "en") : "en",
     q: "", turn: 0, fresh: false,
     fturn: 0, dist: 1, pay: "cod", checks: {}, outcome: null,
-    closed: {}, chosen: {}, sent: false, sellErr: "", logo: false, videos: []
+    closed: {}, chosen: {}
   };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -243,58 +243,8 @@
     if (r) r.addEventListener("click", () => { S.outcome = "reject"; render(); });
   }
 
-  /* ---------- becoming an owner ---------- */
-  const SF = ["what", "name", "price", "details", "concept", "why"];
-  const FL = { what: "fWhat", name: "fName", price: "fPrice", details: "fDetails", concept: "fConcept", why: "fWhy" };
-  const form = () => store.get("sell", {});
-  function logoSVG(name) {
-    const words = String(name || "V V").trim().split(/\s+/);
-    const init = (words[0][0] + (words[1] ? words[1][0] : "")).toUpperCase();
-    let h = 0; for (const ch of name || "vv") h = (h * 31 + ch.charCodeAt(0)) % 360;
-    return `<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="${esc(init)}"><circle cx="50" cy="50" r="44" fill="hsl(${h} 55% 45%)"/>
-      <circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><text x="50" y="62" text-anchor="middle" font-size="34" font-family="Baloo 2, sans-serif" fill="#fff"></text></svg>`;
-  }
-  function viewSell() {
-    const steps = ["j1", "j2", "j3", "j4"].map((k, i) => `<div class="stepx${S.sent && i === 0 ? " now" : ""}"><span class="n">${i + 1}</span><div>
-      <h3>${t(k)}</h3><p class="note">${t(k + "t")}</p>${S.sent && i === 0 ? `<p class="now-l">${t("now")}</p>` : ""}</div></div>`).join("");
-    return `<section class="band"><div class="col">
-      <h1>${t("sellTitle")}</h1><p class="lead">${t("sellLead")}</p><p><i>${t("sellPitch")}</i></p>
-      ${S.sent ? `<p class="ok" role="status">✓ ${t("received")}</p><button class="pill" type="button" id="another" style="justify-self:start">${t("another")}</button>` : `<form id="sellForm" class="col" novalidate>
-        ${SF.map(k => `<div class="field"><label for="f_${k}">${t(FL[k])}</label>${["details", "concept", "why"].includes(k)
-          ? `<textarea id="f_${k}" data-k="${k}"></textarea>`
-          : `<input id="f_${k}" data-k="${k}" ${k === "price" ? 'type="number" min="1" inputmode="numeric"' : 'type="text"'}>`}</div>`).join("")}
-        <div class="field"><label for="f_video">${t("fVideo")}</label><input id="f_video" type="file" accept="video/*" multiple><p class="note" id="vids">${S.videos.map(esc).join(", ") || t("fVideoNote")}</p></div>
-        <div class="row"><button class="pill" type="button" id="aiDesc">${t("aiDesc")}</button><button class="pill" type="button" id="aiLogo">${t("aiLogo")}</button><span id="logoBox"></span></div>
-        <p class="note">${t("aiNote")}</p><p class="note">${t("gst")}</p>
-        <p class="err" id="sellErr" role="alert">${esc(S.sellErr)}</p>
-        <button class="pill solid" type="submit">${t("submit")}</button></form>`}
-      <h2>${t("journey")}</h2><div class="path">${steps}</div>
-    </div></section>`;
-  }
-  function bindSell() {
-    const an = $("#another"); if (an) an.addEventListener("click", () => { S.sent = false; S.logo = false; S.videos = []; render(); $("#f_what").focus(); });
-    const f = $("#sellForm"); if (!f) return;
-    const v = form();
-    f.querySelectorAll("[data-k]").forEach(el => {
-      el.value = v[el.dataset.k] || "";
-      el.addEventListener("input", () => { const cur = form(); cur[el.dataset.k] = el.value; store.set("sell", cur); });
-    });
-    const showLogo = () => { const box = $("#logoBox"); box.innerHTML = logoSVG($("#f_name").value || $("#f_what").value); const w = ($("#f_name").value || $("#f_what").value || "V V").trim().split(/\s+/); box.querySelector("text").textContent = ((w[0] || "V")[0] + (w[1] ? w[1][0] : "")).toUpperCase(); };
-    if (S.logo) showLogo();
-    $("#aiLogo").addEventListener("click", () => { S.logo = true; showLogo(); });
-    $("#aiDesc").addEventListener("click", () => {
-      const name = $("#f_name").value.trim() || $("#f_what").value.trim(), c = $("#f_concept").value.trim();
-      if (!name) { S.sellErr = t("need", { f: t("fName") }); $("#sellErr").textContent = S.sellErr; $("#f_name").focus(); return; }
-      const d = $("#f_details"); d.value = t("aiDescDraft", { n: name, c }).replace(/\s+/g, " ").trim(); d.dispatchEvent(new Event("input"));
-    });
-    $("#f_video").addEventListener("change", e => { S.videos = [...e.target.files].map(x => x.name); $("#vids").textContent = S.videos.join(", ") || t("fVideoNote"); });
-    f.addEventListener("submit", e => {
-      e.preventDefault();
-      const miss = ["what", "name", "price", "details"].filter(k => !f.querySelector(`[data-k="${k}"]`).value.trim());
-      if (miss.length) { S.sellErr = t("need", { f: miss.map(k => t(FL[k])).join(", ") }); $("#sellErr").textContent = S.sellErr; $("#f_" + miss[0]).focus(); return; }
-      S.sellErr = ""; S.sent = true; store.set("sell", {}); render();
-    });
-  }
+  /* ---------- becoming an owner: the Phase 1 screens live in seller.js ---------- */
+  const P1 = window.VV_P1({ t, esc, rs, $, store, lang: () => S.lang, render: () => render() });
 
   /* ---------- frame, language and routing ---------- */
   function chrome() {
@@ -314,7 +264,8 @@
     let m;
     if ((m = h.match(/^world-([a-z]+)$/)) && byId(m[1])) return { v: "world", p: byId(m[1]) };
     if ((m = h.match(/^door-([a-z]+)$/)) && byId(m[1])) return { v: "door", p: byId(m[1]) };
-    if (h === "sell") return { v: "sell" };
+    const p1 = P1.match(h);
+    if (p1) return { v: "p1", r: p1 };
     return { v: "home" };
   }
   function render() {
@@ -322,14 +273,15 @@
     const r = route(), view = $("#view");
     if (r.v === "world") { view.innerHTML = viewWorld(r.p); bindWorld(r.p); }
     else if (r.v === "door") { view.innerHTML = viewDoor(r.p); bindDoor(r.p); }
-    else if (r.v === "sell") { view.innerHTML = viewSell(); bindSell(); }
+    else if (r.v === "p1") { view.innerHTML = P1.view(r.r); P1.bind(r.r); }
     else { view.innerHTML = viewHome(); bindHome(); }
   }
-  let last = null;
+  let last = null, lastP1 = "";
   window.addEventListener("hashchange", () => {
     const r = route();
     if (r.v === "door" && (last !== "door")) { S.checks = {}; S.outcome = null; }
     if (r.v === "world" && last !== "world") S.fturn = 0;
+    if (r.v === "p1") { const key = r.r.v + (r.r.id || ""); if (key !== lastP1) P1.enter(r.r); lastP1 = key; } else lastP1 = "";
     last = r.v; render(); window.scrollTo(0, 0); $("#view").focus({ preventScroll: true });
   });
   $("#lang").addEventListener("click", () => { S.lang = LANGS[mod(LANGS.indexOf(S.lang) + 1, 3)]; store.set("lang", S.lang); render(); $("#lang").focus(); });
@@ -338,10 +290,10 @@
     e.preventDefault(); S.lang = LANGS[mod(LANGS.indexOf(S.lang) + (e.key === "ArrowRight" ? 1 : -1), 3)]; store.set("lang", S.lang); render(); $("#lang").focus();
   });
   document.addEventListener("keydown", e => {
-    if (e.target.closest("input, textarea, .lang")) return;
+    if (e.target.closest("input, textarea, select, .lang")) return;
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     const r = route(), step = e.key === "ArrowRight" ? 1 : -1;
-    if (r.v === "home") turnRing(step); else if (r.v === "world") turnFacet(r.p, step);
+    if (r.v === "home") turnRing(step); else if (r.v === "world") turnFacet(r.p, step); else if (r.v === "p1" && r.r.v === "queue") P1.turn(step);
   });
   last = route().v;
   render();
