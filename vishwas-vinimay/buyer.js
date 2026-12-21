@@ -1,5 +1,6 @@
 /* Vishwas Vinimay, Phase 2 screens for buyers: the three price lines (with the sum behind the
-   delivery fee), the cart, checkout in test mode, my orders and one order.
+   delivery fee), the cart, checkout in test mode, my orders and one order. Each order's parcels,
+   their door codes and their door checks come from Phase 3 (ship.js, through ctx.ship).
    Model: buy.js (rules shared with the server). This file holds the views and their controller.
    Test mode: no money moves and nothing is delivered. Data stays on this device. */
 window.VV_P2 = function (ctx) {
@@ -25,7 +26,8 @@ window.VV_P2 = function (ctx) {
   }
   function orders() { var o = store.get("orders", []); return Array.isArray(o) ? o.filter(okOrder) : []; }
   function setOrders(o) { store.set("orders", o.slice(-MAX_ORDERS)); }
-  function buyer() { var b = store.get("buyer", null); return b && typeof b === "object" ? b : { rejections: 0 }; }
+  // refusals with no fault come from the door checks of this buyer's parcels (Phase 3)
+  function buyer() { return { rejections: ctx.ship.refusals() }; }
   function find(id) { return ctx.find(id); }
   function name(id) { var p = find(id); return p ? ctx.tx(p.name) : id; }
   function sellerName(par) { var p = find(par.lines[0].id); return p ? ctx.tx(p.maker) : par.seller; }
@@ -232,6 +234,7 @@ window.VV_P2 = function (ctx) {
       }
       var all = orders(), o = Object.assign(r.order, { key: V.key, lines: r.order.quote.parcels.reduce(function (a, p) { return a.concat(p.lines); }, []) });
       all.push(o); setOrders(all); setCart([]);
+      ctx.ship.bookOrder(o);
       store.set("address", { name: o.address.name, line: o.address.line, landmark: o.address.landmark, phone: form().phone });
       V.busy = false; V.form = null;
       location.hash = "order-" + o.id;
@@ -271,14 +274,17 @@ window.VV_P2 = function (ctx) {
     o.ref = o.ref || "VV-TEST-" + id.slice(3);
     PAY.pay({ total: o.total, ref: o.ref, app: "vishwas-vinimay" }).then(function (r) {
       var now = orders(), x = now.find(function (y) { return y.id === id; });
-      if (r.ok && x && x.state === "awaiting_payment") { x.state = "paid_held"; x.ref = r.ref; x.paidAt = Date.now(); setOrders(now); }
+      if (r.ok && x && x.state === "awaiting_payment") { x.state = "paid_held"; x.ref = r.ref; x.paidAt = Date.now(); setOrders(now); ctx.ship.bookOrder(x); }
       else if (x && !x.ref) { x.ref = o.ref; setOrders(now); }
       if (location.hash === "#order-" + id) ctx.render();
     });
   }
 
   /* ---------- my orders, and one order ---------- */
-  function stateLine(o) { return '<p class="state ' + esc(o.state) + '">' + t("s_" + o.state) + "</p>"; }
+  function stateLine(o) {
+    var st = ctx.ship.stage(o), k = st === o.state ? "s_" + o.state : "st_" + st;
+    return '<p class="state ' + esc(st) + '">' + t(k) + "</p>";
+  }
   function viewOrders() {
     var all = orders().slice().reverse();
     if (!all.length) return '<section class="band"><div class="col center"><div class="core-zero" aria-hidden="true">0</div><h1>' + t("ordersNone") + '</h1><a class="pill solid" href="#home">' + t("toCircle") + "</a></div></section>";
@@ -288,32 +294,36 @@ window.VV_P2 = function (ctx) {
           esc((o.lines || []).map(function (l) { return name(l.id) + " × " + l.qty; }).join(", ")) + " · " + rs(o.total) + "</p></li>";
       }).join("") + "</ul></div></section>";
   }
+  // once parcels move, the lead line follows them, not the order's first state
+  function leadOf(o) { var st = ctx.ship.stage(o); return (st === o.state || st === "shipping") ? t("t_" + o.state, { r: o.ref || "" }) : t("tl_" + st); }
   function viewOrder(id) {
     var o = orders().find(function (x) { return x.id === id; });
     if (!o) return '<section class="band"><div class="col"><h1>' + t("orderMissing") + '</h1><a class="pill" href="#orders">' + t("ordersTitle") + "</a></div></section>";
-    var canCancel = o.state === "placed" || o.state === "awaiting_payment" || o.state === "paid_held";
+    var canCancel = (o.state === "placed" || o.state === "awaiting_payment" || o.state === "paid_held") && ctx.ship.canCancel(o);
     return '<section class="band"><div class="col"><a class="pill" href="#orders" style="justify-self:start">← ' + t("ordersTitle") + "</a>" +
       "<h1>" + esc(t("orderTitle", { id: o.id })) + '</h1><p class="testbar">' + t("testMode") + "</p>" + stateLine(o) +
-      '<p class="lead">' + esc(t("t_" + o.state, { r: o.ref || "" })) + "</p>" +
+      '<p class="lead">' + esc(leadOf(o)) + "</p>" +
       (o.state === "awaiting_payment" ? '<button class="pill solid" type="button" id="payNow">' + esc(t("payNow", { n: rs(o.total) })) + "</button>" : "") +
       "<h2>" + t("whatComes") + '</h2><ul class="olist">' + (o.lines || []).map(function (l) { return "<li>" + esc(name(l.id)) + " × " + esc(l.qty) + ' <span class="note">' + rs(l.sub) + "</span></li>"; }).join("") + "</ul>" +
       lines(o.quote, { id: "o" + o.id }) +
       "<h2>" + t("whereTo") + "</h2><p>" + esc(o.address.name) + "<br>" + esc(o.address.line) + (o.address.landmark ? "<br>" + esc(o.address.landmark) : "") +
       "<br>" + esc(t("pinShort", { pin: o.quote.pin })) + " · " + esc(maskPhone(o.address.phone)) + "</p>" +
       "<h2>" + t("atDoorTitle") + '</h2><p class="note">' + t(o.pay === "cod" ? "atDoorCod" : "atDoorUpi") + "</p>" +
-      '<a class="pill" href="#door-' + esc((o.lines[0] || {}).id || "") + '">' + t("seeDoor") + "</a>" +
+      ctx.ship.orderBlock(o) +
       (canCancel ? '<button class="pill" type="button" id="cancelOrder">' + t("cancelOrder") + "</button>" : "") +
       (V.confirmCancel ? '<div class="nudge"><p>' + t(o.state === "paid_held" ? "cancelSureUpi" : "cancelSure") + '</p><div class="row"><button class="pill solid" type="button" id="cancelYes">' + t("cancelYes") + '</button><button class="pill" type="button" id="cancelNo">' + t("cancelNo") + "</button></div></div>" : "") +
       "</div></section>";
   }
   function bindOrder(id) {
     bindLines(function () { ctx.render(); });
+    ctx.ship.bindOrderBlock();
     var p = $("#payNow"); if (p) p.addEventListener("click", function () { payNow(id); });
     var c = $("#cancelOrder"); if (c) c.addEventListener("click", function () { V.confirmCancel = true; ctx.render(); var y = $("#cancelYes"); if (y) y.focus(); });
     var n = $("#cancelNo"); if (n) n.addEventListener("click", function () { V.confirmCancel = false; ctx.render(); });
     var y = $("#cancelYes"); if (y) y.addEventListener("click", function () {
       var all = orders(), o = all.find(function (x) { return x.id === id; });
-      if (o && ["placed", "awaiting_payment", "paid_held"].indexOf(o.state) >= 0) { o.refund = o.state === "paid_held"; o.state = "cancelled"; o.cancelledAt = Date.now(); setOrders(all); }
+      // the parcels are cancelled with the order, all at once; once one is picked up, the buyer refuses at the door instead
+      if (o && ["placed", "awaiting_payment", "paid_held"].indexOf(o.state) >= 0 && ctx.ship.cancelOrder(o)) { o.refund = o.state === "paid_held"; o.state = "cancelled"; o.cancelledAt = Date.now(); setOrders(all); }
       V.confirmCancel = false; ctx.render();
     });
   }

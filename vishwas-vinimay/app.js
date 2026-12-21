@@ -1,5 +1,5 @@
 /* Vishwas Vinimay preview: the circle, search, a product's world, the door check, the seller path
-   (Phase 1, seller.js) and buying (Phase 2, buyer.js). Front end only, with sample data. */
+   (Phase 1, seller.js), buying (Phase 2, buyer.js) and delivery with the door check (Phase 3, ship.js). Front end only, with sample data. */
 {
   const I = window.VV_I18N, SAMPLE = window.VV_PRODUCTS, ART = window.VV_ART, B = window.VV_BUY;
   const LANGS = ["en", "hi", "od"], HTML_LANG = { en: "en", hi: "hi", od: "or" };
@@ -265,8 +265,10 @@
 
   /* ---------- becoming an owner: the Phase 1 screens live in seller.js ---------- */
   P1 = window.VV_P1({ t, esc, rs, $, store, lang: () => S.lang, render: () => render() });
+  /* ---------- delivery and the door check: the Phase 3 screens live in ship.js ---------- */
+  const P3 = window.VV_P3({ t, esc, rs, $, store, tx, find: byId, lang: () => S.lang, render: () => render() });
   /* ---------- buying: the Phase 2 screens live in buyer.js ---------- */
-  const P2 = window.VV_P2({ t, esc, rs, $, store, tx, art, find: byId, render: () => render(), badge: () => badge() });
+  const P2 = window.VV_P2({ t, esc, rs, $, store, tx, art, find: byId, ship: P3, render: () => render(), badge: () => badge() });
   function badge() {
     const n = P2.count(), c = $("#cartLink");
     if (!c) return;
@@ -283,6 +285,8 @@
     $("#sellLink").textContent = t("sell");
     badge();
     const ol = $("#ordersLink"); if (ol) ol.textContent = t("ordersTitle");
+    const pl = $("#packLink"); if (pl) pl.textContent = t("packTitle");
+    const rl = $("#runLink"); if (rl) rl.textContent = t("runTitle");
     $("#sampleNote").textContent = t("sample");
     $("#footNote").textContent = t("footer");
     const L = $("#lang");
@@ -294,6 +298,8 @@
     let m;
     if ((m = h.match(/^world-([a-z0-9]{1,40})$/)) && byId(m[1])) return { v: "world", p: byId(m[1]) };
     if ((m = h.match(/^door-([a-z0-9]{1,40})$/)) && byId(m[1])) return { v: "door", p: byId(m[1]) };
+    const p3 = P3.match(h);
+    if (p3) return { v: "p3", r: p3 };
     const p2 = P2.match(h);
     if (p2) return { v: "p2", r: p2 };
     const p1 = P1.match(h);
@@ -307,9 +313,10 @@
     else if (r.v === "door") { view.innerHTML = viewDoor(r.p); bindDoor(r.p); }
     else if (r.v === "p1") { view.innerHTML = P1.view(r.r); P1.bind(r.r); }
     else if (r.v === "p2") { view.innerHTML = P2.view(r.r); P2.bind(r.r); }
+    else if (r.v === "p3") { view.innerHTML = P3.view(r.r); P3.bind(r.r); }
     else { view.innerHTML = viewHome(); bindHome(); }
   }
-  let last = null, lastP1 = "", lastP2 = "", lastW = "";
+  let last = null, lastP1 = "", lastP2 = "", lastP3 = "", lastW = "";
   window.addEventListener("hashchange", () => {
     const r = route();
     if (r.v === "door" && (last !== "door")) { S.checks = {}; S.outcome = null; }
@@ -317,6 +324,7 @@
     lastW = r.v === "world" ? r.p.id : "";
     if (r.v === "p2") { const key = r.r.v + (r.r.id || ""); if (key !== lastP2) P2.enter(r.r); lastP2 = key; } else lastP2 = "";
     if (r.v === "p1") { const key = r.r.v + (r.r.id || ""); if (key !== lastP1) P1.enter(r.r); lastP1 = key; } else lastP1 = "";
+    if (r.v === "p3") { const key = r.r.v + (r.r.id || ""); if (key !== lastP3) P3.enter(r.r); lastP3 = key; } else lastP3 = "";
     last = r.v; render(); window.scrollTo(0, 0); $("#view").focus({ preventScroll: true });
   });
   $("#lang").addEventListener("click", () => { S.lang = LANGS[mod(LANGS.indexOf(S.lang) + 1, 3)]; store.set("lang", S.lang); render(); $("#lang").focus(); });
@@ -332,8 +340,8 @@
     if (r.v === "home") turnRing(step); else if (r.v === "world") turnFacet(r.p, step); else if (r.v === "p1" && r.r.v === "queue") P1.turn(step);
   });
   last = route().v;
-  { const r0 = route(); if (r0.v === "p2") { P2.enter(r0.r); lastP2 = r0.r.v + (r0.r.id || ""); } if (r0.v === "world") { P2.enterWorld(); lastW = r0.p.id; } }
+  { const r0 = route(); if (r0.v === "p2") { P2.enter(r0.r); lastP2 = r0.r.v + (r0.r.id || ""); } if (r0.v === "p3") { P3.enter(r0.r); lastP3 = r0.r.v + (r0.r.id || ""); } if (r0.v === "world") { P2.enterWorld(); lastW = r0.p.id; } }
   // another tab changed the cart or orders: show it here too
-  window.addEventListener("storage", e => { if (e.key && /^vv\.(cart|orders|pin)$/.test(e.key)) render(); });
+  window.addEventListener("storage", e => { if (e.key && /^vv\.(cart|orders|pin|ships)$/.test(e.key)) render(); });
   render();
 }
