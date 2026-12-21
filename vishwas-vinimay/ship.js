@@ -167,7 +167,7 @@ window.VV_P3 = function (ctx) {
         (back ? '<p>' + esc(t("comingBack", { r: t("r_" + (s.door ? s.door.reason : "other")) })) + "</p>" + money(s) +
           '<button class="pill solid" type="button" data-returned="' + esc(s.id) + '">' + esc(t("gotBack")) + "</button>" :
           '<p class="note">' + esc(t(s.sealed ? "packSealed" : "packNote")) + "</p>" + thumbs(ph, true) + photoInput("pkin-" + s.id, ph.length, R.pack.maxPhotos) +
-          (P.err[s.id] ? '<p class="err" role="alert">' + esc(t("de_" + P.err[s.id])) + "</p>" : "") +
+          (P.err[s.id] ? '<p class="err" role="alert">' + esc(t(P.err[s.id] === "photos" ? "de_packPhotos" : "de_" + P.err[s.id])) + "</p>" : "") +
           '<button class="pill solid" type="button" data-pack="' + esc(s.id) + '">' + esc(t("packDone")) + "</button>") + "</div>";
     }).join("") : '<div class="col center"><div class="core-zero" aria-hidden="true">0</div><p>' + esc(t("packNone")) + "</p></div>";
     return '<section class="band"><div class="col"><h1>' + esc(t("packTitle")) + '</h1><p class="testbar">' + esc(t("testMaker")) + "</p>" + body + "</div></section>";

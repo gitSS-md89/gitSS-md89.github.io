@@ -174,7 +174,8 @@
   "tl_accepted": "You accepted everything at the door. The exchange is complete. Thank you.",
   "tl_refused": "You refused at the door, so you pay nothing for it. The box goes back to the maker.",
   "tl_part_accepted": "You accepted some parcels and refused others. You pay only for what you accepted.",
-  "tl_cancelled": "This order is cancelled. Nothing will be sent."
+  "tl_cancelled": "This order is cancelled. Nothing will be sent.",
+  "de_packPhotos": "Add 1 to 6 photos of the packed box, each one different."
  },
  "hi": {
   "photoN": "फ़ोटो {n}",
@@ -349,7 +350,8 @@
   "tl_accepted": "आपने दरवाज़े पर सब स्वीकार किया। लेन-देन पूरा हुआ। धन्यवाद।",
   "tl_refused": "आपने दरवाज़े पर मना किया, इसलिए इसके लिए आप कुछ नहीं देते। डिब्बा कारीगर के पास लौटता है।",
   "tl_part_accepted": "आपने कुछ पार्सल स्वीकार किए और कुछ मना किए। आप केवल स्वीकार किए का देते हैं।",
-  "tl_cancelled": "यह ऑर्डर रद्द है। कुछ नहीं भेजा जाएगा।"
+  "tl_cancelled": "यह ऑर्डर रद्द है। कुछ नहीं भेजा जाएगा।",
+  "de_packPhotos": "पैक किए डिब्बे की 1 से 6 फ़ोटो लगाएँ, हर फ़ोटो अलग हो।"
  },
  "od": {
   "photoN": "ଫଟୋ {n}",
@@ -524,7 +526,8 @@
   "tl_accepted": "ଆପଣ ଦ୍ୱାରରେ ସବୁ ଗ୍ରହଣ କଲେ। ବିନିମୟ ସମ୍ପୂର୍ଣ୍ଣ। ଧନ୍ୟବାଦ।",
   "tl_refused": "ଆପଣ ଦ୍ୱାରରେ ମନା କଲେ, ତେଣୁ ଏହା ପାଇଁ ଆପଣ କିଛି ଦିଅନ୍ତି ନାହିଁ। ବାକ୍ସ କାରିଗରଙ୍କ ପାଖକୁ ଫେରେ।",
   "tl_part_accepted": "ଆପଣ କିଛି ପାର୍ସଲ ଗ୍ରହଣ କଲେ ଓ କିଛି ମନା କଲେ। ଆପଣ କେବଳ ଗ୍ରହଣ କରିଥିବା ପାଇଁ ଦିଅନ୍ତି।",
-  "tl_cancelled": "ଏହି ଅର୍ଡର ବାତିଲ୍। କିଛି ପଠାଯିବ ନାହିଁ।"
+  "tl_cancelled": "ଏହି ଅର୍ଡର ବାତିଲ୍। କିଛି ପଠାଯିବ ନାହିଁ।",
+  "de_packPhotos": "ପ୍ୟାକ୍ ହୋଇଥିବା ବାକ୍ସର 1 ରୁ 6 ଫଟୋ ଦିଅନ୍ତୁ, ପ୍ରତ୍ୟେକ ଅଲଗା।"
  }
 };
   Object.keys(add).forEach(function (l) { Object.assign(I[l], add[l]); });
