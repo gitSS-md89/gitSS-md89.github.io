@@ -295,7 +295,9 @@ window.VV_P2 = function (ctx) {
       }).join("") + "</ul></div></section>";
   }
   // once parcels move, the lead line follows them, not the order's first state
-  function leadOf(o) { var st = ctx.ship.stage(o); return (st === o.state || st === "shipping") ? t("t_" + o.state, { r: o.ref || "" }) : t("tl_" + st); }
+  function leadOf(o) { var st = ctx.ship.stage(o); return (st === o.state || st === "shipping") ? t("t_" + o.state, { r: o.ref || "" }) : t("tl_" + (st === "refused" && notHome(o) ? "nothome" : st) + (st === "refused" && o.pay === "upi" ? "_upi" : "")); }
+  // every parcel that came back did so because nobody was home: not the buyer's refusal at the door
+  function notHome(o) { var l = ctx.ship.forOrder(o.id).filter(function (s) { return s.door && s.door.verdict === "refused"; }); return l.length > 0 && l.every(function (s) { return s.door.reason === "not_home"; }); }
   function viewOrder(id) {
     var o = orders().find(function (x) { return x.id === id; });
     if (!o) return '<section class="band"><div class="col"><h1>' + t("orderMissing") + '</h1><a class="pill" href="#orders">' + t("ordersTitle") + "</a></div></section>";

@@ -331,14 +331,14 @@ window.VV_P3 = function (ctx) {
       D.code = ""; D.codeMsg = r.ok ? "" : t(r.error === "code_wrong" ? "codeWrong" : "de_" + r.error, { n: r.left });
       keep(r.ok ? "[data-dc]" : ($("#dcode") ? "#dcode" : "#view"));
     });
-    document.querySelectorAll("[data-dc]").forEach(function (c) { c.addEventListener("change", function () { D.checks[c.dataset.dc] = c.checked; keep('[data-dc="' + c.dataset.dc + '"]'); }); });
-    var ex = $("#dexp"); if (ex) ex.addEventListener("change", function () { D.expiry = ex.value.slice(0, 10); keep("#dexp"); });
+    document.querySelectorAll("[data-dc]").forEach(function (c) { c.addEventListener("change", function () { D.checks[c.dataset.dc] = c.checked; D.err = ""; keep('[data-dc="' + c.dataset.dc + '"]'); }); });
+    var ex = $("#dexp"); if (ex) ex.addEventListener("change", function () { D.expiry = ex.value.slice(0, 10); D.err = ""; keep("#dexp"); });
     var ks = $("#knowShort"); if (ks) ks.addEventListener("change", function () { D.knowShort = ks.checked; });
     var ph = $("#dphoto");
     if (ph) ph.addEventListener("change", function () {
       takePhoto(ph).then(function (r) {
         if (!D || D.id !== id) return;
-        if (r.error) D.photoErr = r.error; else { D.photoErr = ""; if (D.photos.indexOf(r.id) < 0) D.photos.push(r.id); }
+        if (r.error) D.photoErr = r.error; else { D.photoErr = ""; D.err = ""; if (D.photos.indexOf(r.id) < 0) D.photos.push(r.id); }
         keep($("#dphoto") ? "#dphoto" : "#dAccept");
       });
     });
@@ -351,7 +351,7 @@ window.VV_P3 = function (ctx) {
     var scan = $("#dScan"); if (scan) scan.addEventListener("click", function () { D.ref = D.ref || "VV-DOOR-" + id.slice(3); keep("#dScan"); });
     document.querySelectorAll("input[name=dreason]").forEach(function (r) { r.addEventListener("change", function () { D.reason = r.value; D.err = ""; keep('input[name=dreason][value="' + r.value + '"]'); }); });
     var note = $("#dnote"); if (note) note.addEventListener("input", function () { D.note = note.value.slice(0, R.door.noteMax); });
-    var sees = $("#dsees"); if (sees) sees.addEventListener("change", function () { D.sees = sees.checked; keep("#dsees"); });
+    var sees = $("#dsees"); if (sees) sees.addEventListener("change", function () { D.sees = sees.checked; D.err = ""; keep("#dsees"); });
     var miss = $("#dMissed"); if (miss) miss.addEventListener("click", function () { var s = get(id); act(s, "missed", "partner"); D = null; location.hash = "#run"; });
     var go = $("#dConfirm");
     if (go) go.addEventListener("click", function () {

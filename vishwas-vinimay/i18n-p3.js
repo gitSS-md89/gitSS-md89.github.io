@@ -175,7 +175,10 @@
   "tl_refused": "You refused at the door, so you pay nothing for it. The box goes back to the maker.",
   "tl_part_accepted": "You accepted some parcels and refused others. You pay only for what you accepted.",
   "tl_cancelled": "This order is cancelled. Nothing will be sent.",
-  "de_packPhotos": "Add 1 to 6 photos of the packed box, each one different."
+  "de_packPhotos": "Add 1 to 6 photos of the packed box, each one different.",
+  "tl_refused_upi": "You refused at the door, so your UPI payment comes back to you in full. The box goes back to the maker.",
+  "tl_nothome": "Nobody was home after three tries, so the box went back to the maker. You pay nothing for it.",
+  "tl_nothome_upi": "Nobody was home after three tries, so the box went back to the maker. Your UPI payment comes back in full."
  },
  "hi": {
   "photoN": "फ़ोटो {n}",
@@ -351,7 +354,10 @@
   "tl_refused": "आपने दरवाज़े पर मना किया, इसलिए इसके लिए आप कुछ नहीं देते। डिब्बा कारीगर के पास लौटता है।",
   "tl_part_accepted": "आपने कुछ पार्सल स्वीकार किए और कुछ मना किए। आप केवल स्वीकार किए का देते हैं।",
   "tl_cancelled": "यह ऑर्डर रद्द है। कुछ नहीं भेजा जाएगा।",
-  "de_packPhotos": "पैक किए डिब्बे की 1 से 6 फ़ोटो लगाएँ, हर फ़ोटो अलग हो।"
+  "de_packPhotos": "पैक किए डिब्बे की 1 से 6 फ़ोटो लगाएँ, हर फ़ोटो अलग हो।",
+  "tl_refused_upi": "आपने दरवाज़े पर मना किया, इसलिए आपका UPI भुगतान पूरा वापस आता है। डिब्बा कारीगर के पास लौटता है।",
+  "tl_nothome": "तीन बार कोशिश पर घर पर कोई नहीं मिला, इसलिए डिब्बा कारीगर के पास लौट गया। इसके लिए आप कुछ नहीं देते।",
+  "tl_nothome_upi": "तीन बार कोशिश पर घर पर कोई नहीं मिला, इसलिए डिब्बा कारीगर के पास लौट गया। आपका UPI भुगतान पूरा वापस आता है।"
  },
  "od": {
   "photoN": "ଫଟୋ {n}",
@@ -527,7 +533,10 @@
   "tl_refused": "ଆପଣ ଦ୍ୱାରରେ ମନା କଲେ, ତେଣୁ ଏହା ପାଇଁ ଆପଣ କିଛି ଦିଅନ୍ତି ନାହିଁ। ବାକ୍ସ କାରିଗରଙ୍କ ପାଖକୁ ଫେରେ।",
   "tl_part_accepted": "ଆପଣ କିଛି ପାର୍ସଲ ଗ୍ରହଣ କଲେ ଓ କିଛି ମନା କଲେ। ଆପଣ କେବଳ ଗ୍ରହଣ କରିଥିବା ପାଇଁ ଦିଅନ୍ତି।",
   "tl_cancelled": "ଏହି ଅର୍ଡର ବାତିଲ୍। କିଛି ପଠାଯିବ ନାହିଁ।",
-  "de_packPhotos": "ପ୍ୟାକ୍ ହୋଇଥିବା ବାକ୍ସର 1 ରୁ 6 ଫଟୋ ଦିଅନ୍ତୁ, ପ୍ରତ୍ୟେକ ଅଲଗା।"
+  "de_packPhotos": "ପ୍ୟାକ୍ ହୋଇଥିବା ବାକ୍ସର 1 ରୁ 6 ଫଟୋ ଦିଅନ୍ତୁ, ପ୍ରତ୍ୟେକ ଅଲଗା।",
+  "tl_refused_upi": "ଆପଣ ଦ୍ୱାରରେ ମନା କଲେ, ତେଣୁ ଆପଣଙ୍କ UPI ଟଙ୍କା ପୂରା ଫେରେ। ବାକ୍ସ କାରିଗରଙ୍କ ପାଖକୁ ଫେରେ।",
+  "tl_nothome": "ତିନି ଥର ଚେଷ୍ଟା କଲେ ବି ଘରେ କେହି ନଥିଲେ, ତେଣୁ ବାକ୍ସ କାରିଗରଙ୍କ ପାଖକୁ ଫେରିଗଲା। ଏଥିପାଇଁ ଆପଣ କିଛି ଦିଅନ୍ତି ନାହିଁ।",
+  "tl_nothome_upi": "ତିନି ଥର ଚେଷ୍ଟା କଲେ ବି ଘରେ କେହି ନଥିଲେ, ତେଣୁ ବାକ୍ସ କାରିଗରଙ୍କ ପାଖକୁ ଫେରିଗଲା। ଆପଣଙ୍କ UPI ଟଙ୍କା ପୂରା ଫେରେ।"
  }
 };
   Object.keys(add).forEach(function (l) { Object.assign(I[l], add[l]); });
