@@ -64,7 +64,7 @@ main { min-height: 70vh; }
 .stage { display: grid; justify-items: center; gap: 10px; }
 .ring { --s: min(90vw, 560px, 72vh); --r: calc(var(--s) * .41); position: relative; width: var(--s); height: var(--s); touch-action: pan-y; user-select: none; }
 .ring::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1.5px dashed var(--line); }
-.orb { --o: calc(var(--s) * .17); position: absolute; left: 50%; top: 50%; width: var(--o); height: var(--o); margin: calc(var(--o) / -2); border-radius: 50%; border: 0; padding: 6%; cursor: pointer; color: var(--ink);
+.orb { --o: calc(var(--s) * .17); position: absolute; left: 50%; top: 50%; width: var(--o); height: var(--o); margin: calc(var(--o) / -2); border-radius: 50%; border: 0; padding: calc(var(--o) * .13); cursor: pointer; color: var(--ink);
   background: color-mix(in srgb, var(--h) 14%, var(--bg)); filter: saturate(.35); opacity: .78;
   transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))) scale(var(--z, 1));
   transition: --a .6s cubic-bezier(.3, .8, .3, 1), transform .6s cubic-bezier(.3, .8, .3, 1), filter .4s, opacity .4s; }
@@ -187,3 +187,54 @@ select { font: inherit; color: inherit; min-height: 48px; padding: 0 14px; borde
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--krishna); }
 hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
 @media (max-width: 600px) { .mhead { grid-template-columns: 44px 1fr; } .mhead .state { grid-column: 1 / -1; justify-self: start; } .disc-s { width: 44px; height: 44px; } }
+
+/* Phase 2: buying. Same ground, same ring; the cart is a smaller ring of what you chose. */
+#coForm { display: grid; gap: 16px; }
+#coForm h2 { margin-top: 10px; }
+.cartpill { font-variant-numeric: tabular-nums; }
+.center { text-align: center; justify-items: center; }
+.core-zero { width: 120px; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--line); display: grid; place-items: center; font-family: var(--head); font-size: 56px; color: var(--muted); }
+.warn { color: var(--marigold); font-size: 15px; }
+.linkish { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--krishna); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; }
+.buy { display: grid; gap: 14px; }
+.qty { display: inline-flex; align-items: center; gap: 10px; }
+.qty output { min-width: 2ch; text-align: center; font-family: var(--head); font-size: 22px; }
+.qty .turn[disabled] { opacity: .4; cursor: not-allowed; }
+.pinrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pinrow label { font-weight: 600; flex-basis: 100%; }
+.pinrow input { width: 10ch; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font-size: 18px; letter-spacing: .06em; }
+.pinrow input:focus { border-color: var(--krishna); outline: none; }
+.parcels { display: grid; gap: 14px; padding: 12px 0 4px 14px; border-inline-start: 3px solid var(--peacock); }
+.parcel { display: grid; gap: 4px; }
+.sum { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; font-size: 15px; }
+.sum li { display: flex; justify-content: space-between; gap: 12px; }
+.sum li.eq { border-top: 1px solid var(--line); padding-top: 4px; font-weight: 600; }
+.ring.small { --s: min(74vw, 340px, 50vh); }
+.ring.small .orb { --o: calc(var(--s) * .2); opacity: 1; filter: none; }
+.ring.small .core .price { font-size: clamp(22px, 5vw, 32px); }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; }
+.cline { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cline a { color: var(--ink); text-decoration: none; }
+.cline .amt { font-family: var(--head); font-size: 19px; text-align: right; }
+.cline .linkish { grid-column: 1 / -1; justify-self: start; }
+.olist { list-style: none; margin: 0; padding: 0; display: grid; }
+.olist li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.state.placed, .state.paid_held { color: var(--peacock); }
+.state.awaiting_payment { color: var(--marigold); }
+.state.cancelled { color: var(--muted); }
+p.testbar { display: block; font-size: 15px; }
+.testpay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.testpay .box { width: min(440px, 100%); display: grid; gap: 14px; padding: 24px; border-radius: 24px; background: var(--bg); border: 1.5px dashed var(--marigold); }
+.field.bad input, .field.bad textarea { border-color: var(--marigold); }
+@media (max-width: 600px) {
+  .cline { grid-template-columns: 1fr auto; }
+  .cline .amt { grid-column: 2; grid-row: 1; }
+  .cline .qty { grid-column: 1; }
+  .top .pill { min-height: 40px; padding: 0 12px; font-size: 15px; }
+}
+
+/* Readable product colours: light hues (honey, turmeric) are darkened for text and filled buttons, so they keep at least 4.5:1 contrast */
+* { --hue-ink: light-dark(color-mix(in srgb, var(--hue) 62%, #000), var(--hue)); }
+.pill.solid { background: var(--hue-ink); border-color: var(--hue-ink); }
+.line.total .amt, .fbody h2, .whead .maker { color: var(--hue-ink); }
+.core .price { color: light-dark(color-mix(in srgb, var(--h) 62%, #000), var(--h)); }

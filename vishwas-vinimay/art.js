@@ -35,6 +35,9 @@
       ${[[48, 60], [72, 60], [60, 78], [48, 92], [72, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="${h}"/>`).join("")}
       <path d="M36 46l-2 48" stroke="${l}" stroke-width="3"/>`
   };
+  // a maker's own product, before its photos are on our server: a tied parcel in its own colour
+  body.parcel = (h, d, l) => `<path d="M26 46l34-16 34 16v42L60 104 26 88z" fill="${h}"/><path d="M26 46l34 16 34-16M60 62v42" fill="none" stroke="${d}" stroke-width="3"/>
+      <path d="M43 38l34 16v12" fill="none" stroke="${l}" stroke-width="4" stroke-linecap="round"/>`;
   window.VV_ART = function (kind, hue, variant = 0) {
     const d = shade(hue, -0.35), l = shade(hue, 0.55);
     const rot = [0, -12, 10][variant] || 0, sc = [1, 0.86, 1.08][variant] || 1;

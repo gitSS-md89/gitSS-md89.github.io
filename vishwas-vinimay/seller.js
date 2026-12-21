@@ -375,5 +375,5 @@ window.VV_P1 = function (ctx) {
   function enter(r) { V = { sent: false, qk: r.v === "queue" ? V.qk : 0, ck: {}, done: "", err: "", photos: 0 }; }
   function view(r) { return r.v === "sell" ? viewSell(r) : r.v === "owner" ? viewOwner() : r.v === "queue" ? viewQueue() : viewCheck(r); }
   function bind(r) { if (r.v === "sell") bindSell(r); else if (r.v === "owner") bindOwner(); else if (r.v === "queue") bindQueue(); else bindCheck(r); }
-  return { match: match, enter: enter, view: view, bind: bind, turn: turnQueue, data: load };
+  return { match: match, enter: enter, view: view, bind: bind, turn: turnQueue, data: load, person: person };
 };

@@ -199,4 +199,19 @@
       ]
     }
   ];
+
+  // Phase 2: what a buyer needs to order. Sellers and PIN codes are made up for the preview.
+  // grams packed, dims [length, width, height] in cm, size 1 small to 4 bulky, sellerMonthly = sales in the last month (sets the platform fee).
+  const BUY = {
+    pot: { seller: "matighar", sellerPin: "752055", sellerMonthly: 12000, grams: 3000, dims: [30, 30, 35], size: 3, fragile: true, keywords: "matka ghada mitti clay" },
+    dupatta: { seller: "bunkardidi", sellerPin: "768028", sellerMonthly: 60000, grams: 300, dims: [30, 25, 3], size: 1, keywords: "odhni chunni sambalpuri" },
+    patta: { seller: "raghurajpur", sellerPin: "752012", sellerMonthly: 8000, grams: 500, dims: [45, 30, 3], size: 2, keywords: "pattachitra painting chitra" },
+    honey: { seller: "simlipalmadhu", sellerPin: "757001", sellerMonthly: 70000, grams: 700, dims: [10, 10, 15], size: 1, keywords: "shahad madhu mahu" },
+    cookies: { seller: "koraputmillets", sellerPin: "764020", sellerMonthly: 9000, grams: 400, dims: [18, 12, 6], size: 1, stock: 4, keywords: "biscuit mandia ragi" },
+    lamp: { seller: "kandhamalbamboo", sellerPin: "762001", sellerMonthly: 15000, grams: 800, dims: [25, 25, 30], size: 2, fragile: true, keywords: "baans bamboo light" },
+    horse: { seller: "dhokrasathi", sellerPin: "759001", sellerMonthly: 30000, grams: 1200, dims: [20, 10, 18], size: 2, keywords: "dokra pital brass ghoda" },
+    soap: { seller: "cuttacksabun", sellerPin: "753001", sellerMonthly: 520000, grams: 150, dims: [9, 6, 3], size: 1, keywords: "saboon sabun" },
+    tote: { seller: "khadighar", sellerPin: "751001", sellerMonthly: 22000, grams: 300, dims: [35, 30, 2], size: 1, keywords: "jhola thaila bag" }
+  };
+  window.VV_PRODUCTS.forEach(p => Object.assign(p, { live: true }, BUY[p.id] || {}));
 })();
