@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="or">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c7a4b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Bazar hisab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Odia-language bazaar calculator for shopping lists. Tap one button and say each item with its quantity in kg or grams and its rate; the list builds on screen, each price and the total update, and the total is spoken back. Old lists sit in a side menu. Also works by typing. Called grocery total, vegetable price calculator, shopping list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --card: #ffffff;
+    --fg: #1c1a15;
+    --muted: #6d675b;
+    --line: #e2ddd1;
+    --accent: #2c7a4b;
+    --accent-fg: #ffffff;
+    --danger: #b3261e;
+    --chip: #ebe8df;
+    --font: 'Noto Sans Oriya', 'Kalinga', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141310;
+      --card: #1f1e19;
+      --fg: #f2efe7;
+      --muted: #a39d8f;
+      --line: #35332b;
+      --accent: #5fbf85;
+      --accent-fg: #0f1a12;
+      --danger: #f2897f;
+      --chip: #2a2820;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141310;
+    --card: #1f1e19;
+    --fg: #f2efe7;
+    --muted: #a39d8f;
+    --line: #35332b;
+    --accent: #5fbf85;
+    --accent-fg: #0f1a12;
+    --danger: #f2897f;
+    --chip: #2a2820;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  input, button { font: inherit; color: inherit; }
+  input {
+    width: 100%; min-width: 0; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg);
+  }
+  input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--chip); cursor: pointer; font-weight: 600; text-align: left;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+  .btn.danger { color: var(--danger); background: transparent; }
+  .big { padding: 22px 14px; font-size: 1.2rem; width: 100%; text-align: center; }
+  .big.listening { background: var(--danger); color: #fff; }
+  .app { max-width: 480px; margin: 0 auto; padding-block: 12px 32px; display: grid; gap: 14px; }
+  .top { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+  .top h1 { font-size: 1.05rem; margin: 0; font-weight: 700; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
+  .ltitle { font-size: 1.2rem; font-weight: 700; padding: 0; border: 0; background: transparent; }
+  .ltitle:focus { outline: 2px solid var(--accent); }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-height: 3rem; }
+  .item {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--line); animation: pop .35s ease-out;
+  }
+  .item:last-child { border-bottom: 0; }
+  @keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .iname { font-weight: 600; overflow-wrap: anywhere; }
+  .calc { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; grid-column: 1 / -1; }
+  .iprice { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .del { border: 0; background: transparent; color: var(--muted); padding: 2px 6px; cursor: pointer; font-size: .85rem; justify-self: end; }
+  .empty { color: var(--muted); text-align: center; padding: 18px 0; margin: 0; }
+  .total {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 14px; border-radius: 12px; background: var(--chip);
+  }
+  .total b { font-size: 1.7rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .live { margin: 0; color: var(--muted); font-size: .95rem; min-height: 1.4em; text-align: center; overflow-wrap: anywhere; }
+  .hint { margin: 0; color: var(--muted); font-size: .85rem; text-align: center; }
+  details.typed { padding: 0; }
+  details.typed summary { padding: 14px 16px; cursor: pointer; font-weight: 600; }
+  .typed form { display: grid; gap: 10px; padding: 0 16px 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row select { width: 100%; min-width: 0; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+  .preview { color: var(--muted); font-size: .92rem; }
+  .preview b { color: var(--fg); }
+  .err { margin: 0; color: var(--danger); font-size: .9rem; min-height: 1.2em; }
+
+  /* side menu holding the older lists */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; bottom: 0; left: 0; width: min(82vw, 300px);
+    background: var(--card); border-right: 1px solid var(--line);
+    padding: max(16px, env(safe-area-inset-top, 0px)) 16px 16px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    transform: translateX(-105%); transition: transform .22s ease; overflow-y: auto;
+    display: grid; align-content: start; gap: 10px; z-index: 5;
+  }
+  .drawer.open { transform: none; }
+  .drawer h2 { margin: 0; font-size: 1rem; }
+  .lrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .lrow .btn { width: 100%; }
+  .lrow .btn[aria-current="true"] { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+  .lrow .amt { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9rem; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="top">
+  <svg viewBox="0 0 512 512" width="34" height="34" aria-label="ବଜାର ହିସାବ logo" role="img">
+    <rect width="512" height="512" rx="112" fill="#2c7a4b"/>
+    <rect x="244" y="110" width="24" height="262" rx="12" fill="#f5f3ee"/>
+    <rect x="150" y="128" width="212" height="18" rx="9" fill="#f5f3ee"/>
+    <circle cx="256" cy="120" r="22" fill="#f5f3ee"/>
+    <line x1="150" y1="146" x2="96" y2="258" stroke="#f5f3ee" stroke-width="8"/>
+    <line x1="150" y1="146" x2="204" y2="258" stroke="#f5f3ee" stroke-width="8"/>
+    <line x1="362" y1="146" x2="308" y2="258" stroke="#f5f3ee" stroke-width="8"/>
+    <line x1="362" y1="146" x2="416" y2="258" stroke="#f5f3ee" stroke-width="8"/>
+    <path d="M96 258 Q96 320 150 320 Q204 320 204 258 Z" fill="#f5f3ee"/>
+    <path d="M308 258 Q308 320 362 320 Q416 320 416 258 Z" fill="#f5f3ee"/>
+    <rect x="170" y="372" width="172" height="20" rx="10" fill="#f5f3ee"/>
+  </svg>
+  <button id="menuBtn" class="btn" type="button" aria-expanded="false" aria-controls="drawer">☰ ଲିଷ୍ଟ / Lists</button>
+</div>
+
+<main class="app">
+  <section class="card" aria-label="ଏହି ଲିଷ୍ଟ">
+    <input id="listName" class="ltitle" type="text" maxlength="40" autocomplete="off" aria-label="ଲିଷ୍ଟ ନାମ">
+    <ul id="items" class="items"></ul>
+    <div class="total">
+      <span>ଟୋଟାଲ୍ / Total</span>
+      <b id="total">₹0.00</b>
+    </div>
+  </section>
+
+  <p id="live" class="live" aria-live="polite"></p>
+  <button id="mic" class="btn primary big" type="button" hidden>ବୋଲନ୍ତୁ / Start</button>
+  <p id="micNote" class="hint"></p>
+
+  <details class="card typed" hidden>
+    <summary>ହାତରେ ଲେଖନ୍ତୁ / Type it</summary>
+    <form id="addForm" novalidate>
+      <input id="itemName" type="text" maxlength="40" placeholder="ଜିନିଷ (ଯଥା: ଆଳୁ)" autocomplete="off" aria-label="ଜିନିଷର ନାମ">
+      <div class="row">
+        <input id="qty" type="number" inputmode="decimal" min="0" step="any" placeholder="ପରିମାଣ" aria-label="ପରିମାଣ">
+        <select id="unit" aria-label="ୟୁନିଟ୍">
+          <option value="kg">କେଜି / kg</option>
+          <option value="g">ଗ୍ରାମ / gram</option>
+        </select>
+      </div>
+      <input id="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="ରେଟ୍ ₹" aria-label="ରେଟ୍">
+      <div class="preview">ପ୍ରାଇସ୍ / Price: <b id="prev">₹0.00</b></div>
+      <p id="err" class="err" role="alert"></p>
+      <button class="btn primary" type="submit">ଯୋଡ଼ନ୍ତୁ / Add</button>
+    </form>
+  </details>
+</main>
+
+<div id="scrim" class="scrim"></div>
+<aside id="drawer" class="drawer" aria-label="ପୁରୁଣା ଲିଷ୍ଟ / Old lists">
+  <h2>ସବୁ ଲିଷ୍ଟ / All lists</h2>
+  <div id="lists" style="display:grid;gap:8px"></div>
+  <button id="newList" class="btn" type="button">+ ନୂଆ ଲିଷ୍ଟ / New list</button>
+  <button id="delList" class="btn danger" type="button">ଏହି ଲିଷ୍ଟ ଡିଲିଟ୍ / Delete this list</button>
+</aside>
+
+<script>
+(function () {
+  var KEY = 'bazar-hisab-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    menuBtn: $('menuBtn'), drawer: $('drawer'), scrim: $('scrim'), lists: $('lists'),
+    newList: $('newList'), delList: $('delList'), listName: $('listName'),
+    items: $('items'), total: $('total'), form: $('addForm'), itemName: $('itemName'),
+    qty: $('qty'), unit: $('unit'), rate: $('rate'), prev: $('prev'), err: $('err'),
+    mic: $('mic'), micNote: $('micNote'), live: $('live')
+  };
+  var armed = false, armTimer = null;
+
+  function money(n) {
+    return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function unitWord(u) { return u === 'kg' ? 'କେଜି' : 'ଗ୍ରାମ'; }
+  function num(s) { var v = parseFloat(s); return isFinite(v) ? v : NaN; }
+
+  // ---- storage (per device, never fatal) ----
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && Array.isArray(s.lists)) return s;
+    } catch (e) {}
+    return { lists: [], cur: null };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  var state = load();
+  // New lists are named by their date and time (India), so the menu sorts itself by date.
+  function listDateName() {
+    return new Date().toLocaleString('en-IN', {
+      day: 'numeric', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
+    });
+  }
+  function ensureList() {
+    if (!state.lists.length) state.lists.push({ id: newId(), name: listDateName(), items: [] });
+    if (!state.lists.some(function (l) { return l.id === state.cur; })) state.cur = state.lists[0].id;
+  }
+  function active() {
+    return state.lists.filter(function (l) { return l.id === state.cur; })[0];
+  }
+  function listTotal(list) {
+    return round2(list.items.reduce(function (s, it) { return s + it.price; }, 0));
+  }
+
+  // ---- side menu ----
+  function openMenu(open) {
+    el.drawer.classList.toggle('open', open);
+    el.scrim.classList.toggle('open', open);
+    el.menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  el.menuBtn.addEventListener('click', function () { openMenu(!el.drawer.classList.contains('open')); });
+  el.scrim.addEventListener('click', function () { openMenu(false); });
+
+  function renderLists() {
+    el.lists.textContent = '';
+    state.lists.slice().reverse().forEach(function (l) {
+      var row = document.createElement('div');
+      row.className = 'lrow';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.setAttribute('aria-current', String(l.id === state.cur));
+      b.textContent = l.name;
+      b.addEventListener('click', function () {
+        state.cur = l.id; save(); render(); openMenu(false);
+      });
+      var a = document.createElement('span');
+      a.className = 'amt';
+      a.textContent = money(listTotal(l));
+      row.appendChild(b);
+      row.appendChild(a);
+      el.lists.appendChild(row);
+    });
+  }
+
+  // ---- main list ----
+  function renderItems(list) {
+    el.items.textContent = '';
+    if (!list.items.length) {
+      var p = document.createElement('li');
+      p.className = 'empty';
+      p.textContent = 'ଏଥିରେ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ। ବୋଲନ୍ତୁ ବା ହାତରେ ଲେଖନ୍ତୁ।';
+      el.items.appendChild(p);
+      return;
+    }
+    list.items.forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'item';
+
+      var n = document.createElement('div');
+      n.className = 'iname';
+      n.textContent = it.name;
+
+      var pr = document.createElement('div');
+      pr.className = 'iprice';
+      pr.textContent = money(it.price);
+
+      var c = document.createElement('div');
+      c.className = 'calc';
+      c.textContent = it.qty + ' ' + unitWord(it.unit) + ' × ' + money(it.rate) + ' (' + unitWord(it.unit) + ' ପିଛା)';
+
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'del';
+      d.textContent = 'ହଟାନ୍ତୁ';
+      d.setAttribute('aria-label', it.name + ' ହଟାନ୍ତୁ');
+      d.addEventListener('click', function () {
+        list.items = list.items.filter(function (x) { return x.id !== it.id; });
+        save(); render();
+      });
+
+      li.appendChild(n);
+      li.appendChild(pr);
+      li.appendChild(c);
+      li.appendChild(d);
+      el.items.appendChild(li);
+    });
+  }
+
+  function render() {
+    ensureList();
+    var list = active();
+    if (document.activeElement !== el.listName) el.listName.value = list.name;
+    renderItems(list);
+    el.total.textContent = money(listTotal(list));
+    renderLists();
+    updatePreview();
+  }
+
+  el.listName.addEventListener('input', function () {
+    var list = active();
+    list.name = el.listName.value.trim().slice(0, 40) || 'ଲିଷ୍ଟ';
+    save();
+    renderLists();
+  });
+  el.listName.addEventListener('blur', function () { el.listName.value = active().name; });
+
+  el.newList.addEventListener('click', function () {
+    var l = { id: newId(), name: listDateName(), items: [] };
+    state.lists.push(l);
+    state.cur = l.id;
+    save(); render(); openMenu(false);
+  });
+
+  // Two taps to delete, so a stray tap never removes a list.
+  el.delList.addEventListener('click', function () {
+    if (!armed) {
+      armed = true;
+      el.delList.textContent = 'ହଁ, ଡିଲିଟ୍ / Yes, delete';
+      clearTimeout(armTimer);
+      armTimer = setTimeout(disarm, 4000);
+      return;
+    }
+    disarm();
+    state.lists = state.lists.filter(function (l) { return l.id !== state.cur; });
+    state.cur = null;
+    ensureList();
+    save(); render(); openMenu(false);
+  });
+  function disarm() {
+    armed = false;
+    clearTimeout(armTimer);
+    el.delList.textContent = 'ଏହି ଲିଷ୍ଟ ଡିଲିଟ୍ / Delete this list';
+  }
+
+  // ---- typed entry ----
+  function priceFromInputs() {
+    var q = num(el.qty.value), r = num(el.rate.value);
+    if (!(q > 0) || !(r >= 0)) return 0;
+    return round2(q * r);
+  }
+  function updatePreview() {
+    el.prev.textContent = money(priceFromInputs());
+    el.rate.placeholder = 'ରେଟ୍ ₹ (ପ୍ରତି ' + unitWord(el.unit.value) + ')';
+  }
+  [el.qty, el.rate, el.unit].forEach(function (x) {
+    x.addEventListener('input', function () { el.err.textContent = ''; updatePreview(); });
+    x.addEventListener('change', updatePreview);
+  });
+
+  el.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = el.itemName.value.trim();
+    var q = num(el.qty.value), r = num(el.rate.value);
+    if (!name) { el.err.textContent = 'ଜିନିଷର ନାମ ଲେଖନ୍ତୁ।'; el.itemName.focus(); return; }
+    if (!(q > 0)) { el.err.textContent = 'ପରିମାଣ ୦ ଠାରୁ ବଡ଼ ହେବା ଦରକାର।'; el.qty.focus(); return; }
+    if (!(r >= 0)) { el.err.textContent = 'ରେଟ୍ ଠିକ୍ ଭାବେ ଲେଖନ୍ତୁ।'; el.rate.focus(); return; }
+    addItem(name, q, el.unit.value, r);
+    el.itemName.value = ''; el.qty.value = ''; el.rate.value = '';
+    el.err.textContent = '';
+    updatePreview();
+    el.itemName.focus();
+  });
+
+  function addItem(name, qty, unit, rate) {
+    var list = active();
+    list.items.push({
+      id: newId(), name: name.slice(0, 40), qty: qty, unit: unit,
+      rate: rate, price: round2(qty * rate)
+    });
+    save();
+    render();
+    return listTotal(list);
+  }
+
+  // ---- voice ----
+  var ONES = {
+    'ek': 1, 'one': 1, 'ଏକ': 1, 'एक': 1,
+    'do': 2, 'two': 2, 'ଦୁଇ': 2, 'दो': 2,
+    'teen': 3, 'three': 3, 'ତିନି': 3, 'तीन': 3,
+    'chaar': 4, 'char': 4, 'four': 4, 'ଚାରି': 4, 'चार': 4,
+    'paanch': 5, 'five': 5, 'ପାଞ୍ଚ': 5, 'पांच': 5, 'पाँच': 5,
+    'chhah': 6, 'six': 6, 'ଛଅ': 6, 'छह': 6,
+    'saat': 7, 'seven': 7, 'ସାତ': 7, 'सात': 7,
+    'aath': 8, 'eight': 8, 'ଆଠ': 8, 'आठ': 8,
+    'nau': 9, 'nine': 9, 'ନଅ': 9, 'नौ': 9,
+    'das': 10, 'ten': 10, 'ଦଶ': 10, 'दस': 10,
+    'bees': 20, 'twenty': 20, 'ବିଶ': 20, 'बीस': 20,
+    'pachees': 25, 'ପଚିଶ': 25, 'tees': 30, 'thirty': 30, 'ତିରିଶ': 30, 'तीस': 30,
+    'chaalis': 40, 'forty': 40, 'ଚାଳିଶ': 40, 'चालीस': 40,
+    'pachaas': 50, 'fifty': 50, 'ପଚାଶ': 50, 'पचास': 50,
+    'sixty': 60, 'ଷାଠିଏ': 60, 'साठ': 60,
+    'seventy': 70, 'ସତୁରି': 70, 'सत्तर': 70,
+    'eighty': 80, 'ଅଶୀ': 80, 'अस्सी': 80,
+    'ninety': 90, 'ନବେ': 90, 'नब्बे': 90,
+    'sau': 100, 'hundred': 100, 'ଶହ': 100, 'सौ': 100
+  };
+  var UNIT_KG = ['kg', 'kgs', 'kilo', 'kilos', 'kilogram', 'କେଜି', 'କିଲୋ', 'केजी', 'किलो', 'किग्रा'];
+  var UNIT_G = ['g', 'gm', 'gms', 'gram', 'grams', 'ଗ୍ରାମ', 'ग्राम', 'ग्रा'];
+  var FILLER = ['rate', 'per', 'ରେଟ୍', 'ପର', 'ପ୍ରତି', 'ଟଙ୍କା', 'rupees', 'rupee', 'rs', '₹', 'ରୁ', 'at', 'ଦାମ', 'price', 'रुपये', 'रुपए', 'रुपया', 'की', 'का', 'के'];
+
+  function parseSpoken(text) {
+    var raw = String(text)
+      .replace(/[୦-୯]/g, function (c) { return String(c.charCodeAt(0) - 0x0B66); })
+      .replace(/[०-९]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); })
+      .replace(/[,।!?:;]|(?<!\d)\.|\.(?!\d)/g, ' ')
+      .split(/\s+/).filter(Boolean);
+    var nums = [], unit = null, words = [];
+    raw.forEach(function (t) {
+      var k = t.toLowerCase();
+      if (/^\d+(\.\d+)?$/.test(k)) { nums.push(parseFloat(k)); return; }
+      if (ONES.hasOwnProperty(k)) { nums.push(ONES[k]); return; }
+      if (UNIT_KG.indexOf(k) >= 0) { unit = 'kg'; return; }
+      if (UNIT_G.indexOf(k) >= 0) { unit = 'g'; return; }
+      if (FILLER.indexOf(k) >= 0) return;
+      words.push(t);
+    });
+    return { name: words.join(' '), qty: nums[0], rate: nums[1], unit: unit };
+  }
+
+  // The browser's own speech recognition, wrapped in the small shape the page uses.
+  function makeDict() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return null;
+    var r = new SR();
+    r.lang = 'en-IN';
+    r.continuous = true;
+    r.interimResults = true;
+    var h = { p: null, f: null, s: null };
+    r.onstart = function () { if (h.s) h.s({ state: 'listening' }); };
+    r.onresult = function (ev) {
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var res = ev.results[i];
+        if (res.isFinal) { if (h.f) h.f({ text: res[0].transcript }); }
+        else interim += res[0].transcript;
+      }
+      if (h.p) h.p({ text: interim });
+    };
+    r.onerror = function (ev) {
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+        live.textContent = 'ମାଇକ୍ ଅନୁମତି ଦିଅନ୍ତୁ, ନହେଲେ ହାତରେ ଲେଖନ୍ତୁ।';
+      } else if (ev.error === 'audio-capture') {
+        live.textContent = 'ମାଇକ୍ ମିଳୁନି। ଫୋନ୍ ମାଇକ୍ ଦେଖନ୍ତୁ।';
+      } else if (ev.error !== 'no-speech' && ev.error !== 'aborted') {
+        live.textContent = 'ଭଏସ୍ ତ୍ରୁଟି: ' + ev.error;
+      }
+    };
+    r.onend = function () { if (h.s) h.s({ state: 'idle', reason: 'ended' }); };
+    return {
+      onPartial: function (fn) { h.p = fn; },
+      onFinal: function (fn) { h.f = fn; },
+      onState: function (fn) { h.s = fn; },
+      start: function () {
+        return new Promise(function (res, rej) {
+          try { r.start(); res(); } catch (e) { rej(e); }
+        });
+      },
+      stop: function () {
+        return new Promise(function (res) {
+          try { r.stop(); } catch (e) {}
+          res();
+        });
+      }
+    };
+  }
+
+  var tts = null, dict = null, sessionAdded = false;
+  var mic = el.mic, live = el.live;
+
+  function speak(text) {
+    if (!tts) return;
+    try { tts.speak(text).catch(function () {}); } catch (e) {}
+  }
+
+  function handleSpoken(text) {
+    if (/(ନୂଆ\s*ଲିଷ୍ଟ|new\s*list|naya\s*list|nayi\s*list|नई\s*लिस्ट|नया\s*लिस्ट)/i.test(text)) {
+      el.newList.click();
+      live.textContent = 'ନୂଆ ଲିଷ୍ଟ ଖୋଲା ହେଲା। ଜିନିଷ କହନ୍ତୁ।';
+      speak('ନୂଆ ଲିଷ୍ଟ ଖୋଲା ହେଲା।');
+      return;
+    }
+    var p = parseSpoken(text);
+    if (!p.name || !(p.qty > 0) || !(p.rate >= 0)) {
+      if (p.name) el.itemName.value = p.name;
+      if (p.qty > 0) el.qty.value = p.qty;
+      if (p.unit) el.unit.value = p.unit;
+      if (p.rate >= 0) el.rate.value = p.rate;
+      updatePreview();
+      var msg = 'ଶୁଣିଲି: "' + text + '"। ଠିକ୍ ବୁଝିପାରିଲି ନାହିଁ, ଯେମିତି "ଆଳୁ, ଦୁଇ କେଜି, ଚାଳିଶ ଟଙ୍କା" କହନ୍ତୁ।';
+      live.textContent = msg;
+      speak(msg);
+      return;
+    }
+    var unit = p.unit || el.unit.value;
+    var t = addItem(p.name, p.qty, unit, p.rate);
+    sessionAdded = true;
+    var tTxt = (t % 1 === 0) ? String(t) : t.toFixed(2);
+    live.textContent = 'ଯୋଗ ହେଲା: ' + p.name + ' · ' + money(round2(p.qty * p.rate));
+    speak(p.name + ', ' + p.qty + ' ' + unitWord(unit) + '। ଟୋଟାଲ୍ ' + tTxt + ' ଟଙ୍କା।');
+  }
+
+  // Typed entry is shown only when the browser has no voice input.
+  function showTyped() {
+    var d = document.querySelector('details.typed');
+    if (d) d.hidden = false;
+  }
+
+  function setListening(on) {
+    mic.classList.toggle('listening', on);
+    mic.textContent = on ? 'ଥାମନ୍ତୁ / Stop' : 'ବୋଲନ୍ତୁ / Start';
+  }
+
+  function makeSpeechTTS() {
+    return {
+      speak: function (text) {
+        return new Promise(function (res) {
+          try {
+            speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            var v = speechSynthesis.getVoices().filter(function (x) { return /^or/i.test(x.lang); })[0];
+            u.lang = v ? v.lang : 'en-IN';
+            if (v) u.voice = v;
+            u.onend = res; u.onerror = res;
+            speechSynthesis.speak(u);
+          } catch (e) { res(); }
+        });
+      }
+    };
+  }
+
+  (async function initVoice() {
+    var c = window.claude;
+    if (c && typeof c.use === 'function') { try { tts = await c.use('tts'); } catch (e) { tts = null; } }
+    if (!tts && 'speechSynthesis' in window) { tts = makeSpeechTTS(); }
+    dict = makeDict();
+    if (!dict) { el.micNote.textContent = 'ଭଏସ୍ ଏଠାରେ ନାହିଁ, ହାତରେ ଲେଖନ୍ତୁ।'; showTyped(); return; }
+    mic.hidden = false;
+    dict.onPartial(function (r) { live.textContent = (r && r.text) || ''; });
+    dict.onFinal(function (r) { if (r && r.text) handleSpoken(r.text); });
+    dict.onState(function (s) {
+      var on = !!s && s.state === 'listening';
+      setListening(on);
+      // When listening stops after items were added, say the total and ask if there is more.
+      if (!on && sessionAdded) {
+        sessionAdded = false;
+        var tt = listTotal(active());
+        var txt = (tt % 1 === 0) ? String(tt) : tt.toFixed(2);
+        live.textContent = 'ଟୋଟାଲ୍ ' + money(tt) + ' · ଆଉ କିଛି ଥିଲେ ବଟନ୍ ଚିପି କହନ୍ତୁ।';
+        speak('ଟୋଟାଲ୍ ' + txt + ' ଟଙ୍କା। ଆଉ କିଛି ଅଛି କି? ଥରେ ବଟନ୍ ଚିପି କହନ୍ତୁ।');
+      }
+    });
+  })();
+
+  mic.addEventListener('click', function () {
+    if (!dict) return;
+    if (mic.classList.contains('listening')) { dict.stop().catch(function () {}); return; }
+    dict.start().catch(function () {
+      live.textContent = 'ଭଏସ୍ ଏଠାରେ ଚାଲିବନି। ହାତରେ ଲେଖନ୍ତୁ।';
+    });
+  });
+
+  render();
+})();
+</script>
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }</script>
+</body>
+</html>
