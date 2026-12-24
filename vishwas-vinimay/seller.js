@@ -147,8 +147,8 @@ window.VV_P1 = function (ctx) {
       (V.sent ? '<p class="ok" role="status">✓ ' + t("received") + '</p><div class="row"><a class="pill solid" href="#owner">' + t("seeMine") +
         '</a><button class="pill" type="button" id="another">' + t("another") + "</button></div>"
       : '<form id="sellForm" class="col" novalidate>' + FIELDS.map(input).join("") +
-        '<div class="field"><label for="f_video">' + t("fVideo") + '</label><input id="f_video" type="file" accept="video/mp4,video/webm,video/quicktime" multiple><p class="note" id="vids">' + (list("videos") || t("fVideoNote")) + "</p></div>" +
-        '<div class="field"><label for="f_photo">' + t("fPhotos") + '</label><input id="f_photo" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="note" id="pics">' + (list("photos") || t("fPhotoNote")) + "</p></div>" +
+        '<div class="field"><label for="f_video">' + t("fVideo") + '</label><label class="pill photo-in"><input id="f_video" type="file" accept="video/mp4,video/webm,video/quicktime" multiple> ' + t("fPickVideo") + '</label><p class="note" id="vids">' + (list("videos") || t("fVideoNote")) + "</p></div>" +
+        '<div class="field"><label for="f_photo">' + t("fPhotos") + '</label><label class="pill photo-in"><input id="f_photo" type="file" accept="image/jpeg,image/png,image/webp" multiple> ' + t("fPickPhoto") + '</label><p class="note" id="pics">' + (list("photos") || t("fPhotoNote")) + "</p></div>" +
         '<div class="row"><button class="pill" type="button" id="aiDesc">' + t("aiDesc") + '</button><button class="pill" type="button" id="aiLogo">' + t("aiLogo") + "</button></div>" +
         '<div id="draftBox"></div><div id="logoBox" class="logos"></div><p class="note">' + t("aiNote") + '</p><p class="note">' + t("gst") + '</p><p class="note">' + t("saveNote") + "</p>" +
         '<div id="checkBox" aria-live="polite"></div><p class="err" id="sellErr" role="alert"></p>' +
@@ -332,7 +332,7 @@ window.VV_P1 = function (ctx) {
     var reasons = '<option value="">' + t("pickReason") + "</option>" + R.reasons.map(function (k) { return '<option value="' + k + '">' + t("r_" + k) + "</option>"; }).join("");
     return head + title + packed + page + "<h2>" + t("ckList") + "</h2><div>" +
       keys.map(function (k) { return '<label class="choice"><input type="checkbox" data-ck="' + k + '"' + (V.ck[k] ? " checked" : "") + "> " + t("c_" + k) + "</label>"; }).join("") + "</div>" +
-      (online ? "" : '<div class="field"><label for="ckPhotos">' + t("photosLabel") + '</label><input id="ckPhotos" type="file" accept="image/*" multiple><p class="note" id="ckPhotoN">' + (V.photos || "") + "</p></div>") +
+      (online ? "" : '<div class="field"><label for="ckPhotos">' + t("photosLabel") + '</label><label class="pill photo-in"><input id="ckPhotos" type="file" accept="image/*" multiple> ' + t("fPickPhoto") + '</label><p class="note" id="ckPhotoN">' + (V.photos || "") + "</p></div>") +
       '<div class="row"><button class="pill solid" type="button" id="ckPass"' + (all ? "" : " disabled") + ">" + t(online ? "passBtn" : "acceptBtn") + "</button></div>" +
       (all ? "" : '<p class="note">' + t("x_checklist") + "</p>") +
       "<h3>" + t("orSend") + '</h3><div class="field"><label for="ckReason">' + t("reasonLabel") + '</label><select id="ckReason">' + reasons + "</select></div>" +

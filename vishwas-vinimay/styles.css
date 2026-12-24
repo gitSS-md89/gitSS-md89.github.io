@@ -23,7 +23,7 @@ LAYOUT: one centred column, ring first, words directly on the ground, no boxes.
 :root[data-theme=dark] { color-scheme: dark; }
 :root[lang=or] { --head: "Baloo Bhaina 2", "Noto Sans Oriya", system-ui, sans-serif; --text: "Noto Sans Oriya", "Mukta", system-ui, sans-serif; }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 72px; }
+html { scroll-padding-top: calc(var(--top-h, 72px) + 12px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--text); overflow-x: clip; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.1; text-wrap: balance; margin: 0; font-weight: 700; }
 h1 { font-size: clamp(30px, 5vw, 46px); }
@@ -36,18 +36,29 @@ button, input, textarea { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Top bar */
-.top { display: flex; align-items: center; gap: 12px; padding: 12px max(4vw, 14px); position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+/* One row on every screen. top.js steps the bar down (data-fit 1 to 3) until the row fits; it is solid, so the page never shows through. */
+.top { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 12px max(4vw, 14px); position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+.top > * { flex-shrink: 0; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-inline-end: auto; }
 .brand svg { width: 38px; height: 38px; flex: none; }
-.brand b { font-family: var(--head); font-size: 21px; line-height: 1; }
+.brand b { font-family: var(--head); font-size: 21px; line-height: 1; white-space: nowrap; }
+.cartpill { gap: 6px; }
+.cartpill .bag { width: 20px; height: 20px; flex: none; display: none; }
+.top[data-fit="1"] #sellLink, .top[data-fit="2"] #sellLink, .top[data-fit="3"] #sellLink { font-size: 0; }
+.top[data-fit="1"] #sellLink::after, .top[data-fit="2"] #sellLink::after, .top[data-fit="3"] #sellLink::after { content: attr(data-short); font-size: 15px; }
+.top[data-fit="2"] .cartpill, .top[data-fit="3"] .cartpill { position: relative; width: 44px; min-height: 44px; padding: 0; }
+.top[data-fit="2"] .cartpill .bag, .top[data-fit="3"] .cartpill .bag { display: block; }
+.top[data-fit="2"] .cartpill .lbl, .top[data-fit="3"] .cartpill .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.top[data-fit="2"] .cartpill:not([data-n=""])::after, .top[data-fit="3"] .cartpill:not([data-n=""])::after { content: attr(data-n); position: absolute; top: -4px; inset-inline-end: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--marigold); color: #fff; font: 700 12px/20px var(--text); text-align: center; }
+.top[data-fit="3"] .brand b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: none; text-decoration: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .pill:hover { border-color: var(--krishna); }
 .pill.solid { background: var(--hue); border-color: var(--hue); color: #fff; }
 .pill[disabled] { opacity: .45; cursor: not-allowed; }
 
 /* Language ring: one circle that loops */
-.lang { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--krishna); background: none; cursor: pointer; font-family: var(--head); font-size: 17px; flex: none; }
-.lang i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--line); left: 50%; top: 50%; margin: -3.5px; transform: rotate(var(--d)) translateY(-27px); }
+.lang { --rs: 48px; position: relative; width: var(--rs); height: var(--rs); border-radius: 50%; border: 2px solid var(--krishna); background: none; cursor: pointer; font-family: var(--head); font-size: 17px; flex: none; }
+.lang i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--line); left: 50%; top: 50%; margin: -3.5px; transform: rotate(var(--d)) translateY(calc(var(--rs) / -2 + 1px)); }
 .lang i.on { background: var(--marigold); }
 
 main { min-height: 70vh; }
@@ -87,7 +98,7 @@ main { min-height: 70vh; }
 .world { --t: color-mix(in srgb, var(--hue) 9%, var(--bg)); background: linear-gradient(var(--t), var(--bg) 70%); }
 .whead { display: grid; gap: 6px; text-align: center; justify-items: center; }
 .whead .maker { color: var(--hue); font-weight: 600; }
-.fring { --s: min(88vw, 440px); --r: calc(var(--s) * .42); position: relative; width: var(--s); height: var(--s); margin: 8px auto; user-select: none; touch-action: pan-y; }
+.fring { --s: min(88vw, 440px); --r: calc(var(--s) * .42); position: relative; width: var(--s); height: var(--s); margin: 8px auto 40px; user-select: none; touch-action: pan-y; }
 .fring .hero { position: absolute; inset: 22%; color: var(--ink); }
 .fring .hero svg { width: 100%; height: 100%; }
 .facet { position: absolute; left: 50%; top: 50%; width: 92px; margin: -22px -46px; min-height: 44px; border: 0; background: none; cursor: pointer; text-align: center; font-size: 14px; line-height: 1.2; color: var(--muted);
@@ -95,7 +106,7 @@ main { min-height: 70vh; }
 .facet::before { content: ""; display: block; width: 14px; height: 14px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid currentColor; }
 .facet.on { color: var(--hue); font-weight: 700; }
 .facet.on::before { background: var(--hue); }
-.fbody { max-width: 680px; margin: 0 auto; display: grid; gap: 16px; }
+.fbody { max-width: 680px; margin: 20px auto 0; display: grid; gap: 16px; }
 .fbody h2 { color: var(--hue); }
 .label { font-size: 14px; color: var(--muted); }
 .soon { display: grid; place-items: center; gap: 8px; text-align: center; padding: 28px 0; color: var(--muted); }
@@ -137,7 +148,7 @@ main { min-height: 70vh; }
 .result.no .disc { border-color: var(--marigold); color: var(--marigold); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; }
-.field input, .field textarea { min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; font-size: 16px; }
+.field input, .field textarea { scroll-margin-top: 2.4em; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; font-size: 16px; }
 .field textarea { min-height: 96px; resize: vertical; }
 .field input:focus, .field textarea:focus { border-color: var(--krishna); outline: none; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -153,8 +164,11 @@ main { min-height: 70vh; }
 
 footer { padding: 28px max(4vw, 14px) 40px; text-align: center; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
 @media (max-width: 600px) {
-  .top { flex-wrap: wrap; }
+  .top { gap: 8px; padding: 10px 12px; }
+  .brand { gap: 8px; }
+  .brand svg { width: 34px; height: 34px; }
   .brand b { font-size: 18px; }
+  .lang { --rs: 44px; }
   .orb.on { --z: 1.3; }
   .facet { width: 76px; margin: -22px -38px; font-size: 13px; }
   .msg { grid-template-columns: 1fr; gap: 0; }
@@ -264,6 +278,7 @@ p.testbar { display: block; font-size: 15px; }
 .photo-in { position: relative; overflow: hidden; cursor: pointer; }
 .photo-in input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .photo-in:focus-within { outline: 3px solid var(--krishna); outline-offset: 2px; }
+.field .photo-in { justify-self: start; font-weight: 400; } /* the seller's own picker, in the page's words */
 fieldset { border: 1.5px solid var(--line); border-radius: 14px; padding: 6px 14px 10px; margin: 0; }
 legend { font-weight: 600; padding: 0 6px; }
 .state.shipping, .state.part_accepted { color: var(--marigold); }

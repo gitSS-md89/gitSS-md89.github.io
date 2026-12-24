@@ -267,13 +267,18 @@
   P1 = window.VV_P1({ t, esc, rs, $, store, lang: () => S.lang, render: () => render() });
   /* ---------- delivery and the door check: the Phase 3 screens live in ship.js ---------- */
   const P3 = window.VV_P3({ t, esc, rs, $, store, tx, find: byId, lang: () => S.lang, render: () => render() });
+  /* ---------- the top bar: one row on every screen (top.js) ---------- */
+  const TOP = window.VV_TOP ? window.VV_TOP($(".top")) : null;
+
   /* ---------- buying: the Phase 2 screens live in buyer.js ---------- */
   const P2 = window.VV_P2({ t, esc, rs, $, store, tx, art, find: byId, ship: P3, render: () => render(), badge: () => badge() });
   function badge() {
     const n = P2.count(), c = $("#cartLink");
     if (!c) return;
-    c.textContent = n ? t("cartN", { n }) : t("cart");
+    $(".lbl", c).textContent = n ? t("cartN", { n }) : t("cart");
     c.setAttribute("aria-label", n ? t("cartN", { n }) : t("cart"));
+    c.dataset.n = n ? String(n > 99 ? "99+" : n) : "";
+    if (TOP) TOP.fit();
   }
 
   /* ---------- frame, language and routing ---------- */
@@ -282,7 +287,8 @@
     document.documentElement.lang = HTML_LANG[S.lang];
     document.title = t("brand");
     $("#brandName").textContent = t("brand");
-    $("#sellLink").textContent = t("sell");
+    const sl = $("#sellLink");
+    sl.textContent = t("sell"); sl.setAttribute("aria-label", t("sell")); sl.dataset.short = t("sellShort");
     badge();
     const ol = $("#ordersLink"); if (ol) ol.textContent = t("ordersTitle");
     const pl = $("#packLink"); if (pl) pl.textContent = t("packTitle");
@@ -292,6 +298,7 @@
     const L = $("#lang");
     L.innerHTML = `<span aria-hidden="true">${["En", "हि", "ଓ"][i]}</span>${loopDots(3, i)}`;
     L.setAttribute("aria-label", "Language / भाषा / ଭାଷା: " + t("langName"));
+    if (TOP) TOP.fit(); // new words, new widths: keep the bar on one row
   }
   function route() {
     const h = location.hash.slice(1);
